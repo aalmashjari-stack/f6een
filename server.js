@@ -157,7 +157,7 @@ async function readIfFile(path) {
 }
 
 /* أقصى جسمٍ يُقرأ لنداء التحقّق: JWS المعاملة بضعة آلاف بايت. */
-const MAX_JWS_BODY = 32_000
+const MAX_JWS_BODY = 64_000
 
 /**
  * `POST /api/apple/verify` — تحقّقُ توقيع معاملة آبل (`appleJws.mjs`).
@@ -189,9 +189,71 @@ async function appleVerify(req, res) {
   }
 }
 
+/** يقرأ جسم JSON بحدّ — أو null إن تجاوزه أو لم يكن JSON. */
+async function readJson(req) {
+  let size = 0
+  const chunks = []
+  for await (const c of req) {
+    size += c.length
+    if (size > MAX_JWS_BODY) return null
+    chunks.push(c)
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  } catch {
+    return null
+  }
+}
+
+/* عنوانُ القاعدة ومفتاحُها العلنيّ — متغيّرا البناء نفساهما في Railway. */
+const SUPABASE_URL = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL
+const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.VITE_SUPABASE_PUBLISHABLE_KEY
+
+/**
+ * `POST /api/apple/notifications` — إشعارات App Store Server (V2): رابطُه يُضبط
+ * في App Store Connect. لا يتحقّق هنا ولا يقرّر: يمرّر `signedPayload` كما هو
+ * إلى `iap_refund` في القاعدة، وهي تتحقّق من توقيعه (عبر `/api/apple/verify`)
+ * وتسحب ألعاب المعاملة المستردّة. والردّ 200 حين تقبل القاعدة الإشعار (ولو
+ * تجاهلته لنوعه)، وإلّا 500 فتعيد آبل المحاولة لاحقاً.
+ */
+async function appleNotification(req, res) {
+  const reply = (code) => res.writeHead(code, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' }).end()
+  const body = await readJson(req)
+  if (!body || typeof body.signedPayload !== 'string') return reply(400)
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    console.error('apple notification: SUPABASE_URL/KEY غير مضبوطين')
+    return reply(503)
+  }
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/iap_refund`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_signed_payload: body.signedPayload }),
+      signal: AbortSignal.timeout(20_000),
+    })
+    const text = await r.text()
+    console.log('apple notification:', r.status, text.slice(0, 200))
+    /* توقيعٌ مرفوض (iap_invalid) لا تنفعه إعادةُ آبل: 400. غيره من الأعطال 500. */
+    if (r.ok) return reply(200)
+    return reply(/iap_invalid/.test(text) ? 400 : 500)
+  } catch (e) {
+    console.error('apple notification:', e instanceof Error ? e.message : e)
+    return reply(500)
+  }
+}
+
 async function handle(req, res) {
-  if (req.method === 'POST' && (req.url ?? '').split('?')[0] === '/api/apple/verify') {
+  const route = (req.url ?? '').split('?')[0]
+  if (req.method === 'POST' && route === '/api/apple/verify') {
     await appleVerify(req, res)
+    return
+  }
+  if (req.method === 'POST' && route === '/api/apple/notifications') {
+    await appleNotification(req, res)
     return
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') {

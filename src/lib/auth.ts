@@ -439,8 +439,24 @@ export function useEmailConfirm(): ConfirmState {
       }
     }
 
+    /* **لا يُبدَّل حسابُ من هو داخلٌ أصلاً** (فحص ٢٩ نوفمبر): الرابط يعمل في أيّ
+       متصفّح، فرابطٌ أرسله غيرُك من بريده كان يُدخل متصفّحك حسابَه بلا كلمة —
+       وما تشتريه بعدها يذهب إليه. فإن كانت هنا جلسةٌ لحسابٍ آخر: يتأكّد الحساب
+       الجديد عند الخادم (وهذا ما جاء الرابط له)، وتعود الجلسة القائمة كما كانت. */
     supabase.auth
-      .verifyOtp({ type: 'signup', token_hash: link.tokenHash })
+      .getSession()
+      .then(async ({ data: before }) => {
+        const prior = before.session
+        const res = await supabase.auth.verifyOtp({ type: 'signup', token_hash: link.tokenHash })
+        const switched = res.data.session && prior && res.data.session.user.id !== prior.user.id
+        if (switched) {
+          await supabase.auth.setSession({
+            access_token: prior.access_token,
+            refresh_token: prior.refresh_token,
+          })
+        }
+        return res
+      })
       .then(({ data, error }) => {
         const ok = !error && !!data.session
         /* والنجاحُ يمضي إلى اللعبة، واللعبةُ أفقيّة. */

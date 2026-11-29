@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MIN_PASSWORD, setNewPassword } from '../lib/auth'
+import { supabase } from '../lib/supabase'
 import { AUTH_CSS } from './authStyles'
 
 /**
@@ -22,6 +23,13 @@ export function ResetPassword({ onDone, failed = false }: { onDone: () => void; 
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [done, setDone] = useState(false)
+  /* الحسابُ الذي ستتغيّر كلمته يُسمّى (فحص ٢٩ نوفمبر): رابطُ الاستعادة يعمل في
+     أيّ متصفّح، فرابطٌ من بريد غيرك كان يفتح هذه الشاشة لحسابه بلا اسم. */
+  const [email, setEmail] = useState<string | null>(null)
+  useEffect(() => {
+    if (failed) return
+    supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null))
+  }, [failed])
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -89,6 +97,11 @@ export function ResetPassword({ onDone, failed = false }: { onDone: () => void; 
       <form className="su-card" onSubmit={submit} noValidate>
         <h1 className="su-title">كلمة مرور جديدة</h1>
         <p className="su-sub">اكتبها مرّتين، ولا نطلب القديمة.</p>
+        {email && (
+          <p className="su-sub" dir="ltr">
+            {email}
+          </p>
+        )}
 
         <input
           className="su-in"
