@@ -29,4 +29,12 @@ describe('أسعار الشراء', () => {
     expect(db.size).toBe(PACKS.length)
     for (const p of PACKS) expect(db.get(p.games), `باقة ${p.games}`).toBe(p.price)
   })
+
+  /* بلاغ علي ٢٩ نوفمبر ٢٠٢٦: «مايصير باقة عليها ٣٧٪ والأكبر عليها ٣٦٪».
+     النسبة كما تُعرض (مقطوعةً إلى عدد صحيح) لا كما تُحسب. */
+  it('الخصم يكبر مع الباقة ولا يتجاوز النصف', () => {
+    const pct = PACKS.map((p) => Math.floor((1 - +p.price / +p.was) * 100))
+    for (let i = 1; i < pct.length; i++) expect(pct[i], `باقة ${PACKS[i].games}`).toBeGreaterThan(pct[i - 1])
+    expect(Math.max(...pct)).toBeLessThanOrEqual(50)
+  })
 })
