@@ -180,7 +180,9 @@ export function artStyle(cat: string): CSSProperties | undefined {
   const ray = group ? GROUP_RAY[group] : undefined
   if (!art && !ray) return undefined
   return {
-    ...(art && { '--art': `url(${art})` }),
+    /* مقتبَسة: الرابط من القاعدة، والحارس `is_art_ref` يمنع الاقتباس والأقواس فيه
+       (فحص ٢٩ نوفمبر) — والاقتباس هنا حاجزٌ ثانٍ لو تغيّر الحارس يوماً. */
+    ...(art && { '--art': `url("${art}")` }),
     ...(art &&
       V2_URLS.has(art) && {
         '--art-size': '84% auto',
