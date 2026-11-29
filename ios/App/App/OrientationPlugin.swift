@@ -69,5 +69,6 @@ public class OrientationPlugin: CAPPlugin, CAPBridgedPlugin {
 class F6eenViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(OrientationPlugin())
+        bridge?.registerPluginInstance(StorePlugin())
     }
 }
