@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { SocialLogin } from '@capgo/capacitor-social-login'
 import { supabase } from './supabase'
 import { codeExchangeWorked, readConfirmLink, readRecoveryLink } from './emailLink'
-import { isNativeApp } from './platform'
+import { isAndroid, isNativeApp } from './platform'
 
 /* معرّفا غوغل — علنيّان كمفتاح Supabase، والحارس هو تسجيلُهما في
    Google Cloud وSupabase لا سرّيّتُهما. */
@@ -70,8 +70,14 @@ export async function signInWithGoogle() {
  * تطابقا حرفاً بحرف وبقي الخطأ، لم يبقَ إلّا أنّ الطرف الآخر يهشّئ.
  */
 async function signInWithGoogleNative() {
-  if (!IOS_CLIENT_ID) {
-    throw new Error('ينقص VITE_GOOGLE_IOS_CLIENT_ID في .env')
+  /* أندرويد عكسُ iOS: Credential Manager يطلب معرّفَ **الويب**
+     (`setServerClientId`) ويُصدر الرمز بجمهوره، ولا يعرف معرّف iOS أصلاً.
+     ومعرّفُ أندرويد في Google Cloud لا يُمرَّر هنا — يكفي تسجيلُه بالحزمة
+     وبصمة SHA-1 للتوقيع. والـ`nonce` يمضي كما هو في الاثنين، فالصيغتان
+     أدناه تصلحان لهما. */
+  const needed = isAndroid ? WEB_CLIENT_ID : IOS_CLIENT_ID
+  if (!needed) {
+    throw new Error(`ينقص ${isAndroid ? 'VITE_GOOGLE_WEB_CLIENT_ID' : 'VITE_GOOGLE_IOS_CLIENT_ID'} في .env`)
   }
   await initSocial()
   /* خروجٌ قبل الدخول: GIDSignIn يحتفظ بجلسة غوغل في Keychain — تبقى بعد

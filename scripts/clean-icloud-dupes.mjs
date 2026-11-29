@@ -21,7 +21,9 @@ const DUP = / \d+(\.[^.]+)?$/
 const roots =
   process.argv.length > 2
     ? process.argv.slice(2)
-    : ['dist', 'ios/App/App/public', 'android/app/src/main/assets/public']
+    : /* أندرويد كلّه لا `public` وحدها: Gradle يرفض الموارد بأسماءٍ فيها فراغ،
+         فـ‎res/xml/config 9.xml‎ وحده يُسقط البناء كاملاً (٢٩ نوفمبر ٢٠٢٦). */
+      ['dist', 'ios/App/App/public', 'android']
 
 let removed = 0
 function walk(dir) {
