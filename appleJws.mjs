@@ -34,7 +34,8 @@ function fail(reason) {
  * @returns {Record<string, unknown>} الحمولة بعد التحقّق.
  */
 export function verifyAppleJws(jws, { rootFingerprint = APPLE_ROOT_G3_SHA256 } = {}) {
-  if (typeof jws !== 'string' || jws.length > 16_000) fail('shape')
+  /* 32 ألفاً: إشعارُ App Store Server أكبر من المعاملة (يحمل توقيعَي المعاملة والتجديد). */
+  if (typeof jws !== 'string' || jws.length > 32_000) fail('shape')
   const parts = jws.split('.')
   if (parts.length !== 3) fail('shape')
   const [h, p, s] = parts
