@@ -33,6 +33,7 @@ import { applyCachedCategories, applyCachedOverlay, syncCategories, syncOverlay 
 import { AccountMenu } from './components/AccountMenu'
 import { ContactPanel, RulesPanel, ShopPanel, type PayReturn } from './components/SitePanels'
 import { reconcilePayments, takeReturnedPayment, verifyPayment } from './lib/payments'
+import { onAppleTransaction, redeemUnfinished } from './lib/iap'
 import { QuitGame } from './components/QuitGame'
 import { CrashScreen } from './components/CrashScreen'
 import { useWakeLock } from './components/useWakeLock'
@@ -412,6 +413,12 @@ export default function App() {
     reconcilePayments().then((n) => {
       if (n > 0) refreshBalance()
     })
+    /* وشراءُ آبل الذي دُفع ولم يُضف (انقطاعٌ بين الدفع والقاعدة)، وما يصل
+       وهو مفتوح («اطلب الإذن» يوافَق عليه لاحقاً). */
+    redeemUnfinished().then((n) => {
+      if (n > 0) refreshBalance()
+    })
+    return onAppleTransaction(() => refreshBalance())
   }, [uid, refreshBalance])
 
   /* استئناف جلسة مفتوحة من الخادم — للجهاز الذي لا لقطة محلّية عنده.
@@ -641,6 +648,7 @@ export default function App() {
             signedIn={!!uid}
             onSignIn={() => setNavPage('account')}
             returned={payReturn}
+            onPaid={refreshBalance}
           />
         )}
         {navPage === 'rules' && <RulesPanel onClose={() => setNavPage(null)} />}

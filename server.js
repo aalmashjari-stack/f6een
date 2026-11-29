@@ -13,6 +13,7 @@ import { createServer } from 'node:http'
 import { createHash } from 'node:crypto'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { extname, join, normalize, resolve, sep } from 'node:path'
+import { verifyAppleJws } from './appleJws.mjs'
 
 const ROOT = resolve(import.meta.dirname, 'dist')
 const PORT = Number(process.env.PORT) || 4173
@@ -155,7 +156,44 @@ async function readIfFile(path) {
   }
 }
 
+/* أقصى جسمٍ يُقرأ لنداء التحقّق: JWS المعاملة بضعة آلاف بايت. */
+const MAX_JWS_BODY = 32_000
+
+/**
+ * `POST /api/apple/verify` — تحقّقُ توقيع معاملة آبل (`appleJws.mjs`).
+ * تناديه القاعدة (`iap_redeem`) لا المتصفّح: يأخذ `{ jws }` ويُرجع الحمولة
+ * المُثبَتة أو 400. لا يكتب شيئاً ولا يقرّر شيئاً.
+ */
+async function appleVerify(req, res) {
+  const json = (code, body) =>
+    res
+      .writeHead(code, { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8' })
+      .end(JSON.stringify(body))
+  let size = 0
+  const chunks = []
+  for await (const c of req) {
+    size += c.length
+    if (size > MAX_JWS_BODY) return json(413, { error: 'too_large' })
+    chunks.push(c)
+  }
+  let jws
+  try {
+    jws = JSON.parse(Buffer.concat(chunks).toString('utf8')).jws
+  } catch {
+    return json(400, { error: 'bad_json' })
+  }
+  try {
+    return json(200, { payload: verifyAppleJws(jws) })
+  } catch (e) {
+    return json(400, { error: e instanceof Error ? e.message : 'invalid_jws' })
+  }
+}
+
 async function handle(req, res) {
+  if (req.method === 'POST' && (req.url ?? '').split('?')[0] === '/api/apple/verify') {
+    await appleVerify(req, res)
+    return
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' }).end()
     return

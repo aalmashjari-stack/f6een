@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { isNativeApp } from '../lib/platform'
 import { createPayment, paymentErrorText, type PayStatus } from '../lib/payments'
+import { appleErrorText, buyWithApple, iapAvailable, loadAppleProducts } from '../lib/iap'
 import { sendMessage } from '../lib/messages'
 import { STAGES } from '../game/stages'
 import { ExplainerInline } from './ExplainerVideo'
@@ -180,15 +181,36 @@ export function ShopPanel({
   signedIn,
   onSignIn,
   returned,
+  onPaid,
 }: {
   onClose: () => void
   signedIn: boolean
   onSignIn: () => void
   returned?: PayReturn | null
+  /** بعد شراء آبل أُضيف رصيده — ليُحدَّث الرصيد المعروض. */
+  onPaid?: () => void
 }) {
   const [busy, setBusy] = useState<number | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  const canPay = !isNativeApp
+  /* شراء آبل (آيفون وآيباد): أسعارُه من آبل نفسها بعملة متجر اللاعب، فلا
+     تُعرض أسعار الموقع ولا خصمُها. وإن لم تُرجع آبل سلعةً — لم تُنشأ بعد في
+     App Store Connect، أو لا شبكة — بقي العرض القديم «قريباً». */
+  const [applePrices, setApplePrices] = useState<Map<number, string> | null>(null)
+  const [appleResult, setAppleResult] = useState<PayReturn | null>(null)
+  useEffect(() => {
+    if (!iapAvailable) return
+    let alive = true
+    loadAppleProducts()
+      .then((m) => alive && setApplePrices(m))
+      .catch(() => alive && setApplePrices(new Map()))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const apple = !!applePrices && applePrices.size > 0
+  const canPay = !isNativeApp || apple
+  const packs = apple ? PACKS.filter((p) => applePrices.has(p.games)) : PACKS
+  const shown = appleResult ?? returned
 
   async function buy(games: number, amount: string) {
     if (busy !== null) return
@@ -198,6 +220,22 @@ export function ShopPanel({
     }
     setBusy(games)
     setErr(null)
+    setAppleResult(null)
+    if (apple) {
+      try {
+        const r = await buyWithApple(games)
+        if (r.status === 'credited') {
+          setAppleResult({ status: 'paid', games: r.games })
+          onPaid?.()
+        } else if (r.status === 'pending') {
+          setAppleResult({ status: 'pending', games })
+        }
+      } catch (e) {
+        setErr(appleErrorText(e instanceof Error ? e.message : ''))
+      }
+      setBusy(null)
+      return
+    }
     try {
       location.assign(await createPayment(games, amount))
     } catch (e) {
@@ -208,22 +246,30 @@ export function ShopPanel({
 
   return (
     <Veil onClose={onClose} label="شراء الألعاب">
-      {returned && (
+      {shown && (
         <p
-          className={'sp-return' + (typeof returned === 'object' && returned.status === 'paid' ? ' ok' : '')}
+          className={'sp-return' + (typeof shown === 'object' && shown.status === 'paid' ? ' ok' : '')}
           role="status"
         >
-          {returnText(returned)}
+          {returnText(shown)}
         </p>
       )}
-      <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
+      {!apple && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
       <div className="sp-packs">
-        {PACKS.map((p) => {
-          const body = (
+        {packs.map((p) => {
+          const count = (
+            <span className="sp-count">
+              {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
+            </span>
+          )
+          const body = apple ? (
             <>
-              <span className="sp-count">
-                {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
-              </span>
+              {count}
+              <span className="sp-price">{applePrices.get(p.games)}</span>
+            </>
+          ) : (
+            <>
+              {count}
               <span className="sp-pct">−{Math.floor((1 - +p.price / +p.was) * 100)}٪</span>
               <s className="sp-was">{p.was}</s>
               <span className="sp-price">
@@ -260,9 +306,11 @@ export function ShopPanel({
         <p className="sp-note">
           اللعبة جلسة كاملة بمراحلها الثلاث، وتُخصم عند بدئها.
           <br />
-          {signedIn
-            ? 'الدفع عبر ماي فاتورة: كي نت والبطاقات وApple Pay.'
-            : 'سجّل دخولك أولاً ليُضاف الرصيد إلى حسابك.'}
+          {!signedIn
+            ? 'سجّل دخولك أولاً ليُضاف الرصيد إلى حسابك.'
+            : apple
+              ? 'الدفع عبر حسابك في آبل.'
+              : 'الدفع عبر ماي فاتورة: كي نت والبطاقات وApple Pay.'}
           <br />
           بالشراء توافق على{' '}
           <a href="/terms" target="_blank" rel="noopener">
