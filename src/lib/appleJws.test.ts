@@ -98,7 +98,11 @@ const PAYLOAD = {
   productId: 'com.f6een.app.games5',
   bundleId: 'com.f6een.app',
   type: 'Consumable',
-  signedDate: Date.now(),
+  /* تُضبط في beforeAll بعد صنع الشهادات لا هنا: openssl يكتب `notBefore`
+     بدقّة الثانية، فإن حُمّل الملفّ في ثانيةٍ وصُنعت الشهادات في التالية
+     صار التوقيعُ «قبل» الشهادة فرُفض بـexpired — ثلاثُ إخفاقاتٍ في نحو
+     ثلث التشغيلات (٢٩ نوفمبر ٢٠٢٦). */
+  signedDate: 0,
 }
 
 beforeAll(() => {
@@ -107,6 +111,7 @@ beforeAll(() => {
   strangerChain = makeChain('b', false)
   leafKey = readFileSync(join(dir, 'a-leaf.key'), 'utf8')
   rootFp = new X509Certificate(Buffer.from(chain[2], 'base64')).fingerprint256
+  PAYLOAD.signedDate = Date.now()
 })
 
 describe('verifyAppleJws', () => {
