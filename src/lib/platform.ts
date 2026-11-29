@@ -12,3 +12,6 @@ import { Capacitor } from '@capacitor/core'
  * في كل تصيير تُكلّف بلا فائدة.
  */
 export const isNativeApp = Capacitor.isNativePlatform()
+
+/** تطبيق أندرويد — يفترق عن iOS في معرّف غوغل للدخول وحده حتى الآن. */
+export const isAndroid = Capacitor.getPlatform() === 'android'
