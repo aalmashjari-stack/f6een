@@ -14,13 +14,12 @@
   cursor:pointer;
   background:var(--n-bg, #FFFBF4);
 }
-/* أرضيّة صفحة الإعداد نفسها في النهار (علي ٣٠ نوفمبر ٢٠٢٦: «نفس خلفية صفحة
+/* أرضيّة صفحة الإعداد في الموقع (علي ٣٠ نوفمبر ٢٠٢٦: «نفس خلفية صفحة
    الاعداد في الموقع»): الرمليّ وفوقه ورق المجلس بالشفافيّة نفسها — انظر
-   ‎.so-room‎ في SetupOpener.css. والليل يبقى على أرضيّته كما في الإعداد. */
-.splash-room { display:none; }
-html:not([data-theme='night']) .splash { background:#F9F0E2; }
-html:not([data-theme='night']) .splash-room {
-  display:block; position:absolute; inset:0; pointer-events:none;
+   ‎.so-room‎ في SetupOpener.css — تكمل شاشة الإقلاع الأصليّة بلا قفزة. */
+.splash { background:#F9F0E2; }
+.splash-room {
+  position:absolute; inset:0; pointer-events:none;
   width:100%; height:100%; object-fit:cover; object-position:50% 40%;
   opacity:.38;
 }
