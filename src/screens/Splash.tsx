@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import roomArt from '../../assets/backgrounds/setup-room.jpg'
 import { BrandLogo } from '../components/BrandLogo'
 import splashBootHoldCss from './Splash.BootHold.css?inline'
 import splashCss from './Splash.css?inline'
@@ -49,6 +50,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="screen splash" onClick={onDone} role="presentation">
+      <img className="splash-room" src={roomArt} alt="" aria-hidden="true" />
       <BrandLogo className="splash-logo" />
 
       <style>{splashCss}</style>
