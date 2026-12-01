@@ -515,13 +515,13 @@ html[data-skin='blocks'] body .screen .bcell.played { background: rgba(255,251,2
    وتتوسّط ما يتركه عمود النقاط (يسارَ الوحدة في RTL، من ٣٪ إلى ٣٠٪): عرضُها ٤٤٫٤٪ ومركزُها ٦٥٪ ← ‎77%‎.
    وصورةُ ٣:٢ تملأ كما كانت. وتحت الرسمة الشفّافة «الأشعّة» (علي ٢٥ أكتوبر): شمسٌ بيضاء وسماويّ خفيف
    جدّاً، والوسط أبيض صافٍ خلف الرسمة. */
-/* ولون الأشعّة من تصنيف الفئة (`--ray` من `artStyle`، علي ٣ نوفمبر ٢٠٢٦)، والسماويّ
-   الأصليّ لما لا تصنيف له. يُعرَّف على البطاقة نفسها لا على الجذر: متغيّرٌ يُحسب
-   حيث يُعرَّف، فلو بقي على html ما رأى `--ray` البطاقة. */
+/* ولون الأشعّة واحدٌ لكلّ الفئات: بيج «القرآن الكريم» (علي ١ ديسمبر ٢٠٢٦: «خلهم كلهم بستايل
+   الاشعة الحالي نفس فئة القرآن»). كان بلون التصنيف منذ ٣ نوفمبر (PR #336). يُعرَّف على البطاقة
+   نفسها لا على الجذر: متغيّرٌ يُحسب حيث يُعرَّف، فيرى `--ray` الذي يكتبه الإعداد فوقه. */
 html[data-skin='blocks'],
 html[data-skin='blocks'] body .screen :is(.bhead, .cc-img) {
   --art-rays: radial-gradient(circle at 50% 50%, #FFFFFF 22%, transparent 70%),
-    repeating-conic-gradient(from 0deg at 50% 50%, #FFFFFF 0deg 9deg, var(--ray, #F1F7FC) 9deg 18deg);
+    repeating-conic-gradient(from 0deg at 50% 50%, #FFFFFF 0deg 9deg, var(--ray, #F4E7CC) 9deg 18deg);
 }
 html[data-skin='blocks'] body .screen .bhead { background: var(--art) 77% center / contain no-repeat, var(--art-rays); }
 /* الرسمة المائيّة الشفّافة داخل البطاقة بهامش (علي ٣ نوفمبر ٢٠٢٦: «الألوان المائية طالعة

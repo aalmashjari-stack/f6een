@@ -21,7 +21,6 @@ import beauty from '../../assets/categories/beauty.jpg'
 import fashion from '../../assets/categories/fashion.jpg'
 import type { CSSProperties } from 'react'
 import { LETTERS_CATEGORY } from '../game/letters'
-import { groupOf } from './categoryGroups'
 
 /**
  * صورة كل تصنيف في لوحة التصنيفات — اختارها علي في ٥ أغسطس ٢٠٢٦.
@@ -142,33 +141,11 @@ export function categoryArt(cat: string): string | undefined {
   return uploaded[cat] ?? CATEGORY_ART[cat]
 }
 
-/* ===================== لون الأشعّة من التصنيف ===================== */
-/**
- * خلفيّة الرسمة («الأشعّة») بلون تصنيفها — علي ٣ نوفمبر ٢٠٢٦: «نبي نغير خلفيات
- * صور الفئات على حسب تصنيفها»، واختار الألوان من عيّنات. فاتحةٌ كلّها: الرسمة
- * فوقها هي البطلة.
- *
- * المفاتيح أسماء التصنيفات كما في القاعدة (`category_groups.name`). تصنيفٌ لا
- * لون له هنا — جديدٌ من اللوحة أو أُعيدت تسميته — يبقى على السماويّ الأصليّ
- * من blocks.css، فلا بطاقة بلا خلفيّة.
- */
-const GROUP_RAY: Record<string, string> = {
-  'ثقافة عامة': '#DCEBFA',
-  'علوم وصحة': '#D5F2E6',
-  إسلاميات: '#F4E7CC',
-  'فنّ وترفيه': '#FCE0D2',
-  رياضة: '#E6F3CF',
-  منوعات: '#FFF2BF',
-  بنات: '#FBDDE7',
-  مسلسلات: '#E3EEEC',
-}
-
 /** روابط الجيل الثاني — رسومٌ مائيّة شفّافة ٢:٣ تملأ لوحتها إلى الحافّة. */
 const V2_URLS = new Set(Object.values(V2))
 
 /**
- * متغيّرات البطاقة لكلّ موضعٍ تُرسم فيه: الرسمة (`--art`)، ولون أشعّتها (`--ray`)،
- * ومقاسها وموضعها حين تكون رسمةً مائيّة شفّافة من الحزمة (`--art-size`
+ * متغيّرات البطاقة لكلّ موضعٍ تُرسم فيه: الرسمة (`--art`)، ومقاسها وموضعها حين تكون رسمةً مائيّة شفّافة من الحزمة (`--art-size`
  * و`--art-pos` للبطاقة ٢:٣، و`--art-tray-size` لمربّع الصينيّة): تلك تُصغَّر داخل
  * البطاقة بهامش لئلّا تُقصّ لطخاتها عند الحافّة (علي ٣ نوفمبر ٢٠٢٦: «طالعة برا»). أمّا
  * الصورة المعتمة — الجيل الأوّل ٣:٢ والمرفوعة من اللوحة — فتبقى تملأ البطاقة،
@@ -176,19 +153,15 @@ const V2_URLS = new Set(Object.values(V2))
  */
 export function artStyle(cat: string): CSSProperties | undefined {
   const art = categoryArt(cat)
-  const group = groupOf(cat)
-  const ray = group ? GROUP_RAY[group] : undefined
-  if (!art && !ray) return undefined
+  if (!art) return undefined
   return {
     /* مقتبَسة: الرابط من القاعدة، والحارس `is_art_ref` يمنع الاقتباس والأقواس فيه
        (فحص ٢٩ نوفمبر) — والاقتباس هنا حاجزٌ ثانٍ لو تغيّر الحارس يوماً. */
-    ...(art && { '--art': `url("${art}")` }),
-    ...(art &&
-      V2_URLS.has(art) && {
-        '--art-size': '84% auto',
-        '--art-pos': 'center 34%',
-        '--art-tray-size': 'auto 84%',
-      }),
-    ...(ray && { '--ray': ray }),
+    '--art': `url("${art}")`,
+    ...(V2_URLS.has(art) && {
+      '--art-size': '84% auto',
+      '--art-pos': 'center 34%',
+      '--art-tray-size': 'auto 84%',
+    }),
   } as CSSProperties
 }
