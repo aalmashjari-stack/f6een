@@ -25,7 +25,8 @@ export function GamesPanel({
   useEffect(() => {
     let alive = true
     fetchMyGames()
-      .then((g) => alive && setGames(g))
+      /* القائمة ما يُعاد وحده: المكتملة المشتراة (علي ٢ ديسمبر ٢٠٢٦). */
+      .then((g) => alive && setGames(g.filter(replayable)))
       .catch(() => alive && setErr('تعذّرت قراءة ألعابك — تحقّق من الاتصال'))
     return () => {
       alive = false

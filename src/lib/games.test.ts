@@ -40,7 +40,7 @@ Object.defineProperty(globalThis, 'localStorage', {
   },
 })
 
-const { closeSessionDurably, flushPendingClose, pendingClose } = await import('./games')
+const { closeSessionDurably, flushPendingClose, pendingClose, replayable } = await import('./games')
 const { setStorageOwner } = await import('../game/session')
 
 beforeEach(() => {
@@ -87,5 +87,21 @@ describe('الإغلاق المعلَّق', () => {
     expect(pendingClose()).toBeNull()
     setStorageOwner('user-a')
     expect(pendingClose()?.id).toBe('s1')
+  })
+})
+
+describe('replayable — «ألعابي» تعرض ما يُعاد وحده', () => {
+  const g = (paid: boolean, status: 'open' | 'finished' | 'abandoned') => ({
+    id: 'x',
+    status,
+    createdAt: '2026-12-02',
+    paid,
+    teams: null,
+  })
+  it('المشتراة المكتملة وحدها (علي ٢ ديسمبر ٢٠٢٦)', () => {
+    expect(replayable(g(true, 'finished'))).toBe(true)
+    expect(replayable(g(true, 'abandoned'))).toBe(false)
+    expect(replayable(g(true, 'open'))).toBe(false)
+    expect(replayable(g(false, 'finished'))).toBe(false)
   })
 })
