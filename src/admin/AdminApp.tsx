@@ -16,6 +16,9 @@ import { Questions } from './tabs/Questions'
 import { Categories } from './tabs/Categories'
 import { Drafts } from './tabs/Drafts'
 import { Uploads } from './tabs/Uploads'
+/* مستوردةٌ لا مسارٌ نصّيّ: Vite يشحن ما يُستورد وحده — المسار ‎./assets/…‎
+   في JSX لا يمرّ بالبناء، فخرج 404 على الموقع الحيّ (PR #389). */
+import logoUrl from '../../assets/f6een-logo.png'
 
 /**
  * لوحة إدارة فطين — على `/admin.html`، خارج شاشات اللعب.
@@ -77,7 +80,7 @@ function Gate() {
     <div className="a-gate">
       <form className="a-gate-card" onSubmit={submit}>
         <h1 className="a-brand">
-          لوحة <img className="a-logo" src="./assets/f6een-logo.png" alt="فطين" />
+          لوحة <img className="a-logo" src={logoUrl} alt="فطين" />
         </h1>
         <input
           className="a-in ltr"
@@ -194,7 +197,7 @@ function Dashboard({ session, superAdmin }: { session: Session; superAdmin: bool
         {/* الشعار المعتمد مكانَ كلمة «فطين» (طلب علي ١ ديسمبر ٢٠٢٦) — صورةٌ من
             ‎assets/‎ كما في ‎k.html‎، فلا يتوقّف على خطوط العرض (انظر BrandLogo). */}
         <h1 className="a-title a-brand">
-          لوحة <img className="a-logo" src="./assets/f6een-logo.png" alt="فطين" />
+          لوحة <img className="a-logo" src={logoUrl} alt="فطين" />
         </h1>
         <div className="a-who">
           <span className="a-mail">{session.user.email}</span>
