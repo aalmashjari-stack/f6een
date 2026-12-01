@@ -256,7 +256,7 @@ export function ShopPanel({
           {returnText(shown)}
         </p>
       )}
-      {!apple && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
+      {!apple && isNativeApp && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
       <div className="sp-packs">
         {packs.map((p) => {
           const count = (
@@ -264,10 +264,20 @@ export function ShopPanel({
               {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
             </span>
           )
+          /* الموقع كالتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل الكلام الزايد… ابيك تسوي الموقع نفس
+             التطبيق»): العدد والسعر وحدهما — بلا النسبة ولا المشطوب ولا سعر اللعبة. والتطبيق
+             بلا أسعار آبل («قريباً») باقٍ كما كان: الطلب للموقع وحده. */
           const body = apple ? (
             <>
               {count}
               <span className="sp-price">{applePrices.get(p.games)}</span>
+            </>
+          ) : !isNativeApp ? (
+            <>
+              {count}
+              <span className="sp-price">
+                {p.price} <small>د.ك</small>
+              </span>
             </>
           ) : (
             <>
