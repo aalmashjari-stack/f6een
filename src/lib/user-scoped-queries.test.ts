@@ -20,7 +20,7 @@ function makeChain(rows: unknown) {
   const eqs: [string, unknown][] = []
   const result = { data: rows, error: null }
   const chain: Record<string, unknown> = {}
-  for (const k of ['select', 'order', 'limit', 'range', 'insert', 'upsert', 'update']) {
+  for (const k of ['select', 'order', 'limit', 'range', 'insert', 'upsert', 'update', 'is', 'or']) {
     chain[k] = vi.fn(() => chain)
   }
   chain.eq = vi.fn((col: string, val: unknown) => {
@@ -51,7 +51,8 @@ vi.mock('./supabase', () => ({
   },
 }))
 
-const { fetchBalance, fetchOpenSession, fetchProfile, fetchMyGames } = await import('./games')
+const { fetchBalance, fetchOpenSession, fetchProfile, fetchMyGames, fetchReplaySources } =
+  await import('./games')
 const { fetchServerUsedIds } = await import('./usedQuestions')
 
 beforeEach(() => {
@@ -65,6 +66,13 @@ describe('كلّ قراءةٍ تقيّد نفسها بصاحب الجلسة', ()
     ['fetchProfile', () => fetchProfile(), 'profiles', 'id'],
     ['fetchOpenSession', () => fetchOpenSession(), 'sessions', 'user_id'],
     ['fetchMyGames', () => fetchMyGames(), 'sessions', 'user_id'],
+    /* لا صفوف في البديل فتردّ «لا تُعاد» — والمُمسَك هو الاستعلام قبلها. */
+    [
+      'fetchReplaySources',
+      () => fetchReplaySources('0476fcfb-6bee-49e5-8677-96af14fcdf9b').catch(() => {}),
+      'sessions',
+      'user_id',
+    ],
     ['fetchServerUsedIds', () => fetchServerUsedIds(), 'used_questions', 'user_id'],
   ]
 

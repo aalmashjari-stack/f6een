@@ -26,6 +26,8 @@ import {
   pendingClose,
   saveSessionState,
   startSession,
+  fetchReplaySources,
+  startReplay,
 } from './lib/games'
 import type { ServerSession } from './lib/games'
 import { pushUsedIds, syncUsedIds, touchUsedIds } from './lib/usedQuestions'
@@ -33,6 +35,8 @@ import { applyCachedBlocked, flushPendingReports, reportQuestion, syncBlocked } 
 import { applyCachedCategories, applyCachedOverlay, syncCategories, syncOverlay } from './lib/questionOverlay'
 import { AccountMenu } from './components/AccountMenu'
 import { ContactPanel, RulesPanel, ShopPanel, type PayReturn } from './components/SitePanels'
+import { GamesPanel } from './components/GamesPanel'
+import { createReplaySession } from './game/replay'
 import { reconcilePayments, takeReturnedPayment, verifyPayment } from './lib/payments'
 import { onAppleTransaction, redeemUnfinished } from './lib/iap'
 import { QuitGame } from './components/QuitGame'
@@ -190,7 +194,7 @@ export default function App() {
   const [introDone, setIntroDone] = useState(false)
   /* صفحة القائمة المفتوحة خارج اللعب: شراء الألعاب · حسابي · تواصل معنا.
      واحدة في كل لحظة، وتعيش هنا لأنّ «حسابي» يحتاج الجلسة والرصيد. */
-  const [navPage, setNavPage] = useState<'buy' | 'account' | 'rules' | 'contact' | null>(null)
+  const [navPage, setNavPage] = useState<'buy' | 'account' | 'rules' | 'games' | 'contact' | null>(null)
   const session = useSession()
   const uid = session?.user.id ?? null
   /* رابطُ الاستعادة: يُفحص نفعُه لا وجودُه — انظر `useRecoveryMode`. */
@@ -561,6 +565,27 @@ export default function App() {
     [uid, refreshBalance],
   )
 
+  /**
+   * إعادة لعبةٍ مشتراة — مجّاناً، بفرقها وفئاتها وأسئلتها (علي ١ ديسمبر ٢٠٢٦).
+   *
+   * تُقرأ لقطات اللعبة وإعاداتها، ويُبنى منها السيناريو (`replay.ts`)، ثمّ
+   * `start_replay` تُنشئ الجلسة بلا خصم. وكالبدء: ما يُعتمد ما رجع — جلسةٌ
+   * مفتوحة سابقة تُستأنف بدل الإعادة.
+   */
+  const replay = useCallback(async (sourceId: string) => {
+    const fresh = createReplaySession(sourceId, await fetchReplaySources(sourceId))
+    let row = await startReplay(sourceId, encodeState(fresh))
+    const close = unresumable(row)
+    if (close) {
+      await closeSessionDurably(row.id, close.status, close.state)
+      row = await startReplay(sourceId, encodeState(fresh))
+      if (unresumable(row)) throw new Error('bad_session')
+    }
+    setNavPage(null)
+    setSessionId(row.id)
+    dispatch({ t: 'RESUME', state: decodeState(row.state) })
+  }, [])
+
   /* الانسحاب يُغلق الجلسة ولا يُعيد الرصيد — «الخصم عند الإنشاء لا عند
      الإتمام» (SPEC ٣). ولو بقيت مفتوحة لعاد إليها أوّل بدءٍ بعدها، فوجد
      اللاعب لعبةً هجرها تُفرض عليه. */
@@ -662,6 +687,7 @@ export default function App() {
           />
         )}
         {navPage === 'rules' && <RulesPanel onClose={() => setNavPage(null)} />}
+        {navPage === 'games' && uid && <GamesPanel onClose={() => setNavPage(null)} onReplay={replay} />}
         {navPage === 'contact' && (
           <ContactPanel onClose={() => setNavPage(null)} email={session?.user.email ?? undefined} />
         )}

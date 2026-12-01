@@ -4,6 +4,7 @@ import { BOARD_LEVELS } from './levels'
 import type { Question } from './types'
 import { drawStage3Queue } from './draw'
 import { playableCategories } from './bank'
+import type { ReplayScript } from './replay'
 
 /* ============================ الثوابت — القسم ٢ ============================ */
 // وضع اختبار سريع: أضف ?fast للرابط لتقليص المؤقتات ×١٠ (للتنقّل السريع فقط، لا يؤثّر على اللعب العادي).
@@ -172,6 +173,9 @@ export interface GameState {
   reportedQuestionIds: string[]
   /** نتيجةُ كلّ سؤالٍ حُكم عليه في الجلسة، بمعرّفه — انظر `QuestionResult`. */
   results: Record<string, QuestionResult>
+
+  /** إعادةُ لعبةٍ سابقة: أيُّ سؤالٍ ظهر في كلّ موضع — انظر `replay.ts`. `null` للّعبة الجديدة. */
+  replay: ReplayScript | null
 }
 
 export type StageKey = 's1' | 's2' | 's3' | 'tie'
@@ -327,6 +331,7 @@ export function createSession(input: SetupInput, used: Set<string> = loadUsedIds
     s3Counts: { correct: [0, 0], wrong: [0, 0] },
     reportedQuestionIds: [],
     results: {},
+    replay: null,
   }
 }
 
@@ -346,8 +351,10 @@ export function createSession(input: SetupInput, used: Set<string> = loadUsedIds
  */
 export type StoredState = Omit<
   GameState,
-  'usedQuestionIds' | 's2Pairs' | 'results' | 's2Final' | 's2Champion'
+  'usedQuestionIds' | 's2Pairs' | 'results' | 's2Final' | 's2Champion' | 'replay'
 > & {
+  /** ولقطةٌ سبقت إعادة اللعبة (١ ديسمبر ٢٠٢٦) لعبةٌ جديدة. */
+  replay?: ReplayScript | null
   usedQuestionIds: string[]
   /** لقطةٌ سبقت ذاكرة المواجهات (٢١ سبتمبر ٢٠٢٦) تُستأنف بلا مواجهاتٍ سابقة. */
   s2Pairs?: [number, number][]
@@ -372,6 +379,7 @@ export function decodeState(s: StoredState): GameState {
     results: s.results ?? {},
     s2Final: s.s2Final ?? false,
     s2Champion: s.s2Champion ?? null,
+    replay: s.replay ?? null,
   }
 }
 
@@ -443,6 +451,20 @@ export function isStoredState(x: unknown): x is StoredState {
     }
   })()
   if (!phaseOk) return false
+  /* السيناريو يُقرأ في السحب: معرّفاتٌ نصّيّة في مواضعها، وإلّا فاللقطة معطوبة. */
+  const replayOk = (v: unknown) => {
+    if (!v || typeof v !== 'object') return false
+    const r = v as Record<string, unknown>
+    const ids = (x: unknown) => Array.isArray(x) && x.every((id) => typeof id === 'string')
+    return (
+      typeof r.of === 'string' &&
+      !!r.s1 &&
+      typeof r.s1 === 'object' &&
+      Object.values(r.s1 as object).every((id) => typeof id === 'string') &&
+      ids(r.s2) &&
+      ids(r.tie)
+    )
+  }
   return (
     teamId(s.startingTeam) &&
     arr('usedQuestionIds') &&
@@ -470,6 +492,7 @@ export function isStoredState(x: unknown): x is StoredState {
     ['correct', 'wrong'].every((k) => pair(s3Counts?.[k])) &&
     arr('reportedQuestionIds') &&
     (s.results === undefined || obj('results')) &&
+    (s.replay === undefined || s.replay === null || replayOk(s.replay)) &&
     (s.s2Final === undefined || typeof s.s2Final === 'boolean') &&
     (s.timerEndsAt === undefined || s.timerEndsAt === null || num('timerEndsAt')) &&
     (s.s3Queue as unknown[]).every(question)
