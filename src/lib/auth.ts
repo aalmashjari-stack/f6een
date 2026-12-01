@@ -18,6 +18,8 @@ function initSocial() {
   if (!socialReady) {
     socialReady = SocialLogin.initialize({
       google: { iOSClientId: IOS_CLIENT_ID, webClientId: WEB_CLIENT_ID },
+      /* آبل في iOS وحده: ورقةُ النظام لا تحتاج معرّفاً ولا رابط رجوع (`''`). */
+      ...(canSignInWithApple ? { apple: { redirectUrl: '' } } : {}),
     })
   }
   return socialReady
@@ -102,6 +104,96 @@ async function signInWithGoogleNative() {
   if (error) throw error
 }
 
+/**
+ * «سجل دخولك عبر Apple» — في تطبيق iOS وحده.
+ *
+ * شرطُ متجر آبل (Guideline 4.8): تطبيقٌ فيه دخولٌ بغوغل يعرض معه دخولاً يحفظ
+ * الخصوصيّة (الاسم والبريد وحدهما، وإخفاء البريد). والموقع وأندرويد بلا زرّ:
+ * الشرط على تطبيق iOS، ودخول آبل في الويب يحتاج «Services ID» ورابطاً.
+ */
+export const canSignInWithApple = isNativeApp && !isAndroid
+
+/**
+ * المسار كغوغل الأصليّ تماماً: ورقةُ النظام تعطي `idToken`، و`signInWithIdToken`
+ * يبادله بجلسة. و`nonce` بالصيغتين نفسيهما: البصمة إلى آبل (تُدرجها في الرمز
+ * كما هي) والخام إلى Supabase (يهشّئ ويقارن). ومعرّفُ الحزمة `com.f6een.app`
+ * يجب أن يكون في Supabase ← Providers ← Apple ← Client IDs، وإلّا رُفض الرمز.
+ *
+ * والاسم لا يأتي إلّا **في أوّل دخولٍ** على الإطلاق (آبل لا تعيده بعدها)، ولا
+ * يحمله الرمز — فيُكتب في `user_metadata` بالحقول نفسها التي يكتبها التسجيل
+ * بالبريد، ما دام فارغاً.
+ */
+export async function signInWithApple() {
+  if (!canSignInWithApple) throw new Error('الدخول عبر آبل في تطبيق الآيفون وحده')
+  await initSocial()
+  const rawNonce = crypto.randomUUID()
+  const res = await SocialLogin.login({
+    provider: 'apple',
+    options: { scopes: ['name', 'email'], nonce: await sha256Hex(rawNonce) },
+  })
+  const r = res.provider === 'apple' ? res.result : null
+  if (!r?.idToken) throw new Error('لم تُرجِع آبل رمزَ هويّة')
+  const { data, error } = await supabase.auth.signInWithIdToken({
+    provider: 'apple',
+    token: r.idToken,
+    nonce: rawNonce,
+  })
+  if (error) throw error
+  const first = r.profile.givenName?.trim() ?? ''
+  const last = r.profile.familyName?.trim() ?? ''
+  if ((first || last) && !data.user?.user_metadata?.first_name) {
+    /* فشلُ حفظ الاسم لا يُفشل الدخول: الجلسة قامت، والاسم زينة. */
+    await supabase.auth
+      .updateUser({ data: { first_name: first, last_name: last, full_name: `${first} ${last}`.trim() } })
+      .catch(() => {})
+  }
+}
+
+/** ألغى اللاعب ورقة آبل بنفسه (ASAuthorizationError.canceled = 1001) — ليس خطأً يُعرض. */
+export function isAppleCancel(e: unknown): boolean {
+  const m = e instanceof Error ? e.message : String((e as { message?: unknown })?.message ?? e ?? '')
+  return /1001|cancel/i.test(m)
+}
+
+/** هل في الجلسة الحاليّة هويّةُ آبل؟ (من دخل عبر آبل ولو مرّةً) */
+async function hasAppleIdentity(): Promise<boolean> {
+  const { data } = await supabase.auth.getUser()
+  return !!data.user?.identities?.some((i) => i.provider === 'apple')
+}
+
+/**
+ * إلغاءُ ربط آبل قبل حذف الحساب — شرطُ آبل (Guideline 5.1.1(v)): الحذفُ يُلغي
+ * الرمز عند آبل نفسها. لا نخزّن رموز آبل، فنطلب الآن رمزَ تفويضٍ جديداً (ورقةُ
+ * النظام بـFace ID) ونرسله إلى الخادم، وهو يبادله ويُلغيه بمفتاحه (`appleSiwa.mjs`).
+ *
+ * يُرجع `false` إن ألغى اللاعب الورقة — فيتوقّف الحذف ولا يُكمَل نصفُه. وعطلُ
+ * الخادم أو آبل لا يمنع الحذف: الحسابُ حقُّ صاحبه، والإلغاء يُسجَّل في الخادم.
+ */
+async function revokeAppleLink(): Promise<boolean> {
+  if (!canSignInWithApple || !(await hasAppleIdentity())) return true
+  await initSocial()
+  let code: string | undefined
+  try {
+    const res = await SocialLogin.login({ provider: 'apple', options: { scopes: [] } })
+    /* بلا useProperTokenExchange تحمل `accessToken.token` رمزَ التفويض نفسه. */
+    code = res.provider === 'apple' ? (res.result.accessToken?.token ?? undefined) : undefined
+  } catch {
+    return false
+  }
+  if (!code) return true
+  try {
+    await fetch('https://f6een.com/api/apple/siwa/revoke', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ code }),
+      signal: AbortSignal.timeout(20_000),
+    })
+  } catch {
+    /* انظر أعلاه: لا يمنع الحذف */
+  }
+  return true
+}
+
 /** بصمة SHA-256 نصّاً ستّ‑عشريّاً — الصيغة التي يحسبها Supabase للمقارنة. */
 async function sha256Hex(input: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
@@ -182,6 +274,8 @@ export function useSession(): Session | null | undefined {
  * التطبيق يظنّه داخلاً حتى ينتهي صلاحيّة الرمز.
  */
 export async function deleteAccount() {
+  /* من دخل عبر آبل: إلغاءُ الربط عند آبل أوّلاً. وإن ألغى ورقة التأكيد لم يُحذف شيء. */
+  if (!(await revokeAppleLink())) throw new Error('أُلغي تأكيد آبل — لم يُحذف الحساب')
   const { error } = await supabase.rpc('delete_own_account')
   if (error) throw error
   await supabase.auth.signOut()

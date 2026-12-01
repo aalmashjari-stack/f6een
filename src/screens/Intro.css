@@ -28,6 +28,9 @@ body .screen.intro {
   transition:transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s cubic-bezier(.2,.8,.2,1);
 }
 .g-logo { width:1.3em; height:1.3em; flex:none; }
+/* زرّ آبل أسود بنصٍّ أبيض — من الألوان الثلاثة التي تجيزها إرشادات آبل لزرّها. */
+.method.apple { background:#000; color:#fff; }
+.a-logo { width:1.05em; height:1.25em; flex:none; margin-top:-.15em; }
 .method:not(:disabled):hover { transform:translate(-2px,-2px); box-shadow:0 0 0 2.5px var(--n-edge), 6px 7px 0 var(--n-edge); }
 .method:not(:disabled):active { transform:translate(3px,4px); box-shadow:0 0 0 2.5px var(--n-edge), 1px 1px 0 var(--n-edge); }
 /* آبل معطّلة بسببٍ مكتوب في title: باهتةٌ بلا ظلّ، كي لا تُقرأ زرّاً حيّاً. */
