@@ -99,8 +99,6 @@
 }
 .bcell.played .bc-level { color:var(--spent-text); }
 
-.board-note { flex:none; }
-
 /* الشاشة الضيّقة: عمودان بدل ثلاثة — ثلاثة أعمدة تجعل رسمةَ الفئة
    أضيق من أن تُعرَف، والارتفاع هنا فائض لا شحيح. */
 @media (max-width:900px) { .s1-board { --cols:2; } }
@@ -117,5 +115,4 @@
   .bh-plate { padding:clamp(8px,2dvh,14px) 3px 3px; }
   .bh-owner { display:none; }
   .blevels { gap:3px; }
-  .board-note { display:none; }
 }

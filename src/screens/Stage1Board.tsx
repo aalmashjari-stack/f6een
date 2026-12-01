@@ -22,7 +22,6 @@ import stage1BoardCss from './Stage1Board.css?inline'
  */
 export function Stage1Board({ state, dispatch }: { state: GameState; dispatch: (a: Action) => void }) {
   const owner = stage1Owner(state.s1Index, state.startingTeam)
-  const ownerTeam = state.teams[owner]
 
   function pick(category: string, level: (typeof STAGE1_LEVELS)[number]) {
     if (state.s1Played.includes(cellKey(category, level))) return
@@ -84,8 +83,6 @@ export function Stage1Board({ state, dispatch }: { state: GameState; dispatch: (
           ))}
         </div>
       </div>
-
-      <div className="action-note board-note">يختار {ownerTeam.name} الخليّة، والحكم يضغطها</div>
 
       <style>{stage1BoardCss}</style>
     </div>
