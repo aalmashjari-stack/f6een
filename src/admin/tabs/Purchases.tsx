@@ -50,7 +50,7 @@ export function Purchases() {
         r === 'sent'
           ? 'أُرسل الإيصال'
           : r === 'not_configured'
-            ? 'الإيصال غير مُعَدّ بعد — مفتاح ZeptoMail ليس في Vault'
+            ? 'الإيصال غير مُعَدّ بعد — مفتاح Resend ليس في Vault (resend_api_key)'
             : 'تعذّر إرسال الإيصال: ' + r,
       )
       reload()

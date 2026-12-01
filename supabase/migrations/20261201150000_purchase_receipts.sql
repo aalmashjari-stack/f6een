@@ -1,15 +1,21 @@
 -- إيصال الشراء على البريد — قرار علي ٢٧ نوفمبر ٢٠٢٦: «نرسل من عندنا»، لا من ماي فاتورة.
+-- والمزوّد Resend (قرار علي ١ ديسمبر ٢٠٢٦: «نخليهم كلهم يمرون عن طريق resend»)،
+-- وهو نفسه ما يحمل رسائل Supabase (التأكيد والاستعادة) عبر Custom SMTP.
 --
--- يُرسَل من القاعدة نفسها عبر ZeptoMail (Zoho) بامتداد http، كما تُكلَّم ماي فاتورة،
--- من noreply@f6een.com إلى بريد الحساب، لحظةَ تأكيد الدفع في `pay_settle`.
+-- يُرسَل من القاعدة نفسها بامتداد http، كما تُكلَّم ماي فاتورة، من noreply@f6een.com
+-- إلى بريد الحساب، لحظةَ تأكيد الدفع في `pay_settle`.
 -- **فشلُ الإرسال لا يمسّ الدفع**: يُسجَّل في `receipt_error` والرصيدُ قد أُضيف،
 -- ويُعاد من لسان «المشتريات» (`admin_send_receipt`).
 --
 -- الإعداد — في SQL Editor بيد علي، ولا يُكتب المفتاح في ملفّ:
---   select vault.create_secret('<Send Mail Token>', 'zeptomail_token');
+--   select vault.create_secret('re_…', 'resend_api_key');
 -- وبلا السرّ لا يُرسَل شيء (`receipt_error = 'not_configured'`) — فهذه الهجرة آمنةٌ
--- قبل إعداد ZeptoMail. والمضيف https://api.zeptomail.com افتراضاً؛ وإن كان حساب
--- Zoho في مركز بياناتٍ آخر: select vault.create_secret('https://api.zeptomail.eu', 'zeptomail_host');
+-- قبل إعداد Resend.
+--
+-- من توثيق Resend (قُرئ ١ ديسمبر ٢٠٢٦): POST https://api.resend.com/emails بـ
+-- `Authorization: Bearer`، والنجاح 200 بـ{"id"}. و**`User-Agent` شرط** — بدونه 403
+-- (رمز 1010) والمفتاح سليم. و`Idempotency-Key` بمعرّف الشراء والدقيقة: نقرتان على
+-- «أرسل» في الدقيقة نفسها رسالةٌ واحدة، وإعادةٌ مقصودة بعدها تُرسَل.
 
 alter table public.purchases
   add column if not exists receipt_no      integer unique,
@@ -71,7 +77,7 @@ $$;
 revoke execute on function public.receipt_html(public.purchases, text) from public, anon, authenticated;
 
 -- ─── الإرسال ──────────────────────────────────────────────────────────────
--- داخليّة. تُعطي رقم الإيصال إن لم يكن، وتنادي ZeptoMail، وتسجّل النتيجة. لا ترفع
+-- داخليّة. تُعطي رقم الإيصال إن لم يكن، وتنادي Resend، وتسجّل النتيجة. لا ترفع
 -- خطأً أبداً — تُرجع 'sent' أو سبب الفشل — كي لا تُسقط معاملة الدفع التي نادتها.
 create function public.send_receipt(p_purchase uuid)
 returns text
@@ -83,7 +89,6 @@ declare
   p     public.purchases;
   email text;
   tok   text;
-  host  text;
   r     extensions.http_response;
   why   text;
 begin
@@ -97,8 +102,7 @@ begin
     return 'no_email';
   end if;
 
-  select decrypted_secret into tok from vault.decrypted_secrets where name = 'zeptomail_token';
-  select decrypted_secret into host from vault.decrypted_secrets where name = 'zeptomail_host';
+  select decrypted_secret into tok from vault.decrypted_secrets where name = 'resend_api_key';
   if tok is null then
     update public.purchases set receipt_error = 'not_configured' where id = p.id;
     return 'not_configured';
@@ -113,15 +117,17 @@ begin
     perform extensions.http_set_curlopt('CURLOPT_TIMEOUT_MS', '10000');
     select * into r from extensions.http((
       'POST',
-      rtrim(coalesce(host, 'https://api.zeptomail.com'), '/') || '/v1.1/email',
-      array[extensions.http_header('Authorization', 'Zoho-enczapikey ' || tok),
+      'https://api.resend.com/emails',
+      array[extensions.http_header('Authorization', 'Bearer ' || tok),
+            extensions.http_header('User-Agent', 'f6een/1.0'),
+            extensions.http_header('Idempotency-Key', 'receipt-' || p.id::text || '-' || to_char(now(), 'YYYYMMDDHH24MI')),
             extensions.http_header('Accept', 'application/json')],
       'application/json',
       jsonb_build_object(
-        'from', jsonb_build_object('address', 'noreply@f6een.com', 'name', 'فطين'),
-        'to', jsonb_build_array(jsonb_build_object('email_address', jsonb_build_object('address', email))),
+        'from', 'فطين <noreply@f6een.com>',
+        'to', jsonb_build_array(email),
         'subject', 'إيصال شراء — فطين ' || 'F6-' || lpad(p.receipt_no::text, 6, '0'),
-        'htmlbody', public.receipt_html(p, email)
+        'html', public.receipt_html(p, email)
       )::text
     )::extensions.http_request);
   exception when others then
@@ -141,7 +147,7 @@ $$;
 revoke execute on function public.send_receipt(uuid) from public, anon, authenticated;
 
 -- ─── التسوية تُرسل الإيصال، وتحفظ وسيلة الدفع ────────────────────────────
--- كما في `20261126120000_web_payments.sql` حرفاً، مع سطرين: وسيلة الدفع من آخر
+-- كما في `20261126120000_web_payments.sql` حرفاً (ولم تُعِد تعريفَها هجرةٌ بعدها حتى ١ ديسمبر)، مع سطرين: وسيلة الدفع من آخر
 -- عمليّةٍ ناجحة في ردّ ماي فاتورة، والإيصال بعد إضافة الرصيد في كتلةٍ تبتلع الخطأ.
 create or replace function public.pay_settle(p_purchase uuid)
 returns text
