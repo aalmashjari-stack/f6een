@@ -168,6 +168,8 @@ let effective: Question[] = ALL_QUESTIONS
 const byCatLevel = new Map<string, Question[]>()
 /** فهرسة بالمستوى فقط — لسحب الحق ما تلحق (بلا تصنيف). */
 const byLevel = new Map<Level, Question[]>()
+/** فهرسة بالمعرّف — لإعادة لعبةٍ سابقة بأسئلتها نفسها (`replay.ts`). */
+const playable = new Map<string, Question>()
 
 const key = (category: string, level: Level) => `${category}|${level}`
 
@@ -194,8 +196,10 @@ function rebuild() {
 
   byCatLevel.clear()
   byLevel.clear()
+  playable.clear()
   for (const q of effective) {
     if (!imageInThisBuild(q)) continue
+    playable.set(q.id, q)
     const k = key(q.category, q.level)
     if (!byCatLevel.has(k)) byCatLevel.set(k, [])
     byCatLevel.get(k)!.push(q)
@@ -362,6 +366,16 @@ export function blockedQuestionIds(): Set<string> {
 
 const allowed = (list: Question[]): Question[] =>
   blocked.size === 0 ? list : list.filter((q) => !blocked.has(q.id))
+
+/**
+ * السؤال كما يُلعب **الآن** بمعرّفه — لإعادة لعبةٍ سابقة (قرار علي ١ ديسمبر
+ * ٢٠٢٦: المعدَّل بنسخته الجديدة). `null` لما حُذف أو حُجب أو لا صورةَ له في
+ * هذا الإصدار — فيُسحب بدله.
+ */
+export function playableById(id: string): Question | null {
+  if (blocked.has(id)) return null
+  return playable.get(id) ?? null
+}
 
 export function poolByCatLevel(category: string, level: Level): Question[] {
   return allowed(byCatLevel.get(key(category, level)) ?? [])

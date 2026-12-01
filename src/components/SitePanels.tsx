@@ -38,7 +38,7 @@ export const PACKS = [
   { games: 10, was: '20.000', price: '8.500', per: '0.850' },
 ]
 
-function Veil({
+export function Veil({
   onClose,
   label,
   children,

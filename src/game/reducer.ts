@@ -1,5 +1,5 @@
 import type { Level, Mark, Question, TeamId } from './types'
-import { familiesOf } from './bank'
+import { familiesOf, playableById } from './bank'
 import { drawDerby, drawOne, drawStage3Queue } from './draw'
 import {
   GameState,
@@ -69,12 +69,32 @@ export type Action =
  * في `draw.ts`، وذاكرةُ الحساب ليّنة تُعاد من أقدمها — انظر `DrawGuards`.
  */
 const excludedIds = (s: GameState): Set<string> =>
-  new Set([...s.askedQuestionIds, ...s.s3Queue.slice(s.s3Pos).map((q) => q.id)])
+  new Set([...s.askedQuestionIds, ...s.s3Queue.slice(s.s3Pos).map((q) => q.id), ...scriptIds(s)])
+
+/** أسئلة السيناريو كلُّها في إعادة لعبة — محجوزةٌ لمواضعها فلا يأخذها سحبٌ بديل قبلها. */
+const scriptIds = (s: GameState): string[] =>
+  s.replay ? [...Object.values(s.replay.s1), ...s.replay.s2, ...s.replay.tie].filter(Boolean) : []
+
+/**
+ * سؤالُ هذا الموضع في إعادة لعبة (`replay.ts`) — بنسخته الجارية — أو `null`
+ * فيُسحب كما في أيّ جلسة: لعبةٌ جديدة، أو موضعٌ لم يُبلغ أوّل مرّة، أو سؤالٌ
+ * حُذف منذ ذلك. ولا يُعرض ما ظهر في هذه الجلسة: «لا سؤال يظهر مرّتين» تبقى.
+ */
+const scripted = (s: GameState, id: string | undefined, category?: string): Question | null => {
+  if (!id || s.askedQuestionIds.includes(id)) return null
+  const q = playableById(id)
+  return q && (category === undefined || q.category === category) ? q : null
+}
 
 /** قوالب ممنوعة الآن: ما ظهر في الجلسة + ما ينتظر دوره في طابور الحق ما تلحق. */
 const guardedFamilies = (s: GameState): Set<string> => {
   const fams = new Set(s.spentFamilies)
   for (const q of s.s3Queue.slice(s.s3Pos)) for (const fam of familiesOf(q)) fams.add(fam)
+  /* وقوالبُ السيناريو في الإعادة: سؤالٌ يُسحب بدل محذوفٍ لا يأخذ قالبَ سؤالٍ ينتظر موضعه. */
+  for (const id of scriptIds(s)) {
+    const q = s.askedQuestionIds.includes(id) ? null : playableById(id)
+    if (q) for (const fam of familiesOf(q)) fams.add(fam)
+  }
   return fams
 }
 
@@ -156,13 +176,15 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
       if (!state || state.phase !== 'stage1-board') return state
       const key = cellKey(action.category, action.level)
       if (state.s1Played.includes(key)) return state
-      const q = drawOne(
-        action.category,
-        action.level,
-        state.usedQuestionIds,
-        excludedIds(state),
-        guardedFamilies(state),
-      )
+      const q =
+        scripted(state, state.replay?.s1[key], action.category) ??
+        drawOne(
+          action.category,
+          action.level,
+          state.usedQuestionIds,
+          excludedIds(state),
+          guardedFamilies(state),
+        )
       const next = {
         ...burn(state, q),
         s1Cell: { category: action.category, level: action.level },
@@ -266,7 +288,10 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
       /* السؤال يُسحب هنا لا في شاشةٍ تالية: الديربي بلا اختيار تصنيف منذ
          ٤ سبتمبر ٢٠٢٦ (SPEC ٥)، فلم يبقَ بين اختيار اللاعبين والسؤال شيء.
          ومخزونه سهل ومتوسط من فئاته (١٥ سبتمبر) — انظر `drawDerby`. */
-      const q = drawDerby(state.usedQuestionIds, excludedIds(state), guardedFamilies(state))
+      /* في الإعادة: سؤالُ الجولة بترتيبها — وعددُ المواجهات قبلها هو رقمها، والختاميّة منها. */
+      const q =
+        scripted(state, state.replay?.s2[state.s2Pairs.length]) ??
+        drawDerby(state.usedQuestionIds, excludedIds(state), guardedFamilies(state))
       return {
         ...burn(state, q),
         s2Sel: action.sel,
@@ -431,7 +456,11 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
       if (state.teams[0].score !== state.teams[1].score) return { ...state, phase: 'endgame' }
       /* مثل الديربي تماماً (قرار علي ٢٥ سبتمبر ٢٠٢٦): سهل ومتوسط من فئات
          الديربي بلا اختيار تصنيف. كان صعباً من فئةٍ عشوائية بين الفئات كلّها. */
-      const q = drawDerby(state.usedQuestionIds, excludedIds(state), guardedFamilies(state))
+      /* في الإعادة: أسئلة الحسم بترتيبها — ورقمُ هذا ما حُكم قبله منها. */
+      const tieShown = Object.values(state.results).filter((r) => r.st === 4).length
+      const q =
+        scripted(state, state.replay?.tie[tieShown]) ??
+        drawDerby(state.usedQuestionIds, excludedIds(state), guardedFamilies(state))
       return {
         ...burn(state, q),
         currentCategory: q.category,

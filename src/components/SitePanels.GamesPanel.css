@@ -1,0 +1,37 @@
+/*
+  «ألعابي» — سجلّ الألعاب وزرّ الإعادة (علي ١ ديسمبر ٢٠٢٦). الصفّ هو صفّ «ألعابي»
+  القديم في «حسابي» (حُذف ٢٦ نوفمبر) بلغة لوح القائمة: حدُّ حبرٍ وظلٌّ مزاح.
+*/
+.gp-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.gp-row {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 14px; border-radius:14px;
+  background:var(--n-bg, #FFF8EE);
+  box-shadow:0 0 0 2px var(--n-edge, #22201C);
+}
+.gp-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.gp-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.gp-date { font-size:13px; font-weight:800; color:var(--n-ink-2, #57524A); direction:ltr; unicode-bidi:isolate; }
+.gp-tag {
+  font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px;
+  background:var(--n-surface, #fff); color:var(--n-ink-2, #57524A);
+  box-shadow:0 0 0 1.5px rgba(34,32,28,.25);
+}
+.gp-teams { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:clamp(14px,1.7vw,16px); font-weight:700; }
+.gp-team { display:inline-flex; align-items:baseline; gap:6px; color:var(--n-ink-2, #57524A); }
+/* الرقم معزول اتّجاهيّاً: النقاط تنزل تحت الصفر، و«−10» يُقلب بلا عزل. */
+.gp-score { direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; }
+.gp-team.win { color:var(--n-brand, #E8542F); font-weight:900; }
+.gp-sep { color:var(--n-ink-3, #948CA8); }
+.gp-again {
+  flex:none; font:inherit; font-weight:800; cursor:pointer;
+  font-size:clamp(13px,1.6vw,15px); padding:8px 16px; border:0; border-radius:999px;
+  background:var(--n-a-tint, #FFCE3C); color:var(--n-ink, #22201C);
+  box-shadow:0 0 0 2px var(--n-edge, #22201C), 3px 4px 0 var(--n-edge, #22201C);
+  transition:transform .12s ease;
+}
+.gp-again:hover:not(:disabled) { transform:translateY(-2px); }
+.gp-again:active:not(:disabled) { transform:translateY(1px); }
+.gp-again:disabled { cursor:default; opacity:.6; }
+.gp-again:focus-visible { outline:3px solid var(--n-brand, #E8542F); outline-offset:3px; }
+.gp-err { margin:0; text-align:center; font-size:13px; font-weight:800; color:var(--n-brand, #E8542F); }

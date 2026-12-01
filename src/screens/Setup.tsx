@@ -90,7 +90,7 @@ export function Setup({
   onStart: (input: SetupInput) => Promise<void> | void
   balance?: number | null
   /** قائمة الرأس: شراء الألعاب · حسابي · تواصل معنا — تُفتح صفحاتها في App. */
-  onNav?: (page: 'buy' | 'account' | 'rules' | 'contact') => void
+  onNav?: (page: 'buy' | 'account' | 'rules' | 'games' | 'contact') => void
 }) {
   const [last] = useState(loadLastTeams)
   const [names, setNames] = useState<[string, string]>(last?.names ?? ['', ''])
@@ -394,6 +394,16 @@ export function Setup({
                 }}
               >
                 شرح اللعبة
+              </button>
+              {/* «ألعابي» بجانب «شرح اللعبة» (علي ١ ديسمبر ٢٠٢٦): السجلّ وإعادة المشتراة. */}
+              <button
+                className="hnav hnav-games"
+                onClick={() => {
+                  setMenuOpen(false)
+                  onNav('games')
+                }}
+              >
+                ألعابي
               </button>
               <button
                 className="hnav hnav-contact"

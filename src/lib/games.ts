@@ -222,6 +222,8 @@ export interface GameSummary {
   id: string
   status: 'open' | 'finished' | 'abandoned'
   createdAt: string
+  /** بدأت برصيدٍ مشترى — وحدها تُعاد (قرار علي ١ ديسمبر ٢٠٢٦: «المجّانيّة لا تُعاد»). */
+  paid: boolean
   /** أسماء الفريقين ونتيجتهما. `null` لجلسةٍ حُفظت بشكل حالةٍ لا يحمل الفرق. */
   teams: { name: string; score: number }[] | null
 }
@@ -240,8 +242,10 @@ export interface GameSummary {
 export async function fetchMyGames(limit = 50): Promise<GameSummary[]> {
   const { data, error } = await supabase
     .from('sessions')
-    .select('id, status, created_at, teams:state->teams')
+    .select('id, status, created_at, paid, teams:state->teams')
     .eq('user_id', await currentUserId())
+    /* الإعادات ليست ألعاباً: تُلعب من أصلها، ولا تُعرض صفّاً ثانياً له. */
+    .is('replay_of', null)
     .order('created_at', { ascending: false })
     .limit(limit)
   if (error) throw error
@@ -249,6 +253,7 @@ export async function fetchMyGames(limit = 50): Promise<GameSummary[]> {
     id: r.id as string,
     status: r.status as GameSummary['status'],
     createdAt: r.created_at as string,
+    paid: r.paid === true,
     teams: Array.isArray(r.teams)
       ? (r.teams as { name: string; score: number }[]).map((t) => ({
           name: String(t?.name ?? ''),
@@ -256,4 +261,46 @@ export async function fetchMyGames(limit = 50): Promise<GameSummary[]> {
         }))
       : null,
   }))
+}
+
+/* ======================= إعادة اللعبة ======================= */
+
+/** هل تُعاد هذه اللعبة؟ المشتراة المنتهية وحدها — والمنسحبة منها (قرار علي). */
+export function replayable(g: GameSummary): boolean {
+  return g.paid && g.status !== 'open'
+}
+
+/**
+ * لقطات اللعبة وإعاداتها — الأصل أوّلاً ثمّ إعاداته بترتيب الزمن.
+ *
+ * الإعادة تُبنى منها كلّها لا من الأصل وحده (`mergePlayed`): ما سُحب جديداً
+ * في إعادة منسحبةٍ يثبت مع اللعبة، فتأخذه الإعادة التالية نفسه.
+ */
+export async function fetchReplaySources(id: string): Promise<StoredState[]> {
+  /* المعرّف يدخل نصَّ المرشّح: uuid وحده، فلا يُحقن فيه شرطٌ آخر. */
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error('not_replayable')
+  const { data, error } = await supabase
+    .from('sessions')
+    .select('id, state, replay_of, created_at')
+    .eq('user_id', await currentUserId())
+    .or(`id.eq.${id},replay_of.eq.${id}`)
+    .order('created_at', { ascending: true })
+  if (error) throw error
+  const rows = data ?? []
+  const origin = rows.find((r) => r.id === id)
+  if (!origin) throw new Error('not_replayable')
+  return [origin, ...rows.filter((r) => r.id !== id)].map((r) => r.state as StoredState)
+}
+
+/**
+ * بدء الإعادة — بلا خصم. والقاعدة تتحقّق أنّ الأصل لصاحبه ومشترى ومنتهٍ،
+ * وتردّ الجلسة المفتوحة إن وُجدت كما يفعل `start_session`.
+ */
+export async function startReplay(sourceId: string, state: StoredState): Promise<ServerSession> {
+  const { data, error } = await supabase.rpc('start_replay', { p_source: sourceId, initial_state: state })
+  if (error) {
+    if (error.message.includes('not_replayable')) throw new Error('هذه اللعبة لا تُعاد')
+    throw error
+  }
+  return { id: data.id as string, state: data.state as StoredState }
 }
