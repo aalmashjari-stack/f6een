@@ -34,10 +34,21 @@ describe('appleClientSecret', () => {
     ).toBe(true)
   })
 
-  it('المفتاح سطراً واحداً بـ\\n حرفيّة يعمل كالملفّ', () => {
-    const oneLine = pem.replace(/\n/g, '\\n')
-    expect(pemFromEnv(oneLine)).toBe(pem)
-    expect(pemFromEnv(pem)).toBe(pem)
+  it('المفتاح يُقرأ أيّاً كان شكل لصقه', () => {
+    const variants = [
+      pem, // الملفّ كما هو
+      pem.replace(/\n/g, '\\n'), // سطر واحد بـ\n حرفيّة
+      pem.replace(/\n/g, ' '), // الأسطر صارت مسافات
+      `"${pem.trim()}"`, // بين علامتَي تنصيص
+      pem.replace(/\n/g, '\r\n'), // نهايات ويندوز
+    ]
+    for (const v of variants) {
+      const out = pemFromEnv(v)
+      expect(out).toBe(pem)
+      expect(() =>
+        appleClientSecret({ teamId: 'T', keyId: 'K', clientId: 'c', privateKey: out }),
+      ).not.toThrow()
+    }
     expect(pemFromEnv(undefined)).toBeNull()
   })
 })
