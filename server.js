@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { verifyAppleJws } from './appleJws.mjs'
+import { appleClientSecret, pemFromEnv, revokeWithCode } from './appleSiwa.mjs'
 
 const ROOT = resolve(import.meta.dirname, 'dist')
 const PORT = Number(process.env.PORT) || 4173
@@ -246,6 +247,58 @@ async function appleNotification(req, res) {
   }
 }
 
+/* «تسجيل الدخول عبر آبل»: معرّف الخدمة هو حزمة التطبيق (الدخول من iOS وحده)،
+   ومفتاح «Sign in with Apple» من حساب المطوّر في متغيّرات Railway. */
+const SIWA_CLIENT_ID = process.env.APPLE_SIWA_CLIENT_ID ?? 'com.f6een.app'
+const SIWA_TEAM_ID = process.env.APPLE_TEAM_ID ?? '8P4B62L4C6'
+const SIWA_KEY_ID = process.env.APPLE_SIWA_KEY_ID
+const SIWA_PRIVATE_KEY = pemFromEnv(process.env.APPLE_SIWA_PRIVATE_KEY)
+
+/**
+ * `POST /api/apple/siwa/revoke` — يُلغي ربط آبل عند حذف الحساب (`appleSiwa.mjs`).
+ * يناديه التطبيق نفسه (أصلُه `capacitor://localhost`) بجسمٍ نصّيّ `{ code }` —
+ * نصٌّ لا JSON كي يبقى طلباً «بسيطاً» بلا استئذان CORS مسبق.
+ */
+async function appleSiwaRevoke(req, res) {
+  const reply = (code, body) =>
+    res
+      .writeHead(code, {
+        ...SECURITY_HEADERS,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Access-Control-Allow-Origin': '*',
+      })
+      .end(JSON.stringify(body))
+  const body = await readJson(req)
+  if (!body || typeof body.code !== 'string' || body.code.length > 2000)
+    return reply(400, { error: 'bad_request' })
+  if (!SIWA_KEY_ID || !SIWA_PRIVATE_KEY) {
+    console.error('siwa revoke: APPLE_SIWA_KEY_ID/APPLE_SIWA_PRIVATE_KEY غير مضبوطين')
+    return reply(503, { error: 'not_configured' })
+  }
+  let clientSecret
+  try {
+    clientSecret = appleClientSecret({
+      teamId: SIWA_TEAM_ID,
+      keyId: SIWA_KEY_ID,
+      clientId: SIWA_CLIENT_ID,
+      privateKey: SIWA_PRIVATE_KEY,
+    })
+  } catch (e) {
+    /* المفتاح في Railway لا يُقرأ مفتاحاً (لُصق ناقصاً أو بغير سطوره). */
+    console.error('siwa revoke: bad key:', e instanceof Error ? e.message : e)
+    return reply(500, { error: 'bad_key' })
+  }
+  try {
+    await revokeWithCode({ code: body.code, clientId: SIWA_CLIENT_ID, clientSecret })
+    return reply(200, { revoked: true })
+  } catch (e) {
+    console.error('siwa revoke:', e instanceof Error ? e.message : e)
+    /* رمزُ آبل وحده (invalid_client / invalid_grant) يكفي للتشخيص ولا يكشف شيئاً. */
+    const apple = e && typeof e === 'object' && 'appleError' in e ? String(e.appleError) : undefined
+    return reply(502, { error: 'revoke_failed', apple })
+  }
+}
+
 async function handle(req, res) {
   const route = (req.url ?? '').split('?')[0]
   if (req.method === 'POST' && route === '/api/apple/verify') {
@@ -254,6 +307,10 @@ async function handle(req, res) {
   }
   if (req.method === 'POST' && route === '/api/apple/notifications') {
     await appleNotification(req, res)
+    return
+  }
+  if (req.method === 'POST' && route === '/api/apple/siwa/revoke') {
+    await appleSiwaRevoke(req, res)
     return
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
