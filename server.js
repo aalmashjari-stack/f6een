@@ -363,9 +363,12 @@ async function pushAnnounce(req, res) {
   try {
     targets = await rpcAs(bearer, 'push_targets')
   } catch (e) {
-    return reply(/not_super/.test(e.message) ? 403 : 502, {
-      error: /not_super/.test(e.message) ? 'not_super' : 'db',
-    })
+    /* لا 502: Cloudflare يستبدل أيّ 502 من الأصل بصفحته فيضيع السبب. جلسةٌ لا
+       تقبلها القاعدة (منتهية أو مزوّرة) 401، ومن ليس مديراً عامّاً 403. */
+    if (/not_super/.test(e.message)) return reply(403, { error: 'not_super' })
+    if (e.status === 401 || /jwt/i.test(e.message)) return reply(401, { error: 'no_session' })
+    console.error('push targets:', e.message)
+    return reply(503, { error: 'db' })
   }
   let jwt
   try {
