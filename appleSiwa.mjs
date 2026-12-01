@@ -53,7 +53,20 @@ export async function revokeWithCode({ code, clientId, clientSecret, fetchImpl =
     body: form({ client_id: clientId, client_secret: clientSecret, code, grant_type: 'authorization_code' }),
     signal: AbortSignal.timeout(15_000),
   })
-  if (!t.ok) throw new Error(`apple_token_${t.status}: ${(await t.text()).slice(0, 120)}`)
+  if (!t.ok) {
+    /* رمزُ آبل في الخطأ يفرّق بين العطلين: invalid_client = المفتاح أو رقمه
+       خطأ، وinvalid_grant = المفتاح سليم والرمز نفسه مرفوض (منتهٍ أو مزيّف). */
+    const text = await t.text()
+    let code = 'unknown'
+    try {
+      code = String(JSON.parse(text).error ?? 'unknown')
+    } catch {
+      /* ليس JSON */
+    }
+    const err = new Error(`apple_token_${t.status}: ${text.slice(0, 120)}`)
+    err.appleError = code
+    throw err
+  }
   const tok = await t.json()
   /* الأوّل refresh_token: إلغاؤه يقطع الربط كلّه. وإن لم يأتِ (نادر) فالـaccess_token. */
   const [token, hint] = tok.refresh_token

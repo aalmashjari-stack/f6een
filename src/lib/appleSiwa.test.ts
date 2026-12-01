@@ -83,7 +83,10 @@ describe('revokeWithCode', () => {
         clientSecret: 's',
         fetchImpl: fake([new Response('{"error":"invalid_grant"}', { status: 400 })]),
       }),
-    ).rejects.toThrow(/apple_token_400/)
+    ).rejects.toMatchObject({
+      message: expect.stringMatching(/apple_token_400/),
+      appleError: 'invalid_grant',
+    })
     expect(calls).toHaveLength(1)
   })
 })

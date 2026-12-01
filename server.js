@@ -275,18 +275,27 @@ async function appleSiwaRevoke(req, res) {
     console.error('siwa revoke: APPLE_SIWA_KEY_ID/APPLE_SIWA_PRIVATE_KEY غير مضبوطين')
     return reply(503, { error: 'not_configured' })
   }
+  let clientSecret
   try {
-    const clientSecret = appleClientSecret({
+    clientSecret = appleClientSecret({
       teamId: SIWA_TEAM_ID,
       keyId: SIWA_KEY_ID,
       clientId: SIWA_CLIENT_ID,
       privateKey: SIWA_PRIVATE_KEY,
     })
+  } catch (e) {
+    /* المفتاح في Railway لا يُقرأ مفتاحاً (لُصق ناقصاً أو بغير سطوره). */
+    console.error('siwa revoke: bad key:', e instanceof Error ? e.message : e)
+    return reply(500, { error: 'bad_key' })
+  }
+  try {
     await revokeWithCode({ code: body.code, clientId: SIWA_CLIENT_ID, clientSecret })
     return reply(200, { revoked: true })
   } catch (e) {
     console.error('siwa revoke:', e instanceof Error ? e.message : e)
-    return reply(502, { error: 'revoke_failed' })
+    /* رمزُ آبل وحده (invalid_client / invalid_grant) يكفي للتشخيص ولا يكشف شيئاً. */
+    const apple = e && typeof e === 'object' && 'appleError' in e ? String(e.appleError) : undefined
+    return reply(502, { error: 'revoke_failed', apple })
   }
 }
 
