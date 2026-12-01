@@ -269,7 +269,8 @@ async function appleSiwaRevoke(req, res) {
       })
       .end(JSON.stringify(body))
   const body = await readJson(req)
-  if (!body || typeof body.code !== 'string' || body.code.length > 2000) return reply(400, { error: 'bad_request' })
+  if (!body || typeof body.code !== 'string' || body.code.length > 2000)
+    return reply(400, { error: 'bad_request' })
   if (!SIWA_KEY_ID || !SIWA_PRIVATE_KEY) {
     console.error('siwa revoke: APPLE_SIWA_KEY_ID/APPLE_SIWA_PRIVATE_KEY غير مضبوطين')
     return reply(503, { error: 'not_configured' })
