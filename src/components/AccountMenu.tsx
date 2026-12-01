@@ -6,6 +6,7 @@ import { isAdmin } from '../lib/admin'
 import { isNativeApp } from '../lib/platform'
 import type { Profile } from '../lib/games'
 import { fetchProfile, gamesLabel, redeemGiftCode } from '../lib/games'
+import { canPush, disablePush, enablePush, pushState, type PushState } from '../lib/push'
 import accountMenuCss from './AccountMenu.css?inline'
 
 /**
@@ -62,6 +63,19 @@ export function AccountMenu({
   const [code, setCode] = useState('')
   const [gift, setGift] = useState<{ ok: boolean; msg: string } | null>(null)
   const [redeeming, setRedeeming] = useState(false)
+  /* الإشعارات — في تطبيق الآيفون وحده (push.ts). `null` = ما زالت تُقرأ. */
+  const [push, setPush] = useState<PushState | null>(null)
+  useEffect(() => {
+    if (open && canPush) pushState().then(setPush, () => setPush('off'))
+  }, [open])
+  async function togglePush() {
+    if (push === 'on') {
+      setPush('off')
+      await disablePush().catch(() => {})
+    } else {
+      setPush(await enablePush().catch((): PushState => 'off'))
+    }
+  }
 
   const [profile, setProfile] = useState<Profile | null>(null)
   const [admin, setAdmin] = useState(false)
@@ -218,6 +232,24 @@ export function AccountMenu({
                 </form>
                 {gift && <p className={gift.ok ? 'acct-ok' : 'acct-err'}>{gift.msg}</p>}
               </section>
+
+              {/* مفتاح الإشعارات (التصميم المتّفق عليه ٨ سبتمبر ٢٠٢٦: «ومعه مفتاحٌ في
+                  حسابي»). من رفضها عند النظام لا يُعيد التطبيقُ سؤاله — iOS لا يسمح —
+                  فيُقال له أين يفتحها. */}
+              {canPush && push && (
+                <section className="acct-sec">
+                  <h3 className="acct-h3">الإشعارات</h3>
+                  {push === 'denied' ? (
+                    <p className="acct-warn">
+                      الإشعارات مغلقة من إعدادات الجهاز: الإعدادات ← فطين ← الإشعارات.
+                    </p>
+                  ) : (
+                    <button className="acct-act" onClick={togglePush} aria-pressed={push === 'on'}>
+                      {push === 'on' ? 'الإشعارات تعمل — إيقاف' : 'تشغيل الإشعارات'}
+                    </button>
+                  )}
+                </section>
+              )}
             </div>
 
             <footer className="acct-foot">

@@ -4,6 +4,7 @@ import { SocialLogin } from '@capgo/capacitor-social-login'
 import { supabase } from './supabase'
 import { codeExchangeWorked, readConfirmLink, readRecoveryLink } from './emailLink'
 import { isAndroid, isNativeApp } from './platform'
+import { forgetToken } from './push'
 
 /* معرّفا غوغل — علنيّان كمفتاح Supabase، والحارس هو تسجيلُهما في
    Google Cloud وSupabase لا سرّيّتُهما. */
@@ -226,6 +227,8 @@ export async function currentUserId(): Promise<string> {
 }
 
 export async function signOut() {
+  /* الجهاز لم يعد لهذا الحساب: رمزُ الإشعارات يُحذف قبل أن تسقط الجلسة. */
+  await forgetToken()
   if (isNativeApp) {
     try {
       await SocialLogin.logout({ provider: 'google' })

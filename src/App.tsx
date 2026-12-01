@@ -17,6 +17,7 @@ import {
 } from './game/session'
 import { reducer, type Action } from './game/reducer'
 import { useEmailConfirm, useRecoveryMode, useSession } from './lib/auth'
+import { askAfterFirstGame, refreshPush } from './lib/push'
 import {
   closeSessionDurably,
   fetchBalance,
@@ -475,7 +476,16 @@ export default function App() {
     closeSessionDurably(id, 'finished', encodeState(state)).catch(() => {
       /* بقيت معلَّقة محلّياً: تُعاد عند الإقلاع القادم، ولا تُستأنف قبلها. */
     })
+    /* إذن الإشعارات بعد أوّل لعبةٍ كاملة لا عند أوّل فتح (التصميم المتّفق عليه
+       ٨ سبتمبر ٢٠٢٦): iOS يسأل مرّةً واحدة، فيُسأل من عرف اللعبة. وبعد ثانيتين
+       كي يرى الختام أوّلاً. ومرّةً واحدة في عمر التطبيق (push.ts). */
+    window.setTimeout(() => void askAfterFirstGame().catch(() => {}), 2500)
   }, [state, sessionId])
+
+  /* بعد الدخول: إن كان الإذن ممنوحاً يُجدَّد تسجيل الجهاز لهذا الحساب. */
+  useEffect(() => {
+    if (uid) void refreshPush().catch(() => {})
+  }, [uid])
 
   /**
    * البلاغ يُرفع إلى القاعدة فيُحجز السؤال عن الجميع حتى يراجعه المدير.
