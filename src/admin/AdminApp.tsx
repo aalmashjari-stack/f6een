@@ -76,7 +76,9 @@ function Gate() {
   return (
     <div className="a-gate">
       <form className="a-gate-card" onSubmit={submit}>
-        <h1>لوحة فطين</h1>
+        <h1 className="a-brand">
+          لوحة <img className="a-logo" src="./assets/f6een-logo.png" alt="فطين" />
+        </h1>
         <input
           className="a-in ltr"
           type="email"
@@ -189,8 +191,10 @@ function Dashboard({ session, superAdmin }: { session: Session; superAdmin: bool
   return (
     <div className="a-wrap">
       <header className="a-top">
-        <h1 className="a-title">
-          لوحة <span>فطين</span>
+        {/* الشعار المعتمد مكانَ كلمة «فطين» (طلب علي ١ ديسمبر ٢٠٢٦) — صورةٌ من
+            ‎assets/‎ كما في ‎k.html‎، فلا يتوقّف على خطوط العرض (انظر BrandLogo). */}
+        <h1 className="a-title a-brand">
+          لوحة <img className="a-logo" src="./assets/f6een-logo.png" alt="فطين" />
         </h1>
         <div className="a-who">
           <span className="a-mail">{session.user.email}</span>
