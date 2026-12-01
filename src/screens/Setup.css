@@ -912,6 +912,26 @@ html[data-skin] body .screen.setup .hero-nav .hnav-logout {
     display:block; width:clamp(21px,1.6vw,26px); height:clamp(21px,1.6vw,26px);
   }
 }
+/* الجوال الأفقيّ في التطبيق: هامشا الأذن (safe-area) يأكلان نحو 120px من الرأس،
+   و«ألعابي» (#391) زاد الصفّ كلمةً، فخرج «شراء الألعاب» من حافّة الشاشة (علي ١ ديسمبر
+   ٢٠٢٦: «طالع خارج الشاشة»). قِيس بهامش الأذن: على 932 كان الرصيد عند ‎-8px‎. يُضغط
+   الصفّ هنا، وتحت 900 تسقط دوائر الأيقونات (على 844 كان عند ‎-73px‎). */
+@media (orientation: landscape) and (max-height:480px) {
+  :root[data-skin] body .screen.setup .hero { gap:12px; }
+  :root[data-skin] body .screen.setup .hero-nav .hnav { gap:5px; }
+  :root[data-skin] body .screen.setup .hero-nav .hnav:not(.hnav-sound):not(.hnav-logout) { padding:0 6px; font-size:14px; }
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-account::before,
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-rules::before,
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-games::before,
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-contact::before { width:1.6em; height:1.6em; }
+  :root[data-skin] body .screen.setup .hnav-balance { height:40px; padding:0 8px 0 12px; font-size:15px; }
+}
+@media (orientation: landscape) and (max-height:480px) and (max-width:900px) {
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-account::before,
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-rules::before,
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-games::before,
+  :root[data-skin] body .screen.setup .hero-nav .hnav.hnav-contact::before { display:none; }
+}
 /* الإعداد داخل كونتينر كشاشة الدخول (علي ١ أكتوبر ٢٠٢٦): أبيض بحدّ
    حبرٍ وظلٍّ صلب، ورسوم الفئات تبقى على الخلفيّة حوله. وفي الموقع
    كذلك (علي ١ أكتوبر ٢٠٢٦: «الشكل واحد» — الإعداد في كونتينر). */
