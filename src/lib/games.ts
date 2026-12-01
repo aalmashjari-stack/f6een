@@ -265,9 +265,10 @@ export async function fetchMyGames(limit = 50): Promise<GameSummary[]> {
 
 /* ======================= إعادة اللعبة ======================= */
 
-/** هل تُعاد هذه اللعبة؟ المشتراة المنتهية وحدها — والمنسحبة منها (قرار علي). */
+/** هل تُعاد هذه اللعبة؟ المشتراة المكتملة وحدها (علي ٢ ديسمبر ٢٠٢٦: «لاتظهر الالعاب
+ *  المنسحبة فقط المكتملة التي يستطيع اللاعب ان يعيد لعبها»؛ كانت المنسحبة تُعاد قبله). */
 export function replayable(g: GameSummary): boolean {
-  return g.paid && g.status !== 'open'
+  return g.paid && g.status === 'finished'
 }
 
 /**
