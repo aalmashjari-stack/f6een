@@ -15,6 +15,7 @@ import { readFile, readdir, stat } from 'node:fs/promises'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { verifyAppleJws } from './appleJws.mjs'
 import { appleClientSecret, pemFromEnv, revokeWithCode } from './appleSiwa.mjs'
+import { alertPayload, apnsJwt, sendToAll } from './apns.mjs'
 
 const ROOT = resolve(import.meta.dirname, 'dist')
 const PORT = Number(process.env.PORT) || 4173
@@ -301,6 +302,102 @@ async function appleSiwaRevoke(req, res) {
   }
 }
 
+/* الإشعارات: مفتاح APNs من حساب المطوّر في Railway، والموضوع حزمةُ التطبيق. */
+const APNS_KEY_ID = process.env.APNS_KEY_ID
+const APNS_PRIVATE_KEY = pemFromEnv(process.env.APNS_PRIVATE_KEY)
+const APNS_TOPIC = process.env.APNS_TOPIC ?? 'com.f6een.app'
+let apnsToken = { jwt: '', at: 0 }
+/* آبل تقبل الرمز ساعةً وترفض تجديده أسرع من عشرين دقيقة: يُجدَّد كلّ أربعين. */
+function currentApnsJwt() {
+  if (!apnsToken.jwt || Date.now() - apnsToken.at > 40 * 60_000) {
+    apnsToken = {
+      jwt: apnsJwt({ teamId: SIWA_TEAM_ID, keyId: APNS_KEY_ID, privateKey: APNS_PRIVATE_KEY }),
+      at: Date.now(),
+    }
+  }
+  return apnsToken.jwt
+}
+
+/** نداءُ دالّةٍ في القاعدة **بجلسة المدير نفسه** — `is_super()` هي الحارس. */
+async function rpcAs(bearer, fn, args) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: bearer,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(args ?? {}),
+    signal: AbortSignal.timeout(20_000),
+  })
+  const text = await r.text()
+  if (!r.ok) throw Object.assign(new Error(text.slice(0, 200)), { status: r.status })
+  return text ? JSON.parse(text) : null
+}
+
+/**
+ * `POST /api/push` — إعلانٌ من المدير العامّ إلى كلّ الأجهزة (المرحلة الأولى).
+ * تناديه لوحة الإدارة على f6een.com بجلستها في `Authorization`؛ لا مفتاح خدمة:
+ * `push_targets` ترفض من ليس مديراً عامّاً. الجسم `{ title, body }`.
+ */
+async function pushAnnounce(req, res) {
+  const reply = (code, body) =>
+    res
+      .writeHead(code, {
+        ...SECURITY_HEADERS,
+        'Content-Type': 'application/json; charset=utf-8',
+        ...(req.headers.origin === 'capacitor://localhost'
+          ? { 'Access-Control-Allow-Origin': 'capacitor://localhost' }
+          : {}),
+      })
+      .end(JSON.stringify(body))
+  const bearer = req.headers.authorization
+  if (!bearer || !/^Bearer [\w.-]+$/.test(bearer)) return reply(401, { error: 'no_session' })
+  const body = await readJson(req)
+  const title = typeof body?.title === 'string' ? body.title.trim() : ''
+  const text = typeof body?.body === 'string' ? body.body.trim() : ''
+  if (!title || !text || title.length > 120 || text.length > 500) return reply(400, { error: 'bad_message' })
+  if (!SUPABASE_URL || !SUPABASE_KEY) return reply(503, { error: 'no_database' })
+  if (!APNS_KEY_ID || !APNS_PRIVATE_KEY) return reply(503, { error: 'not_configured' })
+  let targets
+  try {
+    targets = await rpcAs(bearer, 'push_targets')
+  } catch (e) {
+    return reply(/not_super/.test(e.message) ? 403 : 502, {
+      error: /not_super/.test(e.message) ? 'not_super' : 'db',
+    })
+  }
+  let jwt
+  try {
+    jwt = currentApnsJwt()
+  } catch (e) {
+    console.error('push: bad key:', e instanceof Error ? e.message : e)
+    return reply(500, { error: 'bad_key' })
+  }
+  const ios = targets.filter((t) => t.platform === 'ios').map((t) => t.token)
+  const r = await sendToAll({ tokens: ios, payload: alertPayload(title, text), topic: APNS_TOPIC, jwt })
+  if (r.failed.length) console.error('push failed:', r.failed.slice(0, 5))
+  try {
+    if (r.dead.length) await rpcAs(bearer, 'push_drop_tokens', { p_tokens: r.dead })
+    await rpcAs(bearer, 'push_log_add', {
+      p_title: title,
+      p_body: text,
+      p_targets: ios.length,
+      p_delivered: r.delivered.length,
+      p_failed: r.failed.length + r.dead.length,
+    })
+  } catch (e) {
+    console.error('push log:', e instanceof Error ? e.message : e)
+  }
+  return reply(200, {
+    targets: ios.length,
+    delivered: r.delivered.length,
+    dead: r.dead.length,
+    failed: r.failed.length,
+    reasons: [...new Set(r.failed.map((f) => f.reason))].slice(0, 5),
+  })
+}
+
 async function handle(req, res) {
   const route = (req.url ?? '').split('?')[0]
   if (req.method === 'POST' && route === '/api/apple/verify') {
@@ -313,6 +410,22 @@ async function handle(req, res) {
   }
   if (req.method === 'POST' && route === '/api/apple/siwa/revoke') {
     await appleSiwaRevoke(req, res)
+    return
+  }
+  /* اللوحة داخل التطبيق أصلُها capacitor://localhost: استئذانُ CORS لترويسة Authorization. */
+  if (req.method === 'OPTIONS' && route === '/api/push') {
+    res
+      .writeHead(204, {
+        'Access-Control-Allow-Origin': 'capacitor://localhost',
+        'Access-Control-Allow-Methods': 'POST',
+        'Access-Control-Allow-Headers': 'authorization, content-type',
+        'Access-Control-Max-Age': '600',
+      })
+      .end()
+    return
+  }
+  if (req.method === 'POST' && route === '/api/push') {
+    await pushAnnounce(req, res)
     return
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
