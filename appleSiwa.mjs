@@ -32,12 +32,23 @@ export function appleClientSecret({ teamId, keyId, clientId, privateKey, now = D
 }
 
 /**
- * المفتاح من متغيّر بيئة: يُلصق في Railway إمّا ملفَّ ‎.p8‎ كما هو (بأسطره)، وإمّا
- * سطراً واحداً بـ`\n` حرفيّة — والثانية شائعة حين لا تقبل الواجهة أسطراً.
+ * المفتاح من متغيّر بيئة — يُعاد بناؤه PEM سليماً أيّاً كان شكل لصقه: بأسطره، أو
+ * سطراً واحداً بـ`\n` حرفيّة، أو بأسطرٍ صارت مسافات، أو بين علامتَي تنصيص. يُؤخذ
+ * ما بين الرأس والذيل، وتُحذف منه المسافات، ويُلفّ 64 حرفاً كما يطلب PEM.
+ * (أوّل لصقٍ في Railway، ١ ديسمبر ٢٠٢٦، لم يُقرأ: «bad_key».)
  */
 export function pemFromEnv(v) {
   if (!v) return null
-  return v.includes('\\n') ? v.replace(/\\n/g, '\n') : v
+  const text = String(v)
+    .replace(/\\n/g, '\n')
+    .replace(/^["']|["']$/g, '')
+    .trim()
+  const m = text.match(/-----BEGIN ([A-Z ]+)-----([\s\S]*?)-----END \1-----/)
+  const label = m ? m[1] : 'PRIVATE KEY'
+  const body = (m ? m[2] : text).replace(/[^A-Za-z0-9+/=]/g, '')
+  if (!body) return null
+  const lines = body.match(/.{1,64}/g).join('\n')
+  return `-----BEGIN ${label}-----\n${lines}\n-----END ${label}-----\n`
 }
 
 /**
