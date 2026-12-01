@@ -295,7 +295,9 @@ async function appleSiwaRevoke(req, res) {
     console.error('siwa revoke:', e instanceof Error ? e.message : e)
     /* رمزُ آبل وحده (invalid_client / invalid_grant) يكفي للتشخيص ولا يكشف شيئاً. */
     const apple = e && typeof e === 'object' && 'appleError' in e ? String(e.appleError) : undefined
-    return reply(502, { error: 'revoke_failed', apple })
+    /* 422 لا 502: Cloudflare يستبدل ردّ 502 من الأصل بصفحته («error code: 502»)
+       فيضيع رمز آبل الذي يفرّق بين العطلين. */
+    return reply(422, { error: 'revoke_failed', apple })
   }
 }
 
