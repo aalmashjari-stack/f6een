@@ -256,7 +256,7 @@ export function ShopPanel({
           {returnText(shown)}
         </p>
       )}
-      {!apple && isNativeApp && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
+      {!apple && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
       <div className="sp-packs">
         {packs.map((p) => {
           const count = (
@@ -264,20 +264,10 @@ export function ShopPanel({
               {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
             </span>
           )
-          /* الموقع كالتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل الكلام الزايد… ابيك تسوي الموقع نفس
-             التطبيق»): العدد والسعر وحدهما — بلا النسبة ولا المشطوب ولا سعر اللعبة. والتطبيق
-             بلا أسعار آبل («قريباً») باقٍ كما كان: الطلب للموقع وحده. */
           const body = apple ? (
             <>
               {count}
               <span className="sp-price">{applePrices.get(p.games)}</span>
-            </>
-          ) : !isNativeApp ? (
-            <>
-              {count}
-              <span className="sp-price">
-                {p.price} <small>د.ك</small>
-              </span>
             </>
           ) : (
             <>
@@ -316,14 +306,8 @@ export function ShopPanel({
       )}
       {canPay ? (
         <p className="sp-note">
-          اللعبة جلسة كاملة بمراحلها الثلاث، وتُخصم عند بدئها.
-          <br />
-          {!signedIn
-            ? 'سجّل دخولك أولاً ليُضاف الرصيد إلى حسابك.'
-            : apple
-              ? 'الدفع عبر حسابك في آبل.'
-              : 'الدفع عبر ماي فاتورة: كي نت والبطاقات وApple Pay.'}
-          <br />
+          {/* السطر الأخير وحده، في الموقع والتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل جملة اللعبة جلسة
+              بمراحلها الثلاث… و اترك اخر سطر» ثمّ «نفس الشي في التطبيق»). */}
           بالشراء توافق على{' '}
           <a href="/terms" target="_blank" rel="noopener">
             الشروط والأحكام
@@ -334,8 +318,6 @@ export function ShopPanel({
         <>
           <span className="sp-soon">الدفع يُفتح قريباً</span>
           <p className="sp-note">
-            اللعبة جلسة كاملة بمراحلها الثلاث، وتُخصم عند بدئها.
-            <br />
             حالياً تُضاف الألعاب بـ<b>كود هدية</b> من صفحة «حسابي».
           </p>
         </>
