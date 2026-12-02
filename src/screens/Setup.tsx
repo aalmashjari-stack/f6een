@@ -11,7 +11,7 @@ import { isMuted, play, setMuted } from '../audio/sfx'
 import { BrandLogo } from '../components/BrandLogo'
 import { SetupOpener } from './SetupOpener'
 import { authErrorText, signOut } from '../lib/auth'
-import { isNativeApp } from '../lib/platform'
+import { isIOSApp, isNativeApp } from '../lib/platform'
 import setupCss from './Setup.css?inline'
 const MIN = 2
 const MAX = 6
@@ -66,10 +66,11 @@ const NO_BALANCE = 'no_balance'
  *
  * على الموقع يُباع الآن، فالسطر زرٌّ إلى «شراء الألعاب» — كان يدلّ على كود
  * الهدية وحده، فيدور اللاعب في أعلى لحظات نيّة الشراء بين النوافذ. وفي
- * التطبيق الأصليّ لا دفع بعد (SPEC §١٣ بند ٢)، فيبقى على كود الهدية.
+ * التطبيق الأصليّ لا دفع بعد (SPEC §١٣ بند ٢)، فيبقى على كود الهدية — إلّا iOS
+ * منذ شراء آبل: هناك يفتح الشراء كالموقع، ولا ذكر للكود (المبدأ 3.1.1).
  */
 function ZeroBalance({ onBuy }: { onBuy?: () => void }) {
-  if (isNativeApp || !onBuy) {
+  if ((isNativeApp && !isIOSApp) || !onBuy) {
     return <div className="toss-result missing">انتهى رصيدك — أضف كود هدية من «حسابي»</div>
   }
   return (
@@ -268,7 +269,7 @@ export function Setup({
   function startOrExplain() {
     if (busy || tossing) return
     if (noBalance) {
-      if (!isNativeApp && onNav) onNav('buy')
+      if ((!isNativeApp || isIOSApp) && onNav) onNav('buy')
       return
     }
     if (!namesReady || !catsReady) {
