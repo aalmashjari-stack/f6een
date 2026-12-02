@@ -120,6 +120,7 @@ html[data-native] .sp-terms { font-size:10px; }
 }
 .sp-send:active:not(:disabled) { transform:translate(2px,3px); box-shadow:0 0 0 2.5px var(--n-edge,#22201C); }
 .sp-send:disabled { background:var(--spent, #F0E9DB); color:var(--spent-text, #A39C8D); box-shadow:0 0 0 2px var(--n-edge,#22201C); cursor:default; }
+.sp-retry { all:unset; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
 .sp-err { margin:0; text-align:center; font-weight:800; font-size:clamp(12px,1.5vw,14px); color:var(--n-bad, #CE2F1E); }
 .sp-done { margin:0; text-align:center; font-weight:800; font-size:clamp(18px,2.4vw,24px); color:var(--n-good, #1D9E5F); }
 
