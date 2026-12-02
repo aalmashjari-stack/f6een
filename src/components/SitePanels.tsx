@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { isNativeApp } from '../lib/platform'
+import { isIOSApp, isNativeApp } from '../lib/platform'
 import { createPayment, paymentErrorText, type PayStatus } from '../lib/payments'
 import { appleErrorText, buyWithApple, iapAvailable, loadAppleProducts } from '../lib/iap'
 import { sendMessage } from '../lib/messages'
@@ -309,7 +309,7 @@ export function ShopPanel({
           {/* السطر الأخير وحده، في الموقع والتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل جملة اللعبة جلسة
               بمراحلها الثلاث… و اترك اخر سطر» ثمّ «نفس الشي في التطبيق»). */}
           بالشراء توافق على{' '}
-          <a href="/terms" target="_blank" rel="noopener">
+          <a href="https://f6een.com/terms" target="_blank" rel="noopener">
             الشروط والأحكام
           </a>
           ، ولا يُسترد المبلغ إلّا لخطأٍ منّا.
@@ -317,9 +317,12 @@ export function ShopPanel({
       ) : (
         <>
           <span className="sp-soon">الدفع يُفتح قريباً</span>
-          <p className="sp-note">
-            حالياً تُضاف الألعاب بـ<b>كود هدية</b> من صفحة «حسابي».
-          </p>
+          {/* لا دلالة على كود الهدية في iOS — انظر `isIOSApp`. */}
+          {!isIOSApp && (
+            <p className="sp-note">
+              حالياً تُضاف الألعاب بـ<b>كود هدية</b> من صفحة «حسابي».
+            </p>
+          )}
         </>
       )}
     </Veil>

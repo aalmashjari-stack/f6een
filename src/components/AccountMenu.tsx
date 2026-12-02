@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { authErrorText, deleteAccount, signOut } from '../lib/auth'
 import { day } from '../lib/date'
 import { isAdmin } from '../lib/admin'
-import { isNativeApp } from '../lib/platform'
+import { isIOSApp, isNativeApp } from '../lib/platform'
 import type { Profile } from '../lib/games'
 import { fetchProfile, gamesLabel, redeemGiftCode } from '../lib/games'
 import { canPush, disablePush, enablePush, pushState, type PushState } from '../lib/push'
@@ -217,19 +217,22 @@ export function AccountMenu({
                   />
                 </dl>
 
-                <form className="acct-gift" onSubmit={redeem}>
-                  <input
-                    className="acct-in"
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    placeholder="كود هدية"
-                    aria-label="كود هدية"
-                    dir="ltr"
-                  />
-                  <button className="acct-act" type="submit" disabled={redeeming || !code.trim()}>
-                    {redeeming ? '…' : 'إضافة'}
-                  </button>
-                </form>
+                {/* لا كود هدية في iOS — انظر `isIOSApp`. */}
+                {!isIOSApp && (
+                  <form className="acct-gift" onSubmit={redeem}>
+                    <input
+                      className="acct-in"
+                      value={code}
+                      onChange={(e) => setCode(e.target.value)}
+                      placeholder="كود هدية"
+                      aria-label="كود هدية"
+                      dir="ltr"
+                    />
+                    <button className="acct-act" type="submit" disabled={redeeming || !code.trim()}>
+                      {redeeming ? '…' : 'إضافة'}
+                    </button>
+                  </form>
+                )}
                 {gift && <p className={gift.ok ? 'acct-ok' : 'acct-err'}>{gift.msg}</p>}
               </section>
 

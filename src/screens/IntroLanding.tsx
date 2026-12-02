@@ -172,8 +172,14 @@ export function IntroLanding(props: Props) {
       {/* روابط الصفحات القانونيّة والتواصل — تحت الافتتاحيّة لا فوقها، كعادة
           المواقع. بوّاباتُ الدفع والمتاجر تطلبها ظاهرةً من الصفحة الأولى (٢٦ نوفمبر ٢٠٢٦). */}
       <footer className="lp-foot">
-        <a href="/terms">الشروط والأحكام</a>
-        <a href="/privacy">سياسة الخصوصية</a>
+        {/* العنوان مطلق: في التطبيق الأصليّ لا وجود لـ`capacitor://localhost/terms`
+            (انظر روابط «حسابي»)، والهدف الجديد يفتحها Capacitor في سفاري. */}
+        <a href="https://f6een.com/terms" target="_blank" rel="noopener">
+          الشروط والأحكام
+        </a>
+        <a href="https://f6een.com/privacy" target="_blank" rel="noopener">
+          سياسة الخصوصية
+        </a>
         <a href="mailto:support@f6een.com">تواصل معنا</a>
       </footer>
       <style>{css}</style>

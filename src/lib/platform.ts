@@ -15,3 +15,10 @@ export const isNativeApp = Capacitor.isNativePlatform()
 
 /** تطبيق أندرويد — يفترق عن iOS في معرّف غوغل للدخول وحده حتى الآن. */
 export const isAndroid = Capacitor.getPlatform() === 'android'
+
+/**
+ * تطبيق iOS — يُباع فيه بشراء آبل وحده. فلا يظهر فيه كود الهدية ولا دلالةٌ
+ * عليه: آبل تمنع «آليّةً خاصّة لفتح المحتوى» (إرشادات المراجعة 3.1.1)، والرصيد
+ * يُشحن من المتجر نفسه. أندرويد يبقى على الكود حتى يُفتح فيه دفع.
+ */
+export const isIOSApp = isNativeApp && !isAndroid
