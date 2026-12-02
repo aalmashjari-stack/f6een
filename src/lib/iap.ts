@@ -46,7 +46,13 @@ export async function loadAppleProducts(): Promise<Map<number, string>> {
   const out = new Map<number, string>()
   if (!iapAvailable) return out
   const byId = new Map(Object.entries(IAP_PRODUCTS).map(([g, id]) => [id, Number(g)]))
-  const { products } = await store.products({ ids: Object.values(IAP_PRODUCTS) })
+  /* مهلة: `Product.products` قد لا يرجع أبداً (لا حساب متجر في الجهاز، أو شبكة
+     معلّقة) فيبقى لوح الشراء على «لحظة…» بلا نهاية. بعدها يُرمى فيعرض اللوحُ
+     «تعذّر تحميل الأسعار — حاول مرّة ثانية». */
+  const { products } = await Promise.race([
+    store.products({ ids: Object.values(IAP_PRODUCTS) }),
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('products_timeout')), 15_000)),
+  ])
   for (const p of products) {
     const g = byId.get(p.id)
     if (g) out.set(g, p.displayPrice)
