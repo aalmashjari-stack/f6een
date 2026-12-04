@@ -11,8 +11,8 @@ import { isAndroid, isNativeApp } from './platform'
  */
 export const canPush = isNativeApp && !isAndroid
 
-/* «طُلب الإذن مرّة» — iOS يسأل مرّةً واحدة في عمر التطبيق ومن رفض أُغلق بابه،
-   فالسؤال يُدّخر لما بعد أوّل لعبةٍ كاملة (التصميم المتّفق عليه). */
+/* «طُلب الإذن مرّة» — iOS يسأل مرّةً واحدة في عمر التطبيق ومن رفض أُغلق بابه.
+   يُسأل عند أوّل فتح (طلب علي ٤ ديسمبر ٢٠٢٦). */
 const ASKED_KEY = 'f6een.pushAsked'
 const TOKEN_KEY = 'f6een.pushToken'
 /* «أطفأها اللاعب من حسابي» — الإذنُ عند النظام يبقى، والرمز يُحذف من عندنا. */
@@ -107,8 +107,8 @@ export async function forgetToken() {
   }
 }
 
-/** بعد أوّل لعبةٍ كاملة: يُسأل مرّةً واحدة في عمر التطبيق. */
-export async function askAfterFirstGame() {
+/** عند أوّل فتح للتطبيق: يُسأل مرّةً واحدة في عمر التطبيق. */
+export async function askOnLaunch() {
   if (!canPush || store.get(ASKED_KEY)) return
   const { receive } = await PushNotifications.checkPermissions()
   if (receive !== 'prompt' && receive !== 'prompt-with-rationale') {
