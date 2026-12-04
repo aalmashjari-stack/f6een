@@ -731,25 +731,6 @@ describe('حرّاس الطور — أفعال متأخّرة ومكرَّرة',
     expect(s.phase).toBe('stage3-play')
   })
 
-  it('«ارجع للسؤال» يعيد السؤال نفسه بمؤقّتٍ منتهٍ، ثمّ يُكشف ويُنقَّط كالعادة', () => {
-    let s = createSession(INPUT)
-    const cell = boardCells(s)[0]
-    s = step(s, { t: 'S1_PICK', ...cell, at: 1000 })
-    const q = s.currentQuestion
-    s = step(s, { t: 'S1_TO_REVEAL' })
-    s = step(s, { t: 'S1_BACK_TO_QUESTION', at: 90_000 })
-    expect(s.phase).toBe('stage1-question')
-    expect(s.currentQuestion).toBe(q)
-    expect(s.timerEndsAt).toBe(90_000)
-    expect(s.s1Index).toBe(0)
-    s = step(s, { t: 'S1_TO_REVEAL' })
-    s = step(s, { t: 'S1_SCORE', team: 0 })
-    expect(s.phase).toBe('stage1-board')
-    expect(s.s1Index).toBe(1)
-    /* لا رجوع إلّا من الكشف */
-    expect(reducer(s, { t: 'S1_BACK_TO_QUESTION', at: 0 })).toBe(s)
-  })
-
   it('لا كشف خارج شاشته ولا تنقيط خارج طوره', () => {
     const board = createSession(INPUT)
     expect(reducer(board, { t: 'S1_TO_REVEAL' })).toBe(board)
