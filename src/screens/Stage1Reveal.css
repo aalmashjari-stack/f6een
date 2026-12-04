@@ -232,3 +232,24 @@ html[data-skin] body .screen .rv-card.rv-card--face { column-gap:clamp(20px, 4.5
   .pick { transition:none; }
   .pick:hover { transform:none; }
 }
+
+/* «ارجع للسؤال»: كبسولةٌ تركب الحافّة السفلى للبطاقة من جهة البداية (يمين RTL)
+   كما في لقطة علي — أخت لا تزاحم الكشف، وأصغر من بطاقتي «من أجاب؟». */
+.rv-back {
+  position:relative; z-index:2;
+  align-self:flex-start; flex:none;
+  margin-top:calc(-1 * clamp(18px, 3.4dvh, 26px));
+  margin-inline-start:clamp(20px, 4vw, 48px);
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  padding:clamp(6px, 1.3dvh, 10px) clamp(16px, 2.2vw, 24px);
+  border:0; border-radius:999px; font-family:inherit;
+  font-size:clamp(13px, 1.7vw, 18px); font-weight:800;
+  background:var(--n-surface, #fff); color:var(--n-ink, #22201C);
+  box-shadow:0 0 0 2.5px var(--n-edge, #22201C), 3px 4px 0 var(--n-edge, #22201C);
+  -webkit-tap-highlight-color:transparent;
+}
+.rv-back svg {
+  width:1.1em; height:1.1em; fill:none; stroke:currentColor;
+  stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+}
+.rv-back:active { transform:translate(2px, 3px); box-shadow:0 0 0 2.5px var(--n-edge, #22201C), 0 0 0 var(--n-edge, #22201C); }
