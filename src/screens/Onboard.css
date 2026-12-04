@@ -1,0 +1,125 @@
+/*
+  تعريف أوّل فتح — يُحقن ‎?inline‎ داخل المكوّن. هويّة البلوكات كصفحة الهبوط:
+  كتلٌ بيضاء بحدّ حبرٍ وظلٍّ صلب، والأرضيّة أرضيّة شاشة الشعار.
+*/
+.ob {
+  --edge:var(--n-edge, #22201C);
+  --yellow:#FFCE3C;
+  --teal:#7BD3D0;
+  --peach:#FFB399;
+  --orange:var(--n-brand, #E8542F);
+  position:fixed; inset:0; overflow:hidden;
+  display:flex; flex-direction:column;
+  padding:max(14px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background:#F9F0E2;
+  color:var(--n-ink, #22201C);
+  font-family:'Baloo Bhaijaan 2', 'Cairo', system-ui, sans-serif;
+}
+:where(.ob) button { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+.ob-room {
+  position:absolute; inset:0; pointer-events:none;
+  width:100%; height:100%; object-fit:cover; object-position:50% 40%;
+  opacity:.38;
+}
+.ob > :not(.ob-room) { position:relative; }
+
+.ob-bar { display:flex; align-items:center; justify-content:space-between; min-height:44px; }
+.ob-logo { font-size:clamp(30px, 8dvh, 44px); }
+.ob-skip {
+  border:0; background:none; cursor:pointer;
+  font-weight:800; font-size:16px; color:var(--n-ink-2, #57524A);
+  padding:8px 4px;
+}
+
+/* البطاقات تنزلق جنباً إلى جنب؛ في RTL الأولى يميناً. */
+.ob-viewport { flex:1; min-height:0; overflow:hidden; margin-block:clamp(6px, 2dvh, 16px); }
+.ob-track {
+  display:flex; height:100%;
+  transition:transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.ob-card {
+  flex:0 0 100%; height:100%; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(14px, 5dvh, 30px);
+  padding:0 clamp(8px, 3vw, 40px);
+}
+.ob-title {
+  margin:0; text-align:center;
+  font-weight:800; line-height:1.25; font-size:clamp(24px, 7.4dvh, 40px);
+}
+
+/* ١ — ما تحتاجه: ثلاث كتلٍ ملوّنة بحدّ حبر */
+.ob-needs, .ob-stages {
+  list-style:none; margin:0; padding:0;
+  display:flex; gap:clamp(12px, 2.4vw, 26px); justify-content:center;
+}
+.ob-needs li, .ob-stages li {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  width:clamp(130px, 19vw, 190px); aspect-ratio:1.15;
+  border-radius:22px; background:var(--c);
+  box-shadow:0 0 0 3px var(--edge), 5px 6px 0 var(--edge);
+  font-weight:800; font-size:clamp(17px, 5dvh, 22px);
+}
+.ob .t0 { --c:var(--yellow); }
+.ob .t1 { --c:var(--teal); }
+.ob .t2 { --c:var(--peach); }
+.ob-needs svg { width:44%; height:auto; fill:#fff; stroke:var(--edge); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+.ob-needs svg .hole { fill:var(--edge); stroke:none; }
+
+/* ٢ — المراحل: رقمٌ كبير في قرصٍ أبيض واسمُ المرحلة */
+.ob-num {
+  display:grid; place-items:center;
+  width:clamp(44px, 13dvh, 60px); aspect-ratio:1; border-radius:50%;
+  background:#fff; box-shadow:0 0 0 3px var(--edge);
+  font-size:clamp(22px, 7dvh, 32px); line-height:1;
+}
+
+/* ٣ — الفئات: ستّ رسماتٍ من رسومات الفئات */
+.ob-cats {
+  display:flex; justify-content:center; gap:clamp(8px, 1.4vw, 16px);
+}
+.ob-cat {
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  width:clamp(84px, 12.6vw, 124px); aspect-ratio:2/3;
+  border-radius:12px;
+  box-shadow:0 0 0 2px var(--edge);
+}
+/* بطاقة الفئة في صفحة اختيار الفئات نفسها (Setup.css و‎blocks.css‎): عاجيٌّ صافٍ
+   ‎#FBF4E8‎ ووهجٌ أبيض خفيف خلف الرسمة، والرسمة المائيّة بهامش ٨٤٪. */
+.ob-cat-img {
+  position:absolute; inset:0;
+  background:var(--art) var(--art-pos, center) / var(--art-size, cover) no-repeat,
+    radial-gradient(circle at 50% 42%, #FDF9F1 0%, transparent 65%), #FBF4E8;
+}
+.ob-cat-plate {
+  position:relative; z-index:1;
+  padding:22px 5px 7px; text-align:center;
+  background:linear-gradient(to top, rgba(14,11,22,.9) 0%, rgba(14,11,22,.6) 50%, rgba(14,11,22,0) 100%);
+  font-weight:800; font-size:14px; line-height:1.2; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+
+/* الأسفل: النقاط والزرّ */
+.ob-foot { display:flex; align-items:center; justify-content:space-between; }
+.ob-dots { display:flex; gap:8px; }
+.ob-dots span {
+  width:10px; height:10px; border-radius:999px;
+  background:#fff; box-shadow:0 0 0 2px var(--edge);
+  transition:width .3s ease, background .3s ease;
+}
+.ob-dots .on { width:28px; background:var(--edge); }
+.ob-next {
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  min-height:48px; min-width:150px; padding:0 30px;
+  border:0; border-radius:999px; background:var(--orange); color:#fff !important;
+  font-weight:800; font-size:18px;
+  box-shadow:0 0 0 3px var(--edge), 5px 6px 0 var(--edge);
+  transition:transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s cubic-bezier(.2,.8,.2,1);
+}
+.ob-next:active { transform:translate(4px,5px); box-shadow:0 0 0 3px var(--edge), 1px 1px 0 var(--edge); }
+
+@media (prefers-reduced-motion:reduce) {
+  .ob-track { transition:none; }
+}

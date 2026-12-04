@@ -17,7 +17,7 @@ import {
 } from './game/session'
 import { reducer, type Action } from './game/reducer'
 import { useEmailConfirm, useRecoveryMode, useSession } from './lib/auth'
-import { askAfterFirstGame, refreshPush } from './lib/push'
+import { askOnLaunch, refreshPush } from './lib/push'
 import {
   closeSessionDurably,
   fetchBalance,
@@ -44,6 +44,7 @@ import { CrashScreen } from './components/CrashScreen'
 import { useWakeLock } from './components/useWakeLock'
 import { useTapGuard } from './components/tapGuard'
 import { BootHold, Splash } from './screens/Splash'
+import { needsOnboard, Onboard } from './screens/Onboard'
 import { isNativeApp } from './lib/platform'
 import { lockOrientation } from './lib/orientation'
 import { Intro } from './screens/Intro'
@@ -191,6 +192,9 @@ export default function App() {
   /* شاشة الشعار للتطبيق المثبَّت وحده — انظر `isNativeApp`. في المتصفّح
      تبدأ «منتهية»، فلا يُصيَّر الشعار أصلاً ولا يعمل مؤقّته. */
   const [splashDone, setSplashDone] = useState(!isNativeApp)
+  /* تعريف أوّل فتحٍ بعد التحميل — في التطبيق وحده، ومرّةً واحدة (Onboard.tsx).
+     يُقرأ قبل أن يكتب التطبيق شيئاً في المخزن. */
+  const [onboard, setOnboard] = useState(() => isNativeApp && needsOnboard())
   const [introDone, setIntroDone] = useState(false)
   /* صفحة القائمة المفتوحة خارج اللعب: شراء الألعاب · حسابي · تواصل معنا.
      واحدة في كل لحظة، وتعيش هنا لأنّ «حسابي» يحتاج الجلسة والرصيد. */
@@ -480,11 +484,17 @@ export default function App() {
     closeSessionDurably(id, 'finished', encodeState(state)).catch(() => {
       /* بقيت معلَّقة محلّياً: تُعاد عند الإقلاع القادم، ولا تُستأنف قبلها. */
     })
-    /* إذن الإشعارات بعد أوّل لعبةٍ كاملة لا عند أوّل فتح (التصميم المتّفق عليه
-       ٨ سبتمبر ٢٠٢٦): iOS يسأل مرّةً واحدة، فيُسأل من عرف اللعبة. وبعد ثانيتين
-       كي يرى الختام أوّلاً. ومرّةً واحدة في عمر التطبيق (push.ts). */
-    window.setTimeout(() => void askAfterFirstGame().catch(() => {}), 2500)
   }, [state, sessionId])
+
+  /* إذن الإشعارات عند أوّل فتحٍ للتطبيق (طلب علي ٤ ديسمبر ٢٠٢٦؛ كان بعد أوّل
+     لعبةٍ كاملة). مرّةً واحدة في عمر التطبيق (push.ts)، وبعد لحظة كي تظهر
+     الشاشة الأولى خلف نافذة النظام، وفي أوّل فتحٍ بعد بطاقات التعريف. والرمز يُسجَّل للحساب حين يدخل (refreshPush). */
+  useEffect(() => {
+    /* في أوّل فتح ينتظر الطلبُ نهايةَ التعريف، فلا تغطّي نافذةُ النظام بطاقاته. */
+    if (onboard) return
+    const t = window.setTimeout(() => void askOnLaunch().catch(() => {}), 1200)
+    return () => window.clearTimeout(t)
+  }, [onboard])
 
   /* بعد الدخول: إن كان الإذن ممنوحاً يُجدَّد تسجيل الجهاز لهذا الحساب. */
   useEffect(() => {
@@ -642,6 +652,17 @@ export default function App() {
           /* وبوّابةُ الاتجاه تعود: الاستثناء لشاشة كلمة السرّ وحدها، وما
              بعدها لعبةٌ لا تُعرض طولية. */
           document.documentElement.removeAttribute('data-portrait-ok')
+        }}
+      />
+    )
+  }
+
+  if (onboard) {
+    return (
+      <Onboard
+        onDone={() => {
+          setOnboard(false)
+          setSplashDone(true)
         }}
       />
     )
