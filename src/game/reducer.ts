@@ -43,9 +43,6 @@ export type Action =
      الفريق (SPEC §٤ «ولا كلمة»). */
   | { t: 'S1_CHARADE_START'; at?: number }
   | { t: 'S1_TO_REVEAL' } // انتهى التشاور وأجاب صاحب الدور ← كشف
-  /* «ارجع للسؤال» في شاشة الكشف (طلب علي ٤ ديسمبر ٢٠٢٦): يعود إلى السؤال نفسه
-     ليُقرأ مرّة أخرى، والمؤقّت منتهٍ — `at` الآن، فلا يُعاد وقت التشاور. */
-  | { t: 'S1_BACK_TO_QUESTION'; at?: number }
   | { t: 'S1_SCORE'; team: TeamId | null }
   | { t: 'S2_TO_REVEAL' } // انتهى مؤقت الديربي ← كشف
   | { t: 'INTERVAL_CONTINUE' }
@@ -231,13 +228,6 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
     case 'S1_TO_REVEAL': {
       if (!state || state.phase !== 'stage1-question') return state
       return { ...state, timerEndsAt: null, phase: 'stage1-reveal' }
-    }
-
-    case 'S1_BACK_TO_QUESTION': {
-      if (!state || state.phase !== 'stage1-reveal') return state
-      /* «ولا كلمة» لا سؤال فيها يُقرأ: شاشتها مؤقّتٌ وحده والكلمة في هاتف الممثّل. */
-      if (state.currentQuestion && isCharadesCategory(state.currentQuestion.category)) return state
-      return { ...state, timerEndsAt: action.at ?? null, phase: 'stage1-question' }
     }
 
     case 'S2_TO_REVEAL': {
