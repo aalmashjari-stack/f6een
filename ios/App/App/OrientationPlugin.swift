@@ -70,5 +70,6 @@ class F6eenViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(OrientationPlugin())
         bridge?.registerPluginInstance(StorePlugin())
+        bridge?.registerPluginInstance(PayPagePlugin())
     }
 }

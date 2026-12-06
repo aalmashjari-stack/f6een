@@ -1,4 +1,4 @@
-import { Browser } from '@capacitor/browser'
+import { registerPlugin } from '@capacitor/core'
 import { isNativeApp } from './platform'
 import { supabase } from './supabase'
 
@@ -32,28 +32,24 @@ export async function createPayment(games: number, amount: string): Promise<stri
 /** رجوع التطبيق من ماي فاتورة — `public/paid.html`، وpay_create لا يقبل إلّا f6een.com. */
 const NATIVE_RETURN_URL = 'https://f6een.com/paid'
 
+/** صفحة الدفع الأصليّة — `ios/App/App/PayPagePlugin.swift`. */
+const PayPage = registerPlugin<{
+  open(o: { url: string; returnUrl: string }): Promise<{ result: 'returned' | 'closed' }>
+}>('F6eenPayPage')
+
 /**
  * يفتح صفحة الدفع. الموقع ينتقل إليها ويرجع بـ`?pay=`. والتطبيق (آيفون منذ
- * البناء 4، قرار علي ٦ ديسمبر ٢٠٢٦ بعلمه بخطر 3.1.1) يفتحها في سفاري داخليّ
- * (SFSafariViewController) فوق اللعبة، ويُحلّ الوعد حين يُغلقه اللاعب — ثمّ
- * يُسوّى الشراء بـ`reconcilePayments`، فلا حاجة لمعرّفه هنا.
+ * البناء 4، قرار علي ٦ ديسمبر ٢٠٢٦ بعلمه بخطر 3.1.1) يفتحها في صفحةٍ داخله
+ * بملء الشاشة بلا شريط سفاري (طلبه: «كما في سين جيم وقولبها»)، تُغلق وحدها
+ * حين ترجع ماي فاتورة إلى `NATIVE_RETURN_URL` أو بزرّ ✕ — ثمّ يُسوّى الشراء
+ * بـ`reconcilePayments`، فلا حاجة لمعرّفه هنا.
  */
 export async function openPayment(url: string): Promise<void> {
   if (!isNativeApp) {
     location.assign(url)
     return new Promise(() => {})
   }
-  await new Promise<void>((resolve) => {
-    let done = false
-    const finish = () => {
-      if (done) return
-      done = true
-      handle.then((h) => h.remove())
-      resolve()
-    }
-    const handle = Browser.addListener('browserFinished', finish)
-    Browser.open({ url, presentationStyle: 'fullscreen' }).catch(finish)
-  })
+  await PayPage.open({ url, returnUrl: NATIVE_RETURN_URL }).catch(() => {})
 }
 
 export type PayStatus = 'paid' | 'pending' | 'canceled'
