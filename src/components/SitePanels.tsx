@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { isIOSApp, isNativeApp } from '../lib/platform'
-import { createPayment, paymentErrorText, type PayStatus } from '../lib/payments'
-import { appleErrorText, buyWithApple, iapAvailable, loadAppleProducts } from '../lib/iap'
+import {
+  createPayment,
+  openPayment,
+  paymentErrorText,
+  reconcilePayments,
+  type PayStatus,
+} from '../lib/payments'
 import { sendMessage } from '../lib/messages'
 import { STAGES } from '../game/stages'
 import { ExplainerInline } from './ExplainerVideo'
@@ -189,36 +194,18 @@ export function ShopPanel({
   signedIn: boolean
   onSignIn: () => void
   returned?: PayReturn | null
-  /** بعد شراء آبل أُضيف رصيده — ليُحدَّث الرصيد المعروض. */
+  /** بعد دفعٍ في التطبيق أُضيف رصيده — ليُحدَّث الرصيد المعروض. */
   onPaid?: () => void
 }) {
   const [busy, setBusy] = useState<number | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  /* شراء آبل (آيفون وآيباد): أسعارُه من آبل نفسها بعملة متجر اللاعب، فلا
-     تُعرض أسعار الموقع ولا خصمُها. وإن لم تُرجع آبل سلعةً — لم تُنشأ بعد في
-     App Store Connect، أو لا شبكة — فلا «قريباً» ولا أسعار الموقع: رسالةُ تعذّرٍ
-     وإعادةُ محاولة (علي ٢ ديسمبر ٢٠٢٦، مراجعة آبل: «قريباً» ميزةٌ ناقصة). */
-  const [applePrices, setApplePrices] = useState<Map<number, string> | null>(null)
-  const [appleResult, setAppleResult] = useState<PayReturn | null>(null)
-  const [tries, setTries] = useState(0)
-  useEffect(() => {
-    if (!iapAvailable) return
-    let alive = true
-    loadAppleProducts()
-      .then((m) => alive && setApplePrices(m))
-      .catch(() => alive && setApplePrices(new Map()))
-    return () => {
-      alive = false
-    }
-  }, [tries])
-  function retryApple() {
-    setApplePrices(null)
-    setTries((n) => n + 1)
-  }
-  const apple = !!applePrices && applePrices.size > 0
-  const canPay = !isNativeApp || apple
-  const packs = apple ? PACKS.filter((p) => applePrices.has(p.games)) : PACKS
-  const shown = appleResult ?? returned
+  /* نتيجةُ الدفع في التطبيق — يُسوّى حين يُغلق اللاعب صفحة الدفع، لا برجوعٍ
+     بعنوان كما في الموقع. */
+  const [appResult, setAppResult] = useState<PayReturn | null>(null)
+  /* الدفع بماي فاتورة في الموقع والآيفون كما هو (قرار علي ٦ ديسمبر ٢٠٢٦، البناء
+     4 — بعلمه أنّ آبل تشترط شراءها في 3.1.1). أندرويد يبقى على كود الهدية. */
+  const canPay = !isNativeApp || isIOSApp
+  const shown = appResult ?? returned
 
   async function buy(games: number, amount: string) {
     if (busy !== null) return
@@ -228,28 +215,26 @@ export function ShopPanel({
     }
     setBusy(games)
     setErr(null)
-    setAppleResult(null)
-    if (apple) {
-      try {
-        const r = await buyWithApple(games)
-        if (r.status === 'credited') {
-          setAppleResult({ status: 'paid', games: r.games })
-          onPaid?.()
-        } else if (r.status === 'pending') {
-          setAppleResult({ status: 'pending', games })
-        }
-      } catch (e) {
-        setErr(appleErrorText(e instanceof Error ? e.message : ''))
-      }
-      setBusy(null)
-      return
-    }
+    setAppResult(null)
+    let url: string
     try {
-      location.assign(await createPayment(games, amount))
+      url = await createPayment(games, amount)
     } catch (e) {
       setErr(paymentErrorText(e instanceof Error ? e.message : ''))
       setBusy(null)
+      return
     }
+    await openPayment(url)
+    /* هنا في التطبيق وحده — الموقع غادر الصفحة. */
+    setAppResult('checking')
+    const added = await reconcilePayments()
+    if (added > 0) {
+      setAppResult({ status: 'paid', games: added })
+      onPaid?.()
+    } else {
+      setAppResult(null)
+    }
+    setBusy(null)
   }
 
   return (
@@ -262,52 +247,41 @@ export function ShopPanel({
           {returnText(shown)}
         </p>
       )}
-      {!apple && !isIOSApp && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
-      {/* في iOS لا تُعرض الباقات بأسعار الموقع حين لا تصل أسعار آبل. */}
-      {(apple || !isIOSApp) && (
-        <div className="sp-packs">
-          {packs.map((p) => {
-            const count = (
+      <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
+      <div className="sp-packs">
+        {PACKS.map((p) => {
+          const body = (
+            <>
               <span className="sp-count">
                 {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
               </span>
-            )
-            const body = apple ? (
-              <>
-                {count}
-                <span className="sp-price">{applePrices.get(p.games)}</span>
-              </>
-            ) : (
-              <>
-                {count}
-                <span className="sp-pct">−{Math.floor((1 - +p.price / +p.was) * 100)}٪</span>
-                <s className="sp-was">{p.was}</s>
-                <span className="sp-price">
-                  {p.price} <small>د.ك</small>
-                </span>
-                {p.per && <span className="sp-per">اللعبة بـ {p.per}</span>}
-              </>
-            )
-            const cls = 'sp-pack' + (p.games === 5 ? ' hot' : '')
-            return canPay ? (
-              <button
-                key={p.games}
-                type="button"
-                className={cls + ' sp-buy'}
-                disabled={busy !== null}
-                onClick={() => buy(p.games, p.price)}
-              >
-                {body}
-                <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
-              </button>
-            ) : (
-              <div key={p.games} className={cls}>
-                {body}
-              </div>
-            )
-          })}
-        </div>
-      )}
+              <span className="sp-pct">−{Math.floor((1 - +p.price / +p.was) * 100)}٪</span>
+              <s className="sp-was">{p.was}</s>
+              <span className="sp-price">
+                {p.price} <small>د.ك</small>
+              </span>
+              {p.per && <span className="sp-per">اللعبة بـ {p.per}</span>}
+            </>
+          )
+          const cls = 'sp-pack' + (p.games === 5 ? ' hot' : '')
+          return canPay ? (
+            <button
+              key={p.games}
+              type="button"
+              className={cls + ' sp-buy'}
+              disabled={busy !== null}
+              onClick={() => buy(p.games, p.price)}
+            >
+              {body}
+              <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
+            </button>
+          ) : (
+            <div key={p.games} className={cls}>
+              {body}
+            </div>
+          )
+        })}
+      </div>
       {err && (
         <p className="sp-err" role="alert">
           {err}
@@ -321,29 +295,14 @@ export function ShopPanel({
           <a href="https://f6een.com/terms" target="_blank" rel="noopener">
             الشروط والأحكام
           </a>
-          {/* في iOS آبل تقرّر الاسترداد لا نحن (علي ٢ ديسمبر ٢٠٢٦). */}
-          {isIOSApp ? '.' : '، ولا يُسترد المبلغ إلّا لخطأٍ منّا.'}
+          ، ولا يُسترد المبلغ إلّا لخطأٍ منّا.
         </p>
-      ) : isIOSApp ? (
-        applePrices === null ? (
-          <p className="sp-note">لحظة…</p>
-        ) : (
-          <p className="sp-err" role="alert">
-            تعذّر تحميل الأسعار —{' '}
-            <button type="button" className="sp-retry" onClick={retryApple}>
-              حاول مرّة ثانية
-            </button>
-          </p>
-        )
       ) : (
         <>
           <span className="sp-soon">الدفع يُفتح قريباً</span>
-          {/* لا دلالة على كود الهدية في iOS — انظر `isIOSApp`. */}
-          {!isIOSApp && (
-            <p className="sp-note">
-              حالياً تُضاف الألعاب بـ<b>كود هدية</b> من صفحة «حسابي».
-            </p>
-          )}
+          <p className="sp-note">
+            حالياً تُضاف الألعاب بـ<b>كود هدية</b> من صفحة «حسابي».
+          </p>
         </>
       )}
     </Veil>
