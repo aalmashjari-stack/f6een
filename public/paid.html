@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>فطين</title>
+<!--
+  رجوع التطبيق من ماي فاتورة (البناء 4، قرار علي ٦ ديسمبر ٢٠٢٦). الصفحة تُفتح
+  في سفاري داخل التطبيق، فلا جلسة فيها ولا تحقّق: التطبيق يسوّي الشراء حين
+  يُغلقها اللاعب (pay_reconcile). وحالة الدفع لا تُعرف هنا، فلا «تمّ الدفع».
+-->
+<style>
+  @font-face { font-family:'Cairo'; font-style:normal; font-weight:800; font-display:swap;
+               src:url('./fonts/cairo-800.woff2') format('woff2'); }
+  :root { --bg:#FFFBF4; --ink:#22201C; --ink-2:#57524A; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:20px; padding:24px 16px; text-align:center;
+    font-family:'Cairo', system-ui, -apple-system, sans-serif;
+    background:var(--bg); color:var(--ink);
+  }
+  img { width:150px; height:auto; }
+  p { margin:0; font-weight:800; font-size:clamp(20px,5vw,26px); line-height:1.7; }
+</style>
+</head>
+<body>
+  <img src="./logo.png" alt="فطين" width="174" height="94" />
+  <p>أغلق هذه الصفحة للرجوع إلى اللعبة</p>
+</body>
+</html>
