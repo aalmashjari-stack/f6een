@@ -9,10 +9,11 @@ import { createPublicKey, verify } from 'node:crypto'
  * الشيفرة. لا يُرجع المحقّق إلّا ما وقّعته Google فعلاً، ولا يقرّر شيئاً —
  * الحساب والسلعة والحالة تفحصها القاعدة (`play_redeem`).
  *
- * فارغٌ حتى يُنشأ التطبيق في Play Console ويُنسخ المفتاح منه؛ وما دام فارغاً
- * يردّ المحقّق `not_configured` فلا يُضاف رصيدٌ لأيّ شراء.
+ * نُسخ من Play Console ٨ ديسمبر ٢٠٢٦ (التطبيق 4973338728315977132). لو فُرّغ
+ * ردّ المحقّق `not_configured` فلا يُضاف رصيدٌ لأيّ شراء.
  */
-export const PLAY_PUBLIC_KEY = ''
+export const PLAY_PUBLIC_KEY =
+  'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvJikIadNunkzlZ/ynwtd3SunaAM8Eu2DdPxkSglchknhU0RDhDYzRQj6EBGYLWulzSsd8KDYeOTLwSNYsM8FMaG3jp/BDvOFmIHacU7AHDy+9wkMEleB+pFWWIwp5duNi4yAEqewRVS5iFHF5zJaIvm4zDa92FDBo8ygEzmPJEh+a+ZTVBx96DJX077zr3C5uWEETPicza3LCBcnFaCopZmEM05CGPEEMGA8OmoyPCyDyViz2nZW8+JEvKmi6A0zJIKubOlu9Lvx+b83hfSTRSQ7EU2H1o+fBQskOwe0jlNnARJ1LwmV0WKBEBmPLOFMD/8tD/c1aTBUG36oGskP3QIDAQAB'
 
 /**
  * @param {unknown} data   originalJson كما هو
