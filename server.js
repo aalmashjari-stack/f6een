@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { verifyAppleJws } from './appleJws.mjs'
+import { verifyPlayPurchase } from './googlePlay.mjs'
 import { appleClientSecret, pemFromEnv, revokeWithCode } from './appleSiwa.mjs'
 import { alertPayload, apnsJwt, sendToAll } from './apns.mjs'
 
@@ -204,6 +205,26 @@ async function readJson(req) {
     return JSON.parse(Buffer.concat(chunks).toString('utf8'))
   } catch {
     return null
+  }
+}
+
+/**
+ * `POST /api/google/verify` — تحقّقُ توقيع شراء Google Play (`googlePlay.mjs`).
+ * تناديه القاعدة (`play_redeem`) لا التطبيق: يأخذ `{ data, sig }` ويُرجع
+ * الحمولة المُثبَتة أو 400 (و503 ما دام مفتاح Play لم يوضع). لا يكتب شيئاً.
+ */
+async function googleVerify(req, res) {
+  const json = (code, body) =>
+    res
+      .writeHead(code, { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8' })
+      .end(JSON.stringify(body))
+  const body = await readJson(req)
+  if (!body) return json(400, { error: 'bad_json' })
+  try {
+    return json(200, { payload: verifyPlayPurchase(body.data, body.sig) })
+  } catch (e) {
+    const m = e instanceof Error ? e.message : 'invalid'
+    return json(m === 'not_configured' ? 503 : 400, { error: m })
   }
 }
 
@@ -405,6 +426,10 @@ async function handle(req, res) {
   const route = (req.url ?? '').split('?')[0]
   if (req.method === 'POST' && route === '/api/apple/verify') {
     await appleVerify(req, res)
+    return
+  }
+  if (req.method === 'POST' && route === '/api/google/verify') {
+    await googleVerify(req, res)
     return
   }
   if (req.method === 'POST' && route === '/api/apple/notifications') {

@@ -11,7 +11,6 @@ import { isMuted, play, setMuted } from '../audio/sfx'
 import { BrandLogo } from '../components/BrandLogo'
 import { SetupOpener } from './SetupOpener'
 import { authErrorText, signOut } from '../lib/auth'
-import { isIOSApp, isNativeApp } from '../lib/platform'
 import setupCss from './Setup.css?inline'
 const MIN = 2
 const MAX = 6
@@ -65,12 +64,12 @@ const NO_BALANCE = 'no_balance'
  * الرصيد الصفريّ (تدقيق ٥ أكتوبر H4، بطلب علي ٢٦ نوفمبر ٢٠٢٦ بعد فتح الدفع).
  *
  * على الموقع يُباع الآن، فالسطر زرٌّ إلى «شراء الألعاب» — كان يدلّ على كود
- * الهدية وحده، فيدور اللاعب في أعلى لحظات نيّة الشراء بين النوافذ. وفي
- * أندرويد لا دفع بعد (SPEC §١٣ بند ٢)، فيبقى على كود الهدية — وiOS يفتح الشراء
- * كالموقع (ماي فاتورة منذ البناء 4)، ولا ذكر للكود (المبدأ 3.1.1).
+ * الهدية وحده، فيدور اللاعب في أعلى لحظات نيّة الشراء بين النوافذ. وiOS يفتح
+ * الشراء كالموقع (ماي فاتورة منذ البناء 4)، وأندرويد كذلك منذ شراء Google Play
+ * (٨ ديسمبر ٢٠٢٦) — ولوح الشراء نفسه يدلّ على الكود ما دامت سلع Google لم تُنشأ.
  */
 function ZeroBalance({ onBuy }: { onBuy?: () => void }) {
-  if ((isNativeApp && !isIOSApp) || !onBuy) {
+  if (!onBuy) {
     return <div className="toss-result missing">انتهى رصيدك — أضف كود هدية من «حسابي»</div>
   }
   return (
@@ -269,7 +268,7 @@ export function Setup({
   function startOrExplain() {
     if (busy || tossing) return
     if (noBalance) {
-      if ((!isNativeApp || isIOSApp) && onNav) onNav('buy')
+      if (onNav) onNav('buy')
       return
     }
     if (!namesReady || !catsReady) {

@@ -8,6 +8,7 @@ import {
   type PayStatus,
 } from '../lib/payments'
 import { sendMessage } from '../lib/messages'
+import { buyInStore, loadStoreProducts, playBilling, storeErrorText, type StorePrice } from '../lib/iap'
 import { STAGES } from '../game/stages'
 import { ExplainerInline } from './ExplainerVideo'
 import type { CategoryInfo } from './categoryInfo'
@@ -22,6 +23,9 @@ import sitePanelsRulesPanelCss from './SitePanels.RulesPanel.css?inline'
  * علي ٢٦ نوفمبر ٢٠٢٦). على الموقع كلُّ باقةٍ زرٌّ يفتح صفحة ماي فاتورة؛ وفي
  * التطبيق الأصليّ تبقى البطاقات معروضةً وزرّها «قريباً» — آبل تشترط شراءها
  * للمحتوى الرقميّ داخل التطبيق، وقرارُ ذلك لم يُحسم.
+ *
+ * (تحديث: الآيفون على ماي فاتورة منذ البناء 4، وأندرويد على شراء Google Play
+ * منذ ٨ ديسمبر ٢٠٢٦ بقرار علي — الباقات نفسها وسعرها من Google.)
  *
  * والتواصل **نموذجٌ** لا رابط بريد: `mailto:` يفتح تطبيق بريد الجهاز،
  * وأكثر اللاعبين على الجوال بلا حسابٍ مضبوط فيه — فلا الرسالة تصل ولا
@@ -207,6 +211,53 @@ export function ShopPanel({
   const canPay = !isNativeApp || isIOSApp
   const shown = appResult ?? returned
 
+  /* أندرويد: الأسعار من Google Play (قرار علي ٨ ديسمبر ٢٠٢٦). لا شيء = السلع لم
+     تُنشأ بعد في Play Console، فيبقى العرض القديم «الدفع يُفتح قريباً». */
+  const [store, setStore] = useState<Map<number, StorePrice> | 'loading' | 'error'>(
+    playBilling ? 'loading' : new Map(),
+  )
+  useEffect(() => {
+    if (!playBilling) return
+    let alive = true
+    loadStoreProducts()
+      .then((m) => alive && setStore(m))
+      .catch(() => alive && setStore('error'))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const storePay = store instanceof Map && store.size > 0
+  /* سعر Google بعملة متجر اللاعب كما يكتبه. والخصم والسعر المشطوب بالدينار فلا
+     يظهران إلّا حين يطابق سعرُ Google سعرَ الموقع نفسه (اللاعب في الكويت). */
+  const sameAsSite = (p: { games: number; price: string }) => {
+    const sp = storePay ? (store as Map<number, StorePrice>).get(p.games) : undefined
+    return !sp || (sp.currency === 'KWD' && sp.price !== undefined && Math.abs(sp.price - +p.price) < 0.001)
+  }
+  const showPacks = store !== 'loading' && store !== 'error'
+
+  async function buyFromStore(games: number) {
+    if (busy !== null) return
+    if (!signedIn) {
+      onSignIn()
+      return
+    }
+    setBusy(games)
+    setErr(null)
+    setAppResult(null)
+    try {
+      const r = await buyInStore(games)
+      if (r.status === 'credited') {
+        setAppResult({ status: 'paid', games: r.games })
+        onPaid?.()
+      } else if (r.status === 'pending') {
+        setAppResult({ status: 'pending', games })
+      }
+    } catch (e) {
+      setErr(storeErrorText(e instanceof Error ? e.message : ''))
+    }
+    setBusy(null)
+  }
+
   async function buy(games: number, amount: string) {
     if (busy !== null) return
     if (!signedIn) {
@@ -247,47 +298,84 @@ export function ShopPanel({
           {returnText(shown)}
         </p>
       )}
-      <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
-      <div className="sp-packs">
-        {PACKS.map((p) => {
-          const body = (
-            <>
-              <span className="sp-count">
-                {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
-              </span>
-              <span className="sp-pct">−{Math.floor((1 - +p.price / +p.was) * 100)}٪</span>
-              <s className="sp-was">{p.was}</s>
-              <span className="sp-price">
-                {p.price} <small>د.ك</small>
-              </span>
-              {p.per && <span className="sp-per">اللعبة بـ {p.per}</span>}
-            </>
-          )
-          const cls = 'sp-pack' + (p.games === 5 ? ' hot' : '')
-          return canPay ? (
-            <button
-              key={p.games}
-              type="button"
-              className={cls + ' sp-buy'}
-              disabled={busy !== null}
-              onClick={() => buy(p.games, p.price)}
-            >
-              {body}
-              <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
-            </button>
-          ) : (
-            <div key={p.games} className={cls}>
-              {body}
-            </div>
-          )
-        })}
-      </div>
+      {showPacks && PACKS.every(sameAsSite) && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
+      {showPacks && (
+        <div className="sp-packs">
+          {PACKS.map((p) => {
+            const sp = storePay ? (store as Map<number, StorePrice>).get(p.games) : undefined
+            if (storePay && !sp) return null
+            const same = sameAsSite(p)
+            const body = (
+              <>
+                <span className="sp-count">
+                  {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
+                </span>
+                {same && <span className="sp-pct">−{Math.floor((1 - +p.price / +p.was) * 100)}٪</span>}
+                {same && <s className="sp-was">{p.was}</s>}
+                <span className="sp-price">
+                  {sp ? (
+                    sp.displayPrice
+                  ) : (
+                    <>
+                      {p.price} <small>د.ك</small>
+                    </>
+                  )}
+                </span>
+                {same && p.per && <span className="sp-per">اللعبة بـ {p.per}</span>}
+              </>
+            )
+            const cls = 'sp-pack' + (p.games === 5 ? ' hot' : '')
+            return storePay ? (
+              <button
+                key={p.games}
+                type="button"
+                className={cls + ' sp-buy'}
+                disabled={busy !== null}
+                onClick={() => buyFromStore(p.games)}
+              >
+                {body}
+                <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
+              </button>
+            ) : canPay ? (
+              <button
+                key={p.games}
+                type="button"
+                className={cls + ' sp-buy'}
+                disabled={busy !== null}
+                onClick={() => buy(p.games, p.price)}
+              >
+                {body}
+                <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
+              </button>
+            ) : (
+              <div key={p.games} className={cls}>
+                {body}
+              </div>
+            )
+          })}
+        </div>
+      )}
       {err && (
         <p className="sp-err" role="alert">
           {err}
         </p>
       )}
-      {canPay ? (
+      {storePay ? (
+        <p className="sp-note sp-terms">
+          {/* بلا سطر الاسترداد: الاسترداد في Google Play عند Google (كما كان في شراء آبل). */}
+          بالشراء توافق على{' '}
+          <a href="https://f6een.com/terms" target="_blank" rel="noopener">
+            الشروط والأحكام
+          </a>
+          .
+        </p>
+      ) : store === 'loading' ? (
+        <span className="sp-soon">لحظة…</span>
+      ) : store === 'error' ? (
+        <p className="sp-err" role="alert">
+          تعذّر تحميل الأسعار — حاول مرّة ثانية
+        </p>
+      ) : canPay ? (
         <p className="sp-note sp-terms">
           {/* السطر الأخير وحده، في الموقع والتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل جملة اللعبة جلسة
               بمراحلها الثلاث… و اترك اخر سطر» ثمّ «نفس الشي في التطبيق»). */}
