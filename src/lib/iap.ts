@@ -9,11 +9,20 @@ import { supabase } from './supabase'
  * منها وتضيف الرصيد. وهذا الملفّ يصل بينهما — كما `payments.ts`: ينادي ولا
  * يقرّر. والمعاملة لا تُنهى عند آبل إلّا بعد أن تقول القاعدة إنّها أُضيفت.
  *
- * على آيفون وآيباد وحدهما: أندرويد بلا شراءٍ بعد، والموقع على ماي فاتورة.
+ * وأندرويد مثلُه منذ ٨ ديسمبر ٢٠٢٦ بشراء Google Play (قرار علي): الإضافة هناك
+ * `android/…/StorePlugin.java` باسم الإضافة نفسه وواجهتها، والفرق في ما تسلّمه —
+ * آبل JWS، وGoogle نصُّ الشراء وتوقيعه — وفي دالّة القاعدة التي تتحقّق منه
+ * (`play_redeem` في `20261208120000_play_billing.sql`).
+ *
+ * لوح الشراء في iOS على ماي فاتورة منذ البناء 4؛ ويبقى هنا تسويةُ ما اشتُري
+ * بآبل ولم يُضف. والموقع على ماي فاتورة.
  */
-export const iapAvailable = Capacitor.getPlatform() === 'ios'
+const platform = Capacitor.getPlatform()
+export const iapAvailable = platform === 'ios' || platform === 'android'
+/** أندرويد: لوح الشراء يبيع بـGoogle Play. */
+export const playBilling = platform === 'android'
 
-/** معرّف السلعة في App Store Connect لكلّ باقة — ونسختها في القاعدة (`iap_products`)
+/** معرّف السلعة في App Store Connect وPlay Console (المعرّف نفسه) لكلّ باقة — ونسختها في القاعدة (`iap_products`)
  *  يقارنها `iap.test.ts`. */
 export const IAP_PRODUCTS: Record<number, string> = {
   1: 'com.f6een.app.games1',
@@ -22,10 +31,13 @@ export const IAP_PRODUCTS: Record<number, string> = {
   10: 'com.f6een.app.games10',
 }
 
-type Tx = { jws: string; transactionId: string; productId?: string }
+/** معاملةٌ من المتجر: `jws` من آبل، أو `data`+`sig` من Google (`transactionId` = purchaseToken). */
+type Tx = { jws?: string; data?: string; sig?: string; transactionId: string; productId?: string }
 
 interface StorePlugin {
-  products(o: { ids: string[] }): Promise<{ products: { id: string; displayPrice: string; price: number }[] }>
+  products(o: {
+    ids: string[]
+  }): Promise<{ products: { id: string; displayPrice: string; price: number; currency?: string }[] }>
   purchase(o: {
     id: string
     account: string
@@ -37,13 +49,15 @@ interface StorePlugin {
 
 const store = registerPlugin<StorePlugin>('F6eenStore')
 
+export type StorePrice = { displayPrice: string; price?: number; currency?: string }
+
 /**
- * أسعار آبل المعروضة لكلّ باقة (بعملة متجر اللاعب كما تكتبها آبل). باقةٌ لم
- * تُنشأ بعد في App Store Connect لا تظهر — وإن لم تظهر أيّ واحدة بقي العرض
- * القديم «الدفع يُفتح قريباً».
+ * أسعار المتجر المعروضة لكلّ باقة (بعملة متجر اللاعب كما يكتبها المتجر). باقةٌ
+ * لم تُنشأ بعد في المتجر لا تظهر — وإن لم تظهر أيّ واحدة بقي العرض القديم
+ * «الدفع يُفتح قريباً».
  */
-export async function loadAppleProducts(): Promise<Map<number, string>> {
-  const out = new Map<number, string>()
+export async function loadStoreProducts(): Promise<Map<number, StorePrice>> {
+  const out = new Map<number, StorePrice>()
   if (!iapAvailable) return out
   const byId = new Map(Object.entries(IAP_PRODUCTS).map(([g, id]) => [id, Number(g)]))
   /* مهلة: `Product.products` قد لا يرجع أبداً (لا حساب متجر في الجهاز، أو شبكة
@@ -55,7 +69,7 @@ export async function loadAppleProducts(): Promise<Map<number, string>> {
   ])
   for (const p of products) {
     const g = byId.get(p.id)
-    if (g) out.set(g, p.displayPrice)
+    if (g) out.set(g, { displayPrice: p.displayPrice, price: p.price, currency: p.currency })
   }
   return out
 }
@@ -63,29 +77,41 @@ export async function loadAppleProducts(): Promise<Map<number, string>> {
 type Redeemed = { status: 'credited' | 'already'; games: number }
 
 async function redeem(t: Tx): Promise<Redeemed> {
-  const { data, error } = await supabase.rpc('iap_redeem', { p_jws: t.jws })
+  const { data, error } = t.jws
+    ? await supabase.rpc('iap_redeem', { p_jws: t.jws })
+    : await supabase.rpc('play_redeem', { p_data: t.data, p_sig: t.sig })
   if (error) throw new Error(error.message)
-  /* أُضيفت (الآن أو من قبل) — فتُنهى عند آبل، وإلّا عادت مع كلّ فتح. */
+  /* أُضيفت (الآن أو من قبل) — فتُنهى عند المتجر، وإلّا عادت مع كلّ فتح (وGoogle
+     تردّ المبلغ إن لم يُستهلَك الشراء خلال ثلاثة أيّام). */
   await store.finish({ transactionId: t.transactionId })
   return data as Redeemed
 }
 
-export type AppleBuy = { status: 'credited' | 'pending' | 'cancelled'; games: number }
+export type StoreBuy = { status: 'credited' | 'pending' | 'cancelled'; games: number }
 
-export async function buyWithApple(games: number): Promise<AppleBuy> {
+export async function buyInStore(games: number): Promise<StoreBuy> {
   const id = IAP_PRODUCTS[games]
   if (!id) throw new Error('unknown_pack')
   const { data } = await supabase.auth.getSession()
   const uid = data.session?.user.id
   if (!uid) throw new Error('not_authenticated')
 
-  const r = await store.purchase({ id, account: uid })
+  let r: Awaited<ReturnType<StorePlugin['purchase']>>
+  try {
+    r = await store.purchase({ id, account: uid })
+  } catch (e) {
+    /* Google: شراءٌ سابقٌ للسلعة نفسها لم يُستهلَك — لا تُشترى ثانيةً حتى يُسوّى.
+       يُسوّى (يُضاف ويُستهلَك) ثمّ يُشترى من جديد. */
+    if (!(e instanceof Error) || !e.message.includes('item_already_owned')) throw e
+    await redeemUnfinished()
+    r = await store.purchase({ id, account: uid })
+  }
   if (r.status !== 'purchased') return { status: r.status, games }
-  /* دُفع ولم تصل المعاملة — تبقى غير منتهية عند آبل وتُسوّى عند الفتح. */
-  if (!r.jws || !r.transactionId) throw new Error('redeem_failed no_transaction')
+  /* دُفع ولم تصل المعاملة — تبقى غير منتهية عند المتجر وتُسوّى عند الفتح. */
+  if ((!r.jws && !(r.data && r.sig)) || !r.transactionId) throw new Error('redeem_failed no_transaction')
   /* بعد هذا السطر دُفع المبلغ — فالفشل يُوسَم ليقول للاعب إنّ رصيده آتٍ لا ضائع. */
   try {
-    const done = await redeem({ jws: r.jws, transactionId: r.transactionId })
+    const done = await redeem({ jws: r.jws, data: r.data, sig: r.sig, transactionId: r.transactionId })
     return { status: 'credited', games: done.games }
   } catch (e) {
     throw new Error(`redeem_failed ${e instanceof Error ? e.message : ''}`)
@@ -116,8 +142,9 @@ export async function redeemUnfinished(): Promise<number> {
   return added
 }
 
-/** معاملاتٌ تصل وهي مفتوحة (`Transaction.updates`) — تُضاف وتُبلَّغ بعدد ألعابها. */
-export function onAppleTransaction(cb: (games: number) => void): () => void {
+/** معاملاتٌ تصل وهي مفتوحة (`Transaction.updates`، أو شراءٌ معلَّق اكتمل عند Google)
+ *  — تُضاف وتُبلَّغ بعدد ألعابها. */
+export function onStoreTransaction(cb: (games: number) => void): () => void {
   if (!iapAvailable) return () => {}
   const handle = store.addListener('transaction', (t) => {
     redeem(t)
@@ -130,7 +157,7 @@ export function onAppleTransaction(cb: (games: number) => void): () => void {
 }
 
 /** رسائل الشراء إلى نصٍّ يُعرض. */
-export function appleErrorText(message: string): string {
+export function storeErrorText(message: string): string {
   if (message.includes('not_authenticated')) return 'سجّل دخولك أولاً'
   if (message.includes('iap_wrong_account')) return 'هذا الشراء لحسابٍ آخر'
   if (message.includes('redeem_failed'))

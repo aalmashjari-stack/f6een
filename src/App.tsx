@@ -38,7 +38,7 @@ import { ContactPanel, RulesPanel, ShopPanel, type PayReturn } from './component
 import { GamesPanel } from './components/GamesPanel'
 import { createReplaySession } from './game/replay'
 import { reconcilePayments, takeReturnedPayment, verifyPayment } from './lib/payments'
-import { onAppleTransaction, redeemUnfinished } from './lib/iap'
+import { onStoreTransaction, redeemUnfinished } from './lib/iap'
 import { QuitGame } from './components/QuitGame'
 import { CrashScreen } from './components/CrashScreen'
 import { useWakeLock } from './components/useWakeLock'
@@ -427,7 +427,7 @@ export default function App() {
     redeemUnfinished().then((n) => {
       if (n > 0) refreshBalance()
     })
-    return onAppleTransaction(() => refreshBalance())
+    return onStoreTransaction(() => refreshBalance())
   }, [uid, refreshBalance])
 
   /* استئناف جلسة مفتوحة من الخادم — للجهاز الذي لا لقطة محلّية عنده.
