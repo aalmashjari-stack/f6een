@@ -170,6 +170,7 @@ const GIFT_ERRORS: Record<string, string> = {
   code_exhausted: 'اكتمل عدد إضافات هذا الكود',
   code_already_used: 'أضفت هذا الكود من قبل',
   too_many_attempts: 'محاولات كثيرة اليوم — جرّب غداً',
+  discount_better: 'عندك خصم أكبر أو مثله — يبقى لشرائك القادم',
   not_authenticated: 'ادخل بحسابك أوّلاً',
 }
 
