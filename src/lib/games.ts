@@ -179,13 +179,15 @@ const GIFT_ERRORS: Record<string, string> = {
  * الخادم يعيد `{games}` أو `{error}` لا استثناءً (منذ ٢٥ سبتمبر ٢٠٢٦): الفشل
  * بـ`raise` كان يردّ معه تسجيلَ المحاولة، والحدّ اليوميّ (خمس) يحتاجه.
  */
-export async function redeemGiftCode(code: string): Promise<number> {
+export async function redeemGiftCode(code: string): Promise<{ games: number } | { percent: number }> {
   const { data, error } = await supabase.rpc('redeem_gift_code', { p_code: code.trim() })
   if (error) throw error
-  const r = (data ?? {}) as { games?: number; error?: string }
+  const r = (data ?? {}) as { games?: number; percent?: number; error?: string }
   if (r.error) throw new Error(GIFT_ERRORS[r.error] ?? 'تعذّرت الإضافة')
+  /* كودُ خصمٍ في الخانة نفسها (قرار علي ١٣ ديسمبر ٢٠٢٦): يُحفظ للشراء القادم. */
+  if (typeof r.percent === 'number') return { percent: r.percent }
   if (typeof r.games !== 'number') throw new Error('تعذّرت الإضافة')
-  return r.games
+  return { games: r.games }
 }
 
 /**

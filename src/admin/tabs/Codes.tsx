@@ -6,6 +6,8 @@ import { useLoad, wholeNumber } from '../shared'
 export function Codes({ onChanged }: { onChanged: () => void }) {
   const { data, err, reload } = useLoad<AdminCode[]>(listCodes)
   const [code, setCode] = useState('')
+  /* نوع الكود: ألعاب مجانية أو نسبة خصم على الشراء القادم (قرار علي ١٣ ديسمبر ٢٠٢٦). */
+  const [kind, setKind] = useState<'games' | 'percent'>('games')
   const [games, setGames] = useState('1')
   const [max, setMax] = useState('')
   const [expires, setExpires] = useState('')
@@ -17,8 +19,12 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
     e.preventDefault()
     const g = wholeNumber(games)
     const m = max.trim() ? wholeNumber(max) : null
-    if (g === null || g < 1) {
+    if (kind === 'games' && (g === null || g < 1)) {
       setMsg({ ok: false, text: 'عدد الألعاب: رقم صحيح من 1 فأكثر' })
+      return
+    }
+    if (kind === 'percent' && (g === null || g < 1 || g > 90)) {
+      setMsg({ ok: false, text: 'نسبة الخصم: رقم صحيح من 1 إلى 90' })
       return
     }
     if (max.trim() && (m === null || m < 1)) {
@@ -30,7 +36,8 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
     try {
       const made = await createCode({
         code,
-        games: g,
+        games: kind === 'games' ? g : null,
+        percent: kind === 'percent' ? g : null,
         max: m,
         expires: expires || null,
         owner: owner.trim() || null,
@@ -72,7 +79,23 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
           />
         </div>
         <div className="a-field">
-          <label htmlFor="c-games">ألعاب</label>
+          <label htmlFor="c-kind">النوع</label>
+          <select
+            id="c-kind"
+            className="a-in"
+            value={kind}
+            onChange={(e) => {
+              const k = e.target.value as 'games' | 'percent'
+              setKind(k)
+              setGames(k === 'games' ? '1' : '20')
+            }}
+          >
+            <option value="games">ألعاب مجانية</option>
+            <option value="percent">خصم ٪</option>
+          </select>
+        </div>
+        <div className="a-field">
+          <label htmlFor="c-games">{kind === 'games' ? 'ألعاب' : 'النسبة ٪'}</label>
           <input
             id="c-games"
             className="a-num"
@@ -129,6 +152,7 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
                 <th>الكود</th>
                 <th>يمنح</th>
                 <th>أُضيف</th>
+                <th>دفعوا</th>
                 <th>السقف</th>
                 <th>ينتهي</th>
                 <th>صاحبه</th>
@@ -158,8 +182,25 @@ function CodeRow({ code, onDelete }: { code: AdminCode; onDelete: () => void }) 
       <td className="ltr">
         <b>{code.code}</b>
       </td>
-      <td className="num">{code.games}</td>
+      <td className="num">
+        {code.percent !== null
+          ? `خصم ${code.percent}٪`
+          : `${code.games} ${code.games === 1 ? 'لعبة' : 'ألعاب'}`}
+      </td>
       <td className="num">{code.redeemed}</td>
+      <td className="num">
+        {code.percent !== null ? (
+          code.paid_count ? (
+            <>
+              {code.paid_count} · {Number(code.paid_amount).toFixed(3)} د.ك
+            </>
+          ) : (
+            '0'
+          )
+        ) : (
+          <span className="muted">—</span>
+        )}
+      </td>
       <td className="num">{code.max_redemptions ?? '∞'}</td>
       <td className="num">
         {code.expires_at ? day(code.expires_at) : '—'}
