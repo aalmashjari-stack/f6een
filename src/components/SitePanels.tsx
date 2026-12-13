@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { isIOSApp, isNativeApp } from '../lib/platform'
 import {
   createPayment,
+  discountedPrice,
+  fetchDiscount,
   openPayment,
   paymentErrorText,
   reconcilePayments,
@@ -235,6 +237,19 @@ export function ShopPanel({
   }
   const showPacks = store !== 'loading' && store !== 'error'
 
+  /* كود الخصم المحفوظ للحساب (قرار علي ١٣ ديسمبر ٢٠٢٦) — على الدفع بماي فاتورة
+     وحده (الموقع والآيفون). والسعر هنا عرضٌ: `pay_create` يحسبه في القاعدة ويقارن. */
+  const [discount, setDiscount] = useState<{ code: string; percent: number } | null>(null)
+  useEffect(() => {
+    if (!canPay || !signedIn) return
+    let alive = true
+    fetchDiscount().then((d) => alive && setDiscount(d))
+    return () => {
+      alive = false
+    }
+  }, [canPay, signedIn])
+  const priceOf = (p: { price: string }) => (discount ? discountedPrice(p.price, discount.percent) : p.price)
+
   async function buyFromStore(games: number) {
     if (busy !== null) return
     if (!signedIn) {
@@ -298,30 +313,38 @@ export function ShopPanel({
           {returnText(shown)}
         </p>
       )}
-      {showPacks && PACKS.every(sameAsSite) && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>}
+      {showPacks && !storePay && discount ? (
+        <span className="sp-off">
+          كود <bdi dir="ltr">{discount.code}</bdi>: خصم {discount.percent}٪ إضافي
+        </span>
+      ) : (
+        showPacks && PACKS.every(sameAsSite) && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
+      )}
       {showPacks && (
         <div className="sp-packs">
           {PACKS.map((p) => {
             const sp = storePay ? (store as Map<number, StorePrice>).get(p.games) : undefined
             if (storePay && !sp) return null
             const same = sameAsSite(p)
+            const price = storePay ? p.price : priceOf(p)
+            const per = p.games === 1 ? null : price === p.price ? p.per : (+price / p.games).toFixed(3)
             const body = (
               <>
                 <span className="sp-count">
                   {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
                 </span>
-                {same && <span className="sp-pct">−{Math.floor((1 - +p.price / +p.was) * 100)}٪</span>}
+                {same && <span className="sp-pct">−{Math.floor((1 - +price / +p.was) * 100)}٪</span>}
                 {same && <s className="sp-was">{p.was}</s>}
                 <span className="sp-price">
                   {sp ? (
                     sp.displayPrice
                   ) : (
                     <>
-                      {p.price} <small>د.ك</small>
+                      {price} <small>د.ك</small>
                     </>
                   )}
                 </span>
-                {same && p.per && <span className="sp-per">اللعبة بـ {p.per}</span>}
+                {same && per && <span className="sp-per">اللعبة بـ {per}</span>}
               </>
             )
             const cls = 'sp-pack' + (p.games === 5 ? ' hot' : '')
@@ -342,7 +365,7 @@ export function ShopPanel({
                 type="button"
                 className={cls + ' sp-buy'}
                 disabled={busy !== null}
-                onClick={() => buy(p.games, p.price)}
+                onClick={() => buy(p.games, price)}
               >
                 {body}
                 <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>

@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { authErrorText, deleteAccount, signOut } from '../lib/auth'
 import { day } from '../lib/date'
 import { isAdmin } from '../lib/admin'
-import { isNativeApp } from '../lib/platform'
+import { isAndroid, isNativeApp } from '../lib/platform'
 import type { Profile } from '../lib/games'
 import { fetchProfile, gamesLabel, redeemGiftCode } from '../lib/games'
 import { canPush, disablePush, enablePush, pushState, type PushState } from '../lib/push'
@@ -161,9 +161,19 @@ export function AccountMenu({
     setGift(null)
     setRedeeming(true)
     try {
-      const games2 = await redeemGiftCode(code)
+      const r = await redeemGiftCode(code)
       setCode('')
-      setGift({ ok: true, msg: `أُضيفت ${gamesLabel(games2)} إلى رصيدك` })
+      if ('percent' in r) {
+        /* أندرويد يشتري بـGoogle Play، والخصم لا يُطبَّق إلّا على الدفع بماي فاتورة. */
+        setGift({
+          ok: true,
+          msg: isAndroid
+            ? `خصم ${r.percent}٪ على شرائك القادم من f6een.com`
+            : `خصم ${r.percent}٪ على شرائك القادم`,
+        })
+        return
+      }
+      setGift({ ok: true, msg: `أُضيفت ${gamesLabel(r.games)} إلى رصيدك` })
       /* الرصيد يُقرأ من الخادم لا يُجمع هنا: الجمع المحلّي يفترق عن الحقيقة
          عند أوّل إضافةٍ من جهازٍ آخر. */
       fetchProfile()

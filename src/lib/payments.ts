@@ -16,6 +16,23 @@ export const PAY_PARAM = 'pay'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
+/**
+ * السعر بعد كود الخصم بالدينار (ثلاث خانات) — **الحساب نفسه في القاعدة**
+ * (`public.discounted`): بالفلس، مقرَّباً نصفاً إلى الأعلى. `pay_create` يحسبه
+ * هناك ويرفض بـ`price_changed` إن اختلف عمّا عُرض.
+ */
+export function discountedPrice(price: string, percent: number): string {
+  const fils = Math.round((Math.round(Number(price) * 1000) * (100 - percent)) / 100)
+  return (fils / 1000).toFixed(3)
+}
+
+/** خصمُ الحساب المحفوظ من كودٍ أُضيف (قرار علي ١٣ ديسمبر ٢٠٢٦) — null بلا خصم. */
+export async function fetchDiscount(): Promise<{ code: string; percent: number } | null> {
+  const { data, error } = await supabase.rpc('my_discount')
+  if (error || !data) return null
+  return data as { code: string; percent: number }
+}
+
 /** يبدأ الشراء ويُرجع رابط صفحة الدفع. `amount` هو ما رآه اللاعب — يُقارَن هناك بالسعر الحقّ. */
 export async function createPayment(games: number, amount: string): Promise<string> {
   const { data, error } = await supabase.rpc('pay_create', {

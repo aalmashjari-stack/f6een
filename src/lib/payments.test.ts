@@ -41,3 +41,18 @@ describe('أسعار الشراء', () => {
     expect(Math.max(...pct)).toBe(DISCOUNT)
   })
 })
+
+describe('سعر كود الخصم', () => {
+  it('يطابق public.discounted في القاعدة: بالفلس ونصفاً إلى الأعلى', async () => {
+    const { discountedPrice } = await import('./payments')
+    /* round(amount*1000*(100-p)/100)/1000 في Postgres — النصف يبتعد عن الصفر. */
+    const sql = (amount: string, p: number) =>
+      (Math.round((Math.round(+amount * 1000) * (100 - p)) / 100) / 1000).toFixed(3)
+    for (const pack of PACKS)
+      for (const p of [1, 5, 10, 15, 20, 25, 33, 50, 90])
+        expect(discountedPrice(pack.price, p), `${pack.price} −${p}٪`).toBe(sql(pack.price, p))
+    expect(discountedPrice('1.250', 20)).toBe('1.000')
+    expect(discountedPrice('1.250', 15)).toBe('1.063')
+    expect(discountedPrice('8.500', 20)).toBe('6.800')
+  })
+})

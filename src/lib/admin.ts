@@ -129,12 +129,17 @@ export async function settlePurchase(id: string): Promise<AdminPurchase['status'
 
 export interface AdminCode {
   code: string
-  games: number
+  /** كود هدية: ألعاب. وكود خصم: percent — واحدٌ منهما (قرار علي ١٣ ديسمبر ٢٠٢٦). */
+  games: number | null
+  percent: number | null
   max_redemptions: number | null
   expires_at: string | null
   owner: string | null
   created_at: string
   redeemed: number
+  /** مشترياتٌ دُفعت بهذا الكود، ومجموع ما دُفع فيها بالدينار. */
+  paid_count: number
+  paid_amount: number
 }
 
 export async function listCodes(): Promise<AdminCode[]> {
@@ -145,7 +150,8 @@ export async function listCodes(): Promise<AdminCode[]> {
 
 export interface NewCode {
   code: string
-  games: number
+  games: number | null
+  percent: number | null
   max: number | null
   expires: string | null
   owner: string | null
@@ -160,6 +166,7 @@ export async function createCode(c: NewCode): Promise<string> {
        اليوم ينتهي الكود فجراً، وصاحبه يظنّه صالحاً طوال اليوم الأخير. */
     p_expires: c.expires ? `${c.expires}T23:59:59` : null,
     p_owner: c.owner,
+    p_percent: c.percent,
   })
   if (error) throw new Error(translate(error.message))
   return data as string
@@ -338,6 +345,7 @@ const ERRORS: Record<string, string> = {
   no_such_user: 'لا حساب بهذا المعرّف',
   code_too_short: 'الكود ثلاثة أحرف فأكثر',
   bad_games: 'عدد الألعاب واحد فأكثر',
+  bad_percent: 'نسبة الخصم من 1 إلى 90',
   code_exists: 'هذا الكود موجود',
   code_not_found: 'هذا الكود غير موجود',
   bad_status: 'حالة غير معروفة',
