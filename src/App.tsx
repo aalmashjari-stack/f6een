@@ -45,6 +45,7 @@ import { useWakeLock } from './components/useWakeLock'
 import { useTapGuard } from './components/tapGuard'
 import { BootHold, Splash } from './screens/Splash'
 import { needsOnboard, Onboard } from './screens/Onboard'
+import { needsNews, NewCategoryNews } from './components/NewCategoryNews'
 import { isNativeApp } from './lib/platform'
 import { lockOrientation } from './lib/orientation'
 import { Intro } from './screens/Intro'
@@ -196,6 +197,8 @@ export default function App() {
      يُقرأ قبل أن يكتب التطبيق شيئاً في المخزن. */
   const [onboard, setOnboard] = useState(() => isNativeApp && needsOnboard())
   const [introDone, setIntroDone] = useState(false)
+  /* «فئة جديدة» فوق الإعداد — مرّةً واحدة في الجهاز (NewCategoryNews.tsx). */
+  const [news, setNews] = useState(needsNews)
   /* صفحة القائمة المفتوحة خارج اللعب: شراء الألعاب · حسابي · تواصل معنا.
      واحدة في كل لحظة، وتعيش هنا لأنّ «حسابي» يحتاج الجلسة والرصيد. */
   const [navPage, setNavPage] = useState<'buy' | 'account' | 'rules' | 'games' | 'contact' | null>(null)
@@ -684,6 +687,7 @@ export default function App() {
     return (
       <>
         <Setup onStart={begin} balance={balance} onNav={setNavPage} />
+        {news && <NewCategoryNews onClose={() => setNews(false)} />}
         {/* خارج اللعب فقط — لا إدارة حساب فوق سؤال مؤقّت. والفتح بيد
             قائمة الرأس في شاشة الإعداد. */}
         {session && (

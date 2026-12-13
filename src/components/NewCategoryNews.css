@@ -1,0 +1,82 @@
+/*
+  نافذة «فئة جديدة» — هويّة البلوكات كتعريف أوّل فتح (Onboard.css): كتلةٌ
+  عاجيّة بحدّ حبرٍ وظلٍّ صلب فوق ستارٍ داكن. أفقيّة: الرسمة يميناً والنصّ يساراً،
+  وتنقلب عموداً في الطوليّ. تسع الشاشة كلّها بلا تمرير حتى في سفاري الأفقيّ.
+*/
+.ncn {
+  --edge:var(--n-edge, #22201C);
+  --orange:var(--n-brand, #E8542F);
+  position:fixed; inset:0; z-index:60;
+  display:grid; place-items:center;
+  padding:max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background:rgba(20, 16, 12, .55);
+  font-family:'Baloo Bhaijaan 2', 'Cairo', system-ui, sans-serif;
+  color:var(--n-ink, #22201C);
+  animation:ncn-in .22s ease-out both;
+}
+.ncn.out { animation:ncn-out .18s ease-in both; }
+@keyframes ncn-in { from { opacity:0; } }
+@keyframes ncn-out { to { opacity:0; } }
+
+.ncn-card {
+  position:relative;
+  display:flex; align-items:center; gap:clamp(16px, 3vw, 36px);
+  max-width:min(720px, 100%); max-height:100%;
+  padding:clamp(14px, 3.6dvh, 28px) clamp(18px, 3vw, 34px);
+  box-sizing:border-box;
+  border-radius:26px; background:#FFFBF4;
+  box-shadow:0 0 0 3px var(--edge), 6px 7px 0 var(--edge);
+  animation:ncn-pop .32s cubic-bezier(.2, .9, .3, 1.25) both;
+}
+@keyframes ncn-pop { from { transform:scale(.88); opacity:0; } }
+
+.ncn-x {
+  position:absolute; top:-14px; left:-14px; z-index:1;
+  display:grid; place-items:center;
+  width:38px; height:38px; padding:0; cursor:pointer;
+  border:0; border-radius:50%; background:#fff;
+  box-shadow:0 0 0 3px var(--edge), 2px 3px 0 var(--edge);
+  font:inherit; font-size:16px; font-weight:800; line-height:1; color:var(--edge);
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* رسمة الفئة ٢:٣ بحدّ الحبر — الاسم يُكتب بجانبها لا عليها */
+.ncn-art {
+  flex:0 0 auto; position:relative; overflow:hidden;
+  height:clamp(170px, 62dvh, 380px); aspect-ratio:2/3;
+  border-radius:16px;
+  background:#FBF4E8 center / cover no-repeat;
+  box-shadow:0 0 0 3px var(--edge);
+}
+
+.ncn-text {
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:clamp(6px, 2dvh, 14px); min-width:0;
+}
+.ncn-title {
+  margin:0; padding:4px 18px;
+  border-radius:14px; background:#FFCE3C;
+  box-shadow:0 0 0 3px var(--edge), 4px 5px 0 var(--edge);
+  font-weight:800; line-height:1.25; font-size:clamp(24px, 8dvh, 40px);
+}
+.ncn-name {
+  margin:clamp(10px, 4dvh, 24px) 0 0;
+  font-weight:800; line-height:1.2; font-size:clamp(22px, 7dvh, 34px);
+}
+.ncn-sponsor {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  margin-top:clamp(4px, 2dvh, 14px);
+  font-weight:700; font-size:clamp(14px, 4dvh, 18px); color:var(--n-ink-2, #57524A);
+  text-decoration:none; -webkit-tap-highlight-color:transparent;
+}
+.ncn-sponsor img {
+  display:block; max-width:min(230px, 42vw); max-height:clamp(56px, 26dvh, 150px);
+  width:auto; height:auto; object-fit:contain;
+}
+.ncn-sponsor b { font-weight:800; font-size:clamp(18px, 5.4dvh, 26px); color:var(--n-ink, #22201C); }
+
+/* الطوليّ: عمودٌ واحد، الرسمة فوق */
+@media (orientation:portrait) {
+  .ncn-card { flex-direction:column; }
+  .ncn-art { height:auto; width:min(56vw, 240px); }
+}
