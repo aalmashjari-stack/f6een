@@ -12,6 +12,7 @@ import { Codes } from './tabs/Codes'
 import { Reports } from './tabs/Reports'
 import { Messages } from './tabs/Messages'
 import { Push } from './tabs/Push'
+import { News } from './tabs/News'
 import { Questions } from './tabs/Questions'
 import { Categories } from './tabs/Categories'
 import { Drafts } from './tabs/Drafts'
@@ -138,6 +139,7 @@ type Tab =
   | 'reports'
   | 'messages'
   | 'push'
+  | 'news'
   | 'questions'
   | 'categories'
   | 'drafts'
@@ -174,6 +176,8 @@ const TABS: [Tab, string, boolean][] = [
   ['messages', 'الرسائل', true],
   /* إعلانٌ إلى جوالات اللاعبين (١ ديسمبر ٢٠٢٦) — لا يُستردّ، فللمدير العامّ. */
   ['push', 'الإشعارات', true],
+  /* نافذة «فئة جديدة» عند الفتح (١٣ ديسمبر ٢٠٢٦) — تظهر لكلّ لاعب، فللمدير العامّ. */
+  ['news', 'الإعلان', true],
   ['backups', 'النسخ الاحتياطي', true],
 ]
 
@@ -255,6 +259,7 @@ function Dashboard({ session, superAdmin }: { session: Session; superAdmin: bool
       {tab === 'reports' && <Reports />}
       {tab === 'messages' && <Messages />}
       {tab === 'push' && <Push />}
+      {tab === 'news' && <News />}
       {tab === 'questions' && <Questions />}
       {tab === 'categories' && <Categories />}
       {tab === 'drafts' && <Drafts />}

@@ -582,6 +582,37 @@ export async function saveCategoryInfo(name: string, brief: string, q: string, a
   if (error) throw new Error(translate(error.message))
 }
 
+/* ===================== نافذة «فئة جديدة» ===================== */
+
+/** الصفّ كما يقرؤه التطبيق، ومعه `art_url` الخاصّة (null = صورة الفئة). */
+export type AdminNews = import('../components/NewCategoryNews').News & { art_url: string | null }
+
+export async function loadAdminNews(): Promise<AdminNews | null> {
+  const { data, error } = await supabase.rpc('current_news')
+  if (error) throw new Error(translate(error.message))
+  return data as AdminNews | null
+}
+
+export async function saveNews(n: {
+  active: boolean
+  category: string
+  art: string | null
+  name: string
+  logo: string | null
+  url: string
+}): Promise<string> {
+  const { data, error } = await supabase.rpc('admin_set_news', {
+    p_active: n.active,
+    p_category: n.category,
+    p_art_url: n.art,
+    p_sponsor_name: n.name,
+    p_sponsor_logo: n.logo,
+    p_sponsor_url: n.url,
+  })
+  if (error) throw new Error(error.hint || translate(error.message))
+  return data as string
+}
+
 /** تعيين صورة فئة — `null` يعيدها إلى صورتها المشحونة. */
 export async function saveCategoryArt(name: string, url: string | null): Promise<void> {
   const { error } = await supabase.rpc('admin_set_category_art', { p_name: name, p_url: url })
