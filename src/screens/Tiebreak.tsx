@@ -5,7 +5,6 @@ import type { TeamId } from '../game/types'
 import { displayName } from '../game/bank'
 import { ScoreBar } from '../components/ScoreBar'
 import { QuestionView } from '../components/QuestionView'
-import { SponsorMark } from '../components/SponsorMark'
 import { RoundBar } from '../components/RoundBar'
 import { AnswerFace } from '../components/AnswerFace'
 import { FitAnswer } from '../components/FitAnswer'
@@ -75,7 +74,6 @@ export function Tiebreak({ state, dispatch }: { state: GameState; dispatch: (a: 
         </div>
       )}
 
-      <SponsorMark category={q.category} />
       <style>{tiebreakCss}</style>
     </div>
   )

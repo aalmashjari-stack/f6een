@@ -1,18 +1,24 @@
 /* أسفل الشاشة يساراً، فوق كلّ شيء ولا يلتقط اللمس. */
 .sponsor-mark {
-  --sponsor-h: clamp(40px, min(11dvh, 8vw), 96px);
   position: fixed;
-  left: calc(env(safe-area-inset-left, 0px) + clamp(8px, 1.6vw, 24px));
-  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(6px, 1.4dvh, 18px));
-  height: var(--sponsor-h);
-  width: auto;
+  left: calc(env(safe-area-inset-left, 0px) * 0.5 + 6px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(4px, 1dvh, 14px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   pointer-events: none;
   user-select: none;
   z-index: 5;
 }
-
-/* زرّا الحكم في «الحق ما تلحق» يملآن عرض الشاشة، فيتنحّيان عن الشعار
-   بعرضه (753×525) بدل أن يغطّي الشعارُ زرَّ ✗. */
-.screen:has(.sponsor-mark) .s3-verdicts {
-  margin-left: calc(clamp(40px, min(11dvh, 8vw), 96px) * 1.434);
+.sponsor-mark-label {
+  font-weight: 700;
+  font-size: clamp(11px, min(2.8dvh, 1.7vw), 20px);
+  line-height: 1.2;
+  margin-bottom: clamp(6px, 2dvh, 16px);
+  color: var(--n-ink, #22201c);
+  white-space: nowrap;
+}
+.sponsor-mark img {
+  height: clamp(76px, min(26dvh, 18vw), 220px);
+  width: auto;
 }

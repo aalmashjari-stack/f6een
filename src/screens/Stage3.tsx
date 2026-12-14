@@ -5,7 +5,6 @@ import { ScoreBar } from '../components/ScoreBar'
 import { Timer } from '../components/Timer'
 import { useCountdown } from '../components/useCountdown'
 import { QuestionView } from '../components/QuestionView'
-import { SponsorMark } from '../components/SponsorMark'
 import { AnswerFace } from '../components/AnswerFace'
 import { FitAnswer } from '../components/FitAnswer'
 import stage3Css from './Stage3.css?inline'
@@ -108,7 +107,6 @@ function Stage3Turn({ state, dispatch }: { state: GameState; dispatch: (a: Actio
         </div>
       )}
 
-      <SponsorMark category={q?.category} />
       <Stage3Styles />
     </div>
   )
