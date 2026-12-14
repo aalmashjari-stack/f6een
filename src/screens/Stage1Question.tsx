@@ -93,13 +93,17 @@ export function Stage1Question({ state, dispatch }: { state: GameState; dispatch
           ولا يسمّي الزرُّ فريقاً بعد اليوم (٥ سبتمبر ٢٠٢٦): «من أجاب؟» سؤالُ
           الشاشة التالية، فتسميةُ صاحب الدور هنا تُجيب عنه قبل أن يُطرح. */}
       <div className="stack gap-s">
-        <button className="action compact" onClick={() => dispatch({ t: 'S1_TO_REVEAL' })}>
-          اكشف الإجابة
-        </button>
+        {/* الشعار في صفّ الزرّ نفسه: أسفلُه على أسفل الزرّ وحافّتُه على حافّة
+            بطاقة السؤال — لا في زاوية الشاشة (علي ١٤ ديسمبر). */}
+        <div className="s1-action-row">
+          <button className="action compact" onClick={() => dispatch({ t: 'S1_TO_REVEAL' })}>
+            اكشف الإجابة
+          </button>
+          <SponsorMark category={q.category} />
+        </div>
         <div className="action-note">اضغط بعد أن يجيب أحد الفريقين</div>
       </div>
 
-      <SponsorMark category={q.category} />
       <style>{stage1QuestionCss}</style>
     </div>
   )

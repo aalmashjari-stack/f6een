@@ -1,8 +1,14 @@
-/* أسفل الشاشة يساراً، فوق كلّ شيء ولا يلتقط اللمس. */
+/* في صفّ زرّ «اكشف الإجابة»: أسفلُ الشعار على أسفل الزرّ، وحافّتُه اليسرى
+   على حافّة بطاقة السؤال، والسطرُ فوقه يرتفع بجانب المؤقّت. لا يلتقط اللمس. */
+.s1-action-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
 .sponsor-mark {
-  position: fixed;
-  left: calc(env(safe-area-inset-left, 0px) * 0.5 + 6px);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(4px, 1dvh, 14px));
+  position: absolute;
+  left: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
