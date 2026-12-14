@@ -6,6 +6,7 @@ import { ScoreBar } from '../components/ScoreBar'
 import { Timer } from '../components/Timer'
 import { useCountdown } from '../components/useCountdown'
 import { QuestionView } from '../components/QuestionView'
+import { SponsorMark } from '../components/SponsorMark'
 import stage2QuestionCss from './Stage2Question.css?inline'
 
 export function Stage2Question({ state, dispatch }: { state: GameState; dispatch: (a: Action) => void }) {
@@ -68,6 +69,7 @@ export function Stage2Question({ state, dispatch }: { state: GameState; dispatch
         <div className="action-note">يُكشف تلقائياً عند انتهاء الوقت</div>
       </div>
 
+      <SponsorMark category={q.category} />
       <style>{stage2QuestionCss}</style>
     </div>
   )

@@ -5,6 +5,7 @@ import { ScoreBar } from '../components/ScoreBar'
 import { Timer } from '../components/Timer'
 import { useCountdown } from '../components/useCountdown'
 import { QuestionView } from '../components/QuestionView'
+import { SponsorMark } from '../components/SponsorMark'
 import { STAGE1_CHARADE_MS, isCharadesCategory } from '../game/charades'
 import stage1QuestionCharadeCss from './Stage1Question.charade.css?inline'
 import stage1QuestionCss from './Stage1Question.css?inline'
@@ -98,6 +99,7 @@ export function Stage1Question({ state, dispatch }: { state: GameState; dispatch
         <div className="action-note">اضغط بعد أن يجيب أحد الفريقين</div>
       </div>
 
+      <SponsorMark category={q.category} />
       <style>{stage1QuestionCss}</style>
     </div>
   )
