@@ -1,6 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { BrandLogo } from '../components/BrandLogo'
 import { categoryArt } from '../components/categoryArt'
+import { isNativeApp } from '../lib/platform'
+import appStoreBadge from '../../assets/stores/app-store-ar.svg'
+import googlePlayBadge from '../../assets/stores/google-play-ar.png'
 import css from './IntroLanding.css?inline'
 
 /**
@@ -66,6 +69,25 @@ function LoginIcon() {
       <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
       <path d="M3 12h11M10 8l4 4-4 4" />
     </svg>
+  )
+}
+
+/* متجرا التطبيق أسفل الصفحة (علي ١٦ ديسمبر ٢٠٢٦: «متوفر على»)، بالشارتين الرسميّتين
+   كما نشرتهما آبل وغوغل — لا تُلوَّنان ولا تُعدَّلان. للموقع وحده: من في التطبيق
+   نزّله أصلاً، وآبل ترفض تطبيقاً يذكر متجراً غيرها (2.3.10). */
+function Stores() {
+  return (
+    <section className="lp-stores" aria-labelledby="lp-stores-title">
+      <h2 id="lp-stores-title">متوفر على</h2>
+      <div className="lp-stores-row">
+        <a href="https://apps.apple.com/app/id6840741489" target="_blank" rel="noopener">
+          <img src={appStoreBadge} alt="نزّل فطين من App Store" />
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.f6een.app" target="_blank" rel="noopener">
+          <img src={googlePlayBadge} alt="احصل على فطين من Google Play" />
+        </a>
+      </div>
+    </section>
   )
 }
 
@@ -147,8 +169,9 @@ type Props =
 
 export function IntroLanding(props: Props) {
   const signin = props.onBack !== undefined
+  const stores = !signin && !isNativeApp
   return (
-    <div className="lp">
+    <div className={'lp' + (stores ? ' has-stores' : '')}>
       <header className="lp-bar">
         <BrandLogo className="lp-logo" />
         {props.onBack ? (
@@ -169,6 +192,7 @@ export function IntroLanding(props: Props) {
           copy={props.onBack ? props.children : <LandingCopy onSignin={props.onSignin} />}
         />
       </main>
+      {stores && <Stores />}
       {/* روابط الصفحات القانونيّة والتواصل — تحت الافتتاحيّة لا فوقها، كعادة
           المواقع. بوّاباتُ الدفع والمتاجر تطلبها ظاهرةً من الصفحة الأولى (٢٦ نوفمبر ٢٠٢٦). */}
       <footer className="lp-foot">

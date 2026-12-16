@@ -155,7 +155,21 @@
 @keyframes lp-tv { from { opacity:0; transform:rotate(-4deg) translateY(30px) scale(.96); } }
 @keyframes lp-pop { from { opacity:0; scale:.4; } }
 
-/* ─── الضيّق ─── */
+/* ─── المتجران ─── */
+.lp-stores {
+  width:var(--col); margin-inline:auto;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 22px;
+  padding-block:0 clamp(22px, 3.4dvh, 34px);
+}
+.lp-stores h2 { margin:0; font-weight:800; font-size:clamp(17px, 1.4vw, 22px); }
+.lp-stores-row { display:flex; gap:14px; }
+.lp-stores a { display:block; border-radius:10px; }
+.lp-stores img { display:block; height:clamp(48px, 3.6vw, 56px); width:auto; }
+/* الافتتاحيّة تترك لهما مكانهما، فيظهران مع الشاشة الأولى بلا تمرير. */
+.lp.has-stores .lp-hero {
+  min-height:calc(100dvh - var(--bar-h) - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
 /* ─── التذييل ─── */
 .lp-foot {
   width:var(--col); margin-inline:auto;
@@ -167,6 +181,7 @@
 .lp-foot a { color:var(--n-ink-2); text-decoration:none; }
 .lp-foot a:hover { color:var(--n-ink); text-decoration:underline; }
 
+/* ─── الضيّق ─── */
 @media (max-width:960px) {
   .lp-hero { grid-template-columns:1fr; text-align:center; }
   .lp-hero-copy { align-items:center; }
@@ -181,6 +196,8 @@
   .lp-logo { font-size:36px; }
   .lp-login { height:40px; padding:0 14px; font-size:14px; }
   .lp-cta { width:100%; }
+  .lp-stores { flex-direction:column; }
+  .lp-stores img { height:min(48px, 12.6vw); }
   .lp-sticker.s1 { width:78px; left:-6px; }
   .lp-sticker.s2 { width:70px; right:-6px; }
 }
