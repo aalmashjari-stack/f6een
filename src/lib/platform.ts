@@ -13,13 +13,5 @@ import { Capacitor } from '@capacitor/core'
  */
 export const isNativeApp = Capacitor.isNativePlatform()
 
-/** تطبيق أندرويد — يفترق عن iOS في معرّف غوغل للدخول وحده حتى الآن. */
+/** تطبيق أندرويد — يفترق عن iOS في معرّف غوغل للدخول، وبلا إشعاراتٍ ولا دخول آبل حتى الآن. */
 export const isAndroid = Capacitor.getPlatform() === 'android'
-
-/**
- * تطبيق iOS — يُباع فيه بماي فاتورة كالموقع منذ البناء 4 (قرار علي ٦ ديسمبر
- * ٢٠٢٦؛ كان بشراء آبل من 1.0)، وقبلته آبل ١١ ديسمبر. وكود الهدية ظاهرٌ فيه
- * منذ البناء 5 (كان مخفيّاً خوف 3.1.1). أندرويد يبيع بشراء Google Play
- * (`playBilling` في iap.ts).
- */
-export const isIOSApp = isNativeApp && !isAndroid

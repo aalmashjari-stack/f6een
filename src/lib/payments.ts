@@ -49,7 +49,7 @@ export async function createPayment(games: number, amount: string): Promise<stri
 /** رجوع التطبيق من ماي فاتورة — `public/paid.html`، وpay_create لا يقبل إلّا f6een.com. */
 const NATIVE_RETURN_URL = 'https://f6een.com/paid'
 
-/** صفحة الدفع الأصليّة — `ios/App/App/PayPagePlugin.swift`. */
+/** صفحة الدفع الأصليّة — `PayPagePlugin.swift` في iOS و`PayPagePlugin.java` في أندرويد. */
 const PayPage = registerPlugin<{
   open(o: { url: string; returnUrl: string }): Promise<{ result: 'returned' | 'closed' }>
 }>('F6eenPayPage')
