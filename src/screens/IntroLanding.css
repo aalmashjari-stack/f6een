@@ -163,17 +163,8 @@
 }
 .lp-stores h2 { margin:0; font-weight:800; font-size:clamp(17px, 1.4vw, 22px); }
 .lp-stores-row { display:flex; gap:14px; }
-.lp-stores a {
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  height:clamp(50px, 3.8vw, 58px); padding:0 clamp(16px, 1.6vw, 24px);
-  border-radius:16px; background:var(--n-surface); color:var(--n-ink); text-decoration:none;
-  box-shadow:0 0 0 2.5px var(--edge), 4px 5px 0 var(--edge);
-  font-weight:800; font-size:clamp(16px, 1.25vw, 19px); white-space:nowrap;
-  transition:transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s cubic-bezier(.2,.8,.2,1);
-}
-.lp-stores a:hover { transform:translate(-1px,-1px); box-shadow:0 0 0 2.5px var(--edge), 5px 6px 0 var(--edge); }
-.lp-stores a:active { transform:translate(3px,4px); box-shadow:0 0 0 2.5px var(--edge), 1px 1px 0 var(--edge); }
-.lp-stores svg { height:1.45em; width:auto; flex:none; }
+.lp-stores a { display:block; border-radius:10px; }
+.lp-stores img { display:block; height:clamp(48px, 3.6vw, 56px); width:auto; }
 /* الافتتاحيّة تترك لهما مكانهما، فيظهران مع الشاشة الأولى بلا تمرير. */
 .lp.has-stores .lp-hero {
   min-height:calc(100dvh - var(--bar-h) - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -206,8 +197,7 @@
   .lp-login { height:40px; padding:0 14px; font-size:14px; }
   .lp-cta { width:100%; }
   .lp-stores { flex-direction:column; }
-  .lp-stores-row { width:100%; gap:12px; }
-  .lp-stores a { flex:1; padding:0 8px; }
+  .lp-stores img { height:min(48px, 12.6vw); }
   .lp-sticker.s1 { width:78px; left:-6px; }
   .lp-sticker.s2 { width:70px; right:-6px; }
 }
