@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { authErrorText, deleteAccount, signOut } from '../lib/auth'
 import { day } from '../lib/date'
 import { isAdmin } from '../lib/admin'
-import { isAndroid, isNativeApp } from '../lib/platform'
+import { isNativeApp } from '../lib/platform'
 import type { Profile } from '../lib/games'
 import { fetchProfile, gamesLabel, redeemGiftCode } from '../lib/games'
 import { canPush, disablePush, enablePush, pushState, type PushState } from '../lib/push'
@@ -164,13 +164,7 @@ export function AccountMenu({
       const r = await redeemGiftCode(code)
       setCode('')
       if ('percent' in r) {
-        /* أندرويد يشتري بـGoogle Play، والخصم لا يُطبَّق إلّا على الدفع بماي فاتورة. */
-        setGift({
-          ok: true,
-          msg: isAndroid
-            ? `خصم ${r.percent}٪ على شرائك القادم من f6een.com`
-            : `خصم ${r.percent}٪ على شرائك القادم`,
-        })
+        setGift({ ok: true, msg: `خصم ${r.percent}٪ على شرائك القادم` })
         return
       }
       setGift({ ok: true, msg: `أُضيفت ${gamesLabel(r.games)} إلى رصيدك` })

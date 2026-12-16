@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { isIOSApp, isNativeApp } from '../lib/platform'
 import {
   createPayment,
   discountedPrice,
@@ -10,7 +9,6 @@ import {
   type PayStatus,
 } from '../lib/payments'
 import { sendMessage } from '../lib/messages'
-import { buyInStore, loadStoreProducts, playBilling, storeErrorText, type StorePrice } from '../lib/iap'
 import { STAGES } from '../game/stages'
 import { ExplainerInline } from './ExplainerVideo'
 import type { CategoryInfo } from './categoryInfo'
@@ -21,17 +19,9 @@ import sitePanelsRulesPanelCss from './SitePanels.RulesPanel.css?inline'
 /**
  * صفحات القائمة خارج اللعب: «شراء الألعاب» و«شرح اللعبة» و«تواصل معنا».
  *
- * الشراء: **على الموقع يُدفع، وفي التطبيق عرضٌ لا بيع** (SPEC §١٣ بند ٢،
- * علي ٢٦ نوفمبر ٢٠٢٦). على الموقع كلُّ باقةٍ زرٌّ يفتح صفحة ماي فاتورة؛ وفي
- * التطبيق الأصليّ تبقى البطاقات معروضةً وزرّها «قريباً» — آبل تشترط شراءها
- * للمحتوى الرقميّ داخل التطبيق، وقرارُ ذلك لم يُحسم.
- *
- * (تحديث: الآيفون على ماي فاتورة منذ البناء 4، وأندرويد على شراء Google Play
- * منذ ٨ ديسمبر ٢٠٢٦ بقرار علي — الباقات نفسها وسعرها من Google.)
- *
- * والتواصل **نموذجٌ** لا رابط بريد: `mailto:` يفتح تطبيق بريد الجهاز،
- * وأكثر اللاعبين على الجوال بلا حسابٍ مضبوط فيه — فلا الرسالة تصل ولا
- * المرسِل يعلم. النموذج يكتب في القاعدة (`send_message`) ويؤكّد فوراً.
+ * الشراء بماي فاتورة في الموقع والآيفون (قرار علي ٦ ديسمبر ٢٠٢٦، بعلمه أنّ آبل
+ * تشترط شراءها في 3.1.1) وأندرويد (١٦ ديسمبر ٢٠٢٦: «نفس نسخة الآيفون 1.3 بالضبط»؛
+ * كان بشراء Google Play حتى قُبل التطبيق في المتجر).
  */
 
 /* الخصم يكبر مع الباقة (علي ٢٩ نوفمبر ٢٠٢٦): كانت اللعبة الواحدة −37٪
@@ -208,70 +198,19 @@ export function ShopPanel({
   /* نتيجةُ الدفع في التطبيق — يُسوّى حين يُغلق اللاعب صفحة الدفع، لا برجوعٍ
      بعنوان كما في الموقع. */
   const [appResult, setAppResult] = useState<PayReturn | null>(null)
-  /* الدفع بماي فاتورة في الموقع والآيفون كما هو (قرار علي ٦ ديسمبر ٢٠٢٦، البناء
-     4 — بعلمه أنّ آبل تشترط شراءها في 3.1.1). أندرويد يبقى على كود الهدية. */
-  const canPay = !isNativeApp || isIOSApp
   const shown = appResult ?? returned
 
-  /* أندرويد: الأسعار من Google Play (قرار علي ٨ ديسمبر ٢٠٢٦). لا شيء = السلع لم
-     تُنشأ بعد في Play Console، فيبقى العرض القديم «الدفع يُفتح قريباً». */
-  const [store, setStore] = useState<Map<number, StorePrice> | 'loading' | 'error'>(
-    playBilling ? 'loading' : new Map(),
-  )
-  useEffect(() => {
-    if (!playBilling) return
-    let alive = true
-    loadStoreProducts()
-      .then((m) => alive && setStore(m))
-      .catch(() => alive && setStore('error'))
-    return () => {
-      alive = false
-    }
-  }, [])
-  const storePay = store instanceof Map && store.size > 0
-  /* سعر Google بعملة متجر اللاعب كما يكتبه. والخصم والسعر المشطوب بالدينار فلا
-     يظهران إلّا حين يطابق سعرُ Google سعرَ الموقع نفسه (اللاعب في الكويت). */
-  const sameAsSite = (p: { games: number; price: string }) => {
-    const sp = storePay ? (store as Map<number, StorePrice>).get(p.games) : undefined
-    return !sp || (sp.currency === 'KWD' && sp.price !== undefined && Math.abs(sp.price - +p.price) < 0.001)
-  }
-  const showPacks = store !== 'loading' && store !== 'error'
-
-  /* كود الخصم المحفوظ للحساب (قرار علي ١٣ ديسمبر ٢٠٢٦) — على الدفع بماي فاتورة
-     وحده (الموقع والآيفون). والسعر هنا عرضٌ: `pay_create` يحسبه في القاعدة ويقارن. */
+  /* كود الخصم المحفوظ للحساب (قرار علي ١٣ ديسمبر ٢٠٢٦). والسعر هنا عرضٌ: `pay_create` يحسبه في القاعدة ويقارن. */
   const [discount, setDiscount] = useState<{ code: string; percent: number } | null>(null)
   useEffect(() => {
-    if (!canPay || !signedIn) return
+    if (!signedIn) return
     let alive = true
     fetchDiscount().then((d) => alive && setDiscount(d))
     return () => {
       alive = false
     }
-  }, [canPay, signedIn])
+  }, [signedIn])
   const priceOf = (p: { price: string }) => (discount ? discountedPrice(p.price, discount.percent) : p.price)
-
-  async function buyFromStore(games: number) {
-    if (busy !== null) return
-    if (!signedIn) {
-      onSignIn()
-      return
-    }
-    setBusy(games)
-    setErr(null)
-    setAppResult(null)
-    try {
-      const r = await buyInStore(games)
-      if (r.status === 'credited') {
-        setAppResult({ status: 'paid', games: r.games })
-        onPaid?.()
-      } else if (r.status === 'pending') {
-        setAppResult({ status: 'pending', games })
-      }
-    } catch (e) {
-      setErr(storeErrorText(e instanceof Error ? e.message : ''))
-    }
-    setBusy(null)
-  }
 
   async function buy(games: number, amount: string) {
     if (busy !== null) return
@@ -313,109 +252,53 @@ export function ShopPanel({
           {returnText(shown)}
         </p>
       )}
-      {showPacks && !storePay && discount ? (
+      {discount ? (
         <span className="sp-off">
           كود <bdi dir="ltr">{discount.code}</bdi>: خصم {discount.percent}٪ إضافي
         </span>
       ) : (
-        showPacks && PACKS.every(sameAsSite) && <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
+        <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
       )}
-      {showPacks && (
-        <div className="sp-packs">
-          {PACKS.map((p) => {
-            const sp = storePay ? (store as Map<number, StorePrice>).get(p.games) : undefined
-            if (storePay && !sp) return null
-            const same = sameAsSite(p)
-            const price = storePay ? p.price : priceOf(p)
-            const per = p.games === 1 ? null : price === p.price ? p.per : (+price / p.games).toFixed(3)
-            const body = (
-              <>
-                <span className="sp-count">
-                  {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
-                </span>
-                {same && <span className="sp-pct">−{Math.floor((1 - +price / +p.was) * 100)}٪</span>}
-                {same && <s className="sp-was">{p.was}</s>}
-                <span className="sp-price">
-                  {sp ? (
-                    sp.displayPrice
-                  ) : (
-                    <>
-                      {price} <small>د.ك</small>
-                    </>
-                  )}
-                </span>
-                {same && per && <span className="sp-per">اللعبة بـ {per}</span>}
-              </>
-            )
-            const cls = 'sp-pack' + (p.games === 5 ? ' hot' : '')
-            return storePay ? (
-              <button
-                key={p.games}
-                type="button"
-                className={cls + ' sp-buy'}
-                disabled={busy !== null}
-                onClick={() => buyFromStore(p.games)}
-              >
-                {body}
-                <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
-              </button>
-            ) : canPay ? (
-              <button
-                key={p.games}
-                type="button"
-                className={cls + ' sp-buy'}
-                disabled={busy !== null}
-                onClick={() => buy(p.games, price)}
-              >
-                {body}
-                <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
-              </button>
-            ) : (
-              <div key={p.games} className={cls}>
-                {body}
-              </div>
-            )
-          })}
-        </div>
-      )}
+      <div className="sp-packs">
+        {PACKS.map((p) => {
+          const price = priceOf(p)
+          const per = p.games === 1 ? null : price === p.price ? p.per : (+price / p.games).toFixed(3)
+          return (
+            <button
+              key={p.games}
+              type="button"
+              className={'sp-pack' + (p.games === 5 ? ' hot' : '') + ' sp-buy'}
+              disabled={busy !== null}
+              onClick={() => buy(p.games, price)}
+            >
+              <span className="sp-count">
+                {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
+              </span>
+              <span className="sp-pct">−{Math.floor((1 - +price / +p.was) * 100)}٪</span>
+              <s className="sp-was">{p.was}</s>
+              <span className="sp-price">
+                {price} <small>د.ك</small>
+              </span>
+              {per && <span className="sp-per">اللعبة بـ {per}</span>}
+              <span className="sp-cta">{busy === p.games ? 'لحظة…' : 'اشترِ'}</span>
+            </button>
+          )
+        })}
+      </div>
       {err && (
         <p className="sp-err" role="alert">
           {err}
         </p>
       )}
-      {storePay ? (
-        <p className="sp-note sp-terms">
-          {/* بلا سطر الاسترداد: الاسترداد في Google Play عند Google (كما كان في شراء آبل). */}
-          بالشراء توافق على{' '}
-          <a href="https://f6een.com/terms" target="_blank" rel="noopener">
-            الشروط والأحكام
-          </a>
-          .
-        </p>
-      ) : store === 'loading' ? (
-        <span className="sp-soon">لحظة…</span>
-      ) : store === 'error' ? (
-        <p className="sp-err" role="alert">
-          تعذّر تحميل الأسعار — حاول مرّة ثانية
-        </p>
-      ) : canPay ? (
-        <p className="sp-note sp-terms">
-          {/* السطر الأخير وحده، في الموقع والتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل جملة اللعبة جلسة
-              بمراحلها الثلاث… و اترك اخر سطر» ثمّ «نفس الشي في التطبيق»). */}
-          بالشراء توافق على{' '}
-          <a href="https://f6een.com/terms" target="_blank" rel="noopener">
-            الشروط والأحكام
-          </a>
-          ، ولا يُسترد المبلغ إلّا لخطأٍ منّا.
-        </p>
-      ) : (
-        <>
-          <span className="sp-soon">الدفع يُفتح قريباً</span>
-          <p className="sp-note">
-            حالياً تُضاف الألعاب بـ<b>كود هدية</b> من صفحة «حسابي».
-          </p>
-        </>
-      )}
+      <p className="sp-note sp-terms">
+        {/* السطر الأخير وحده، في الموقع والتطبيق (علي ٢ ديسمبر ٢٠٢٦: «شيل جملة اللعبة جلسة
+            بمراحلها الثلاث… و اترك اخر سطر» ثمّ «نفس الشي في التطبيق»). */}
+        بالشراء توافق على{' '}
+        <a href="https://f6een.com/terms" target="_blank" rel="noopener">
+          الشروط والأحكام
+        </a>
+        ، ولا يُسترد المبلغ إلّا لخطأٍ منّا.
+      </p>
     </Veil>
   )
 }

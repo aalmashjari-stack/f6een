@@ -2,25 +2,16 @@ import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor
 import { supabase } from './supabase'
 
 /**
- * شراء آبل داخل التطبيق — طلب علي ٢٩ نوفمبر ٢٠٢٦ (SPEC §١٣ بند ٢).
+ * مشتريات المتاجر القديمة — تسويةٌ لا بيع.
  *
- * الإضافة الأصليّة في `ios/App/App/StorePlugin.swift` تشتري وتسلّم المعاملة
- * الموقَّعة؛ والقاعدة (`iap_redeem` في `20261129120000_apple_iap.sql`) تتحقّق
- * منها وتضيف الرصيد. وهذا الملفّ يصل بينهما — كما `payments.ts`: ينادي ولا
- * يقرّر. والمعاملة لا تُنهى عند آبل إلّا بعد أن تقول القاعدة إنّها أُضيفت.
- *
- * وأندرويد مثلُه منذ ٨ ديسمبر ٢٠٢٦ بشراء Google Play (قرار علي): الإضافة هناك
- * `android/…/StorePlugin.java` باسم الإضافة نفسه وواجهتها، والفرق في ما تسلّمه —
- * آبل JWS، وGoogle نصُّ الشراء وتوقيعه — وفي دالّة القاعدة التي تتحقّق منه
- * (`play_redeem` في `20261208120000_play_billing.sql`).
- *
- * لوح الشراء في iOS على ماي فاتورة منذ البناء 4؛ ويبقى هنا تسويةُ ما اشتُري
- * بآبل ولم يُضف. والموقع على ماي فاتورة.
+ * لوح الشراء على ماي فاتورة في كلّ مكان: الآيفون منذ البناء 4 (قرار علي ٦
+ * ديسمبر ٢٠٢٦) وأندرويد منذ 1.3 (١٦ ديسمبر ٢٠٢٦، وكان بشراء Google Play في 1.0).
+ * ويبقى هنا ما اشتُري بآبل أو Google ولم يُضف بعد: الإضافة الأصليّة (StorePlugin
+ * في المنصّتين) تسلّم المعاملة الموقَّعة، والقاعدة (`iap_redeem` و`play_redeem`)
+ * تتحقّق منها وتضيف الرصيد، ولا تُنهى عند المتجر إلّا بعد ذلك.
  */
 const platform = Capacitor.getPlatform()
 export const iapAvailable = platform === 'ios' || platform === 'android'
-/** أندرويد: لوح الشراء يبيع بـGoogle Play. */
-export const playBilling = platform === 'android'
 
 /** معرّف السلعة في App Store Connect وPlay Console (المعرّف نفسه) لكلّ باقة — ونسختها في القاعدة (`iap_products`)
  *  يقارنها `iap.test.ts`. */
@@ -35,44 +26,12 @@ export const IAP_PRODUCTS: Record<number, string> = {
 type Tx = { jws?: string; data?: string; sig?: string; transactionId: string; productId?: string }
 
 interface StorePlugin {
-  products(o: {
-    ids: string[]
-  }): Promise<{ products: { id: string; displayPrice: string; price: number; currency?: string }[] }>
-  purchase(o: {
-    id: string
-    account: string
-  }): Promise<{ status: 'purchased' | 'pending' | 'cancelled' } & Partial<Tx>>
   unfinished(): Promise<{ transactions: Tx[] }>
   finish(o: { transactionId: string }): Promise<void>
   addListener(event: 'transaction', cb: (t: Tx) => void): Promise<PluginListenerHandle>
 }
 
 const store = registerPlugin<StorePlugin>('F6eenStore')
-
-export type StorePrice = { displayPrice: string; price?: number; currency?: string }
-
-/**
- * أسعار المتجر المعروضة لكلّ باقة (بعملة متجر اللاعب كما يكتبها المتجر). باقةٌ
- * لم تُنشأ بعد في المتجر لا تظهر — وإن لم تظهر أيّ واحدة بقي العرض القديم
- * «الدفع يُفتح قريباً».
- */
-export async function loadStoreProducts(): Promise<Map<number, StorePrice>> {
-  const out = new Map<number, StorePrice>()
-  if (!iapAvailable) return out
-  const byId = new Map(Object.entries(IAP_PRODUCTS).map(([g, id]) => [id, Number(g)]))
-  /* مهلة: `Product.products` قد لا يرجع أبداً (لا حساب متجر في الجهاز، أو شبكة
-     معلّقة) فيبقى لوح الشراء على «لحظة…» بلا نهاية. بعدها يُرمى فيعرض اللوحُ
-     «تعذّر تحميل الأسعار — حاول مرّة ثانية». */
-  const { products } = await Promise.race([
-    store.products({ ids: Object.values(IAP_PRODUCTS) }),
-    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('products_timeout')), 15_000)),
-  ])
-  for (const p of products) {
-    const g = byId.get(p.id)
-    if (g) out.set(g, { displayPrice: p.displayPrice, price: p.price, currency: p.currency })
-  }
-  return out
-}
 
 type Redeemed = { status: 'credited' | 'already'; games: number }
 
@@ -85,37 +44,6 @@ async function redeem(t: Tx): Promise<Redeemed> {
      تردّ المبلغ إن لم يُستهلَك الشراء خلال ثلاثة أيّام). */
   await store.finish({ transactionId: t.transactionId })
   return data as Redeemed
-}
-
-export type StoreBuy = { status: 'credited' | 'pending' | 'cancelled'; games: number }
-
-export async function buyInStore(games: number): Promise<StoreBuy> {
-  const id = IAP_PRODUCTS[games]
-  if (!id) throw new Error('unknown_pack')
-  const { data } = await supabase.auth.getSession()
-  const uid = data.session?.user.id
-  if (!uid) throw new Error('not_authenticated')
-
-  let r: Awaited<ReturnType<StorePlugin['purchase']>>
-  try {
-    r = await store.purchase({ id, account: uid })
-  } catch (e) {
-    /* Google: شراءٌ سابقٌ للسلعة نفسها لم يُستهلَك — لا تُشترى ثانيةً حتى يُسوّى.
-       يُسوّى (يُضاف ويُستهلَك) ثمّ يُشترى من جديد. */
-    if (!(e instanceof Error) || !e.message.includes('item_already_owned')) throw e
-    await redeemUnfinished()
-    r = await store.purchase({ id, account: uid })
-  }
-  if (r.status !== 'purchased') return { status: r.status, games }
-  /* دُفع ولم تصل المعاملة — تبقى غير منتهية عند المتجر وتُسوّى عند الفتح. */
-  if ((!r.jws && !(r.data && r.sig)) || !r.transactionId) throw new Error('redeem_failed no_transaction')
-  /* بعد هذا السطر دُفع المبلغ — فالفشل يُوسَم ليقول للاعب إنّ رصيده آتٍ لا ضائع. */
-  try {
-    const done = await redeem({ jws: r.jws, data: r.data, sig: r.sig, transactionId: r.transactionId })
-    return { status: 'credited', games: done.games }
-  } catch (e) {
-    throw new Error(`redeem_failed ${e instanceof Error ? e.message : ''}`)
-  }
 }
 
 /**
@@ -154,13 +82,4 @@ export function onStoreTransaction(cb: (games: number) => void): () => void {
   return () => {
     handle.then((h) => h.remove()).catch(() => {})
   }
-}
-
-/** رسائل الشراء إلى نصٍّ يُعرض. */
-export function storeErrorText(message: string): string {
-  if (message.includes('not_authenticated')) return 'سجّل دخولك أولاً'
-  if (message.includes('iap_wrong_account')) return 'هذا الشراء لحسابٍ آخر'
-  if (message.includes('redeem_failed'))
-    return 'تمّ الدفع ولم يُضف الرصيد بعد — سيُضاف تلقائياً عند فتح التطبيق'
-  return 'تعذّر إتمام الشراء، حاول مرّة أخرى'
 }

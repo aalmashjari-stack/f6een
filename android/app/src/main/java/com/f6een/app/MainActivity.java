@@ -7,8 +7,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        /* إضافةٌ داخل التطبيق لا حزمةُ npm — تُسجَّل قبل أن يقوم الجسر. */
+        /* إضافاتٌ داخل التطبيق لا حزمُ npm — تُسجَّل قبل أن يقوم الجسر. */
         registerPlugin(StorePlugin.class);
+        registerPlugin(PayPagePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
