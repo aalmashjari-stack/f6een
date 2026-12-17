@@ -1,0 +1,17 @@
+/* السحب للتحديث — قرصٌ ينزل من أعلى الإعداد مع الإصبع، ثمّ يدور ريثما يصل الجديد. */
+.ptr {
+  position:fixed; z-index:30; inset-inline:0; margin-inline:auto;
+  top:calc(env(safe-area-inset-top) + 8px);
+  width:fit-content; min-width:44px; height:44px; padding:0 10px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:999px; pointer-events:none;
+  background:#fff; color:var(--n-ink, #22201C);
+  box-shadow:0 0 0 2px var(--n-edge, #22201C), 3px 3px 0 var(--n-edge, #22201C);
+  font-weight:700; font-size:15px; white-space:nowrap;
+}
+.ptr.settling { transition:transform .22s ease-out, opacity .22s ease-out; }
+.ptr svg { width:24px; height:24px; flex:none; }
+.ptr.ready svg { color:var(--n-accent, #E8542F); }
+.ptr.busy svg { color:var(--n-accent, #E8542F); animation:ptr-spin .8s linear infinite; }
+.ptr.failed { padding-inline:18px; }
+@keyframes ptr-spin { to { transform:rotate(360deg); } }

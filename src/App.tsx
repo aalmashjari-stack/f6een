@@ -442,6 +442,34 @@ export default function App() {
     return onStoreTransaction(() => refreshBalance())
   }, [uid, refreshBalance])
 
+  /**
+   * السحب للتحديث في الإعداد (التطبيق وحده) — ما يجلبه الإقلاع، بلا إقلاع.
+   *
+   * المشتريات المعلّقة قبل الرصيد فيُقرأ بعدها. وما يفشل يصعد إلى القرص
+   * فيقول إنّ التحديث لم يقع، وما وصل من الباقي يبقى مطبَّقاً.
+   */
+  const refreshAll = useCallback(async () => {
+    const owner = storageOwner()
+    await Promise.all([
+      syncCategories(),
+      syncOverlay(),
+      syncBlocked(),
+      loadNews().then((n) => {
+        if (n) setNews(n)
+      }),
+      uid &&
+        syncUsedIds(uid).then(({ merged }) => {
+          if (storageOwner() === owner) uploaded.current = merged
+        }),
+      uid &&
+        Promise.all([reconcilePayments(), redeemUnfinished()])
+          .then(() => fetchBalance())
+          .then((b) => {
+            if (storageOwner() === owner) setBalance(b)
+          }),
+    ])
+  }, [uid])
+
   /* استئناف جلسة مفتوحة من الخادم — للجهاز الذي لا لقطة محلّية عنده.
      الحفظ المحلّي أسبق لأنّه أحدث دائماً (يُكتب مع كل ضغطة، والخادم مؤجَّل). */
   useEffect(() => {
@@ -695,7 +723,12 @@ export default function App() {
   if (!state) {
     return (
       <>
-        <Setup onStart={begin} balance={balance} onNav={setNavPage} />
+        <Setup
+          onStart={begin}
+          balance={balance}
+          onNav={setNavPage}
+          onRefresh={isNativeApp ? refreshAll : undefined}
+        />
         {news && <NewCategoryNews news={news} onClose={() => setNews(null)} />}
         {/* خارج اللعب فقط — لا إدارة حساب فوق سؤال مؤقّت. والفتح بيد
             قائمة الرأس في شاشة الإعداد. */}

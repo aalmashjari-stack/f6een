@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SetupInput } from '../game/session'
 import { STAGE1_CATEGORIES, readScoped, writeScoped } from '../game/session'
 import type { TeamId } from '../game/types'
+import { PullToRefresh } from '../components/PullToRefresh'
 import { displayName, playableCategories, subscribeBank } from '../game/bank'
 import { artStyle } from '../components/categoryArt'
 import { categoryInfo } from '../components/categoryInfo'
@@ -86,12 +87,16 @@ export function Setup({
   onStart,
   balance,
   onNav,
+  onRefresh,
 }: {
   onStart: (input: SetupInput) => Promise<void> | void
   balance?: number | null
   /** قائمة الرأس: شراء الألعاب · حسابي · تواصل معنا — تُفتح صفحاتها في App. */
   onNav?: (page: 'buy' | 'account' | 'rules' | 'games' | 'contact') => void
+  /** السحب للتحديث — يُمرَّر في التطبيق وحده؛ المتصفّح له تحديثه. */
+  onRefresh?: () => Promise<void>
 }) {
+  const scrollRef = useRef<HTMLDivElement>(null)
   const [last] = useState(loadLastTeams)
   const [names, setNames] = useState<[string, string]>(last?.names ?? ['', ''])
   const [players, setPlayers] = useState<[string[], string[]]>(
@@ -159,6 +164,11 @@ export function Setup({
   const [bankRev, setBankRev] = useState(0)
   useEffect(() => subscribeBank(() => setBankRev((v) => v + 1)), [])
   const allCats = useMemo<string[]>(playableCategories, [bankRev])
+  /* فئةٌ اختيرت ثمّ استبعدها المدير ووصل ذلك بالسحب للتحديث: بطاقتُها تختفي،
+     فلو بقيت في الاختيار لأكلت خانةً لا سبيل إلى سحبها. */
+  useEffect(() => {
+    setCats((c) => (c.every((x) => allCats.includes(x)) ? c : c.filter((x) => allCats.includes(x))))
+  }, [allCats])
   /**
    * الفئات موزّعةً على تصنيفاتها — «رياضة» و«ثقافة عامة» عناوينُ فوق شبكةٍ
    * صارت أربعين بطاقة (قرار علي ١٠ سبتمبر ٢٠٢٦). والاختيار يبقى على الفئة:
@@ -331,7 +341,8 @@ export function Setup({
           يبتلع تمدّدَ الشريط تحت أذن الآيفون — يُحسب ولا يُرسم.
           والرأس داخله (علي ٢٦ سبتمبر ٢٠٢٦): كان ثابتاً فوقه يأكل قرابة ربع
           الجوال بشعارٍ وحده، فصار يصعد مع الصفحة. لم يعد يعبر الحافّة. */}
-      <div className="setup-scroll">
+      {onRefresh && <PullToRefresh scroller={scrollRef} onRefresh={onRefresh} />}
+      <div className="setup-scroll" ref={scrollRef}>
         <div className="hero">
           <BrandLogo className="hero-logo" />
 
