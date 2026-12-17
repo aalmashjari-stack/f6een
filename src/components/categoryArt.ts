@@ -84,6 +84,10 @@ const ART_V2: Record<string, string> = {
   'القرآن الكريم': 'quran',
   'الفقه والعبادات': 'fiqh',
   'موضة وماركات': 'fashion',
+  /* فُصلت فئتين (علي ١٨ ديسمبر ٢٠٢٦)، والرسمتان من الرسمة الجامعة نفسها. والاسم
+     القديم باقٍ حتى تُطبَّق الهجرة `20261218100000_split_makeup_perfume`. */
+  مكياج: 'makeup',
+  عطور: 'perfume',
   'مكياج وعطور': 'beauty',
   [LETTERS_CATEGORY]: 'letters',
   أكلات: 'food',
