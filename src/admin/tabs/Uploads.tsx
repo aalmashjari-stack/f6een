@@ -8,7 +8,7 @@ import {
   listCategoryRows,
   listQuestionEdits,
 } from '../../lib/admin'
-import { listArt, deleteArt, type ArtFile } from '../../lib/uploads'
+import { listArt, deleteArt, uploadNamedArt, type ArtFile } from '../../lib/uploads'
 import { useLoad } from '../shared'
 import uploadsCss from './Uploads.css?inline'
 
@@ -37,6 +37,7 @@ export function Uploads() {
   })
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
+  const [progress, setProgress] = useState<string | null>(null)
 
   /* الرابط كما تحفظه اللوحة: `getPublicUrl` نفسه في الرفع والعرض، فالمطابقة
      نصّية لا بالمسار. */
@@ -58,6 +59,28 @@ export function Uploads() {
     }
     return m
   }, [edits, cats, drafts])
+
+  async function uploadAll(picked: File[]) {
+    setMsg(null)
+    let done = 0
+    let existed = 0
+    const failed: string[] = []
+    for (const [i, f] of picked.entries()) {
+      setProgress(`${i + 1} / ${picked.length}`)
+      try {
+        if ((await uploadNamedArt(f)) === 'uploaded') done++
+        else existed++
+      } catch (e) {
+        failed.push(`${f.name}: ${e instanceof Error ? e.message : 'تعذّر الرفع'}`)
+      }
+    }
+    setProgress(null)
+    const parts = [`رُفع ${done} من ${picked.length}`]
+    if (existed) parts.push(`${existed} مرفوعٌ من قبل`)
+    if (failed.length) parts.push(`تعذّر ${failed.length} — ${failed.slice(0, 5).join(' · ')}`)
+    setMsg({ ok: failed.length === 0, text: parts.join(' · ') })
+    reload()
+  }
 
   async function remove(f: ArtFile) {
     const by = users.get(f.url) ?? []
@@ -92,6 +115,20 @@ export function Uploads() {
         {files.length} ملفّاً في التخزين، منها {orphans} لا يستعمله سؤالٌ ولا فئة. الصور المشحونة مع التطبيق
         ليست هنا.
       </p>
+      <label className="a-btn go up-pick">
+        {progress ? `يرفع ${progress}…` : 'رفع صور'}
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          disabled={progress !== null}
+          onChange={(e) => {
+            const picked = [...(e.target.files ?? [])]
+            e.target.value = ''
+            if (picked.length) void uploadAll(picked)
+          }}
+        />
+      </label>
       {msg && <p className={msg.ok ? 'a-ok' : 'a-err'}>{msg.text}</p>}
       <div className="a-scroll">
         <table className="a-tbl">
@@ -114,7 +151,7 @@ export function Uploads() {
                     <img className="art-thumb" src={f.url} alt="" loading="lazy" />
                   </td>
                   <td className="ltr">{f.path}</td>
-                  <td className="num">{Math.round(f.bytes / 1024)} ك.ب</td>
+                  <td>{Math.round(f.bytes / 1024)} ك.ب</td>
                   <td>{f.createdAt.slice(0, 10)}</td>
                   <td>
                     {by.length === 0 ? (

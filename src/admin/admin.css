@@ -115,6 +115,9 @@ table.a-tbl { width: 100%; min-width: max-content; border-collapse: collapse; wh
 .a-tbl tr:hover td { background: var(--n-surface-2); }
 .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .ltr { direction: ltr; unicode-bidi: isolate; text-align: start; }
+/* وفي الجداول تُحاذى يميناً كعناوينها: `start` في خليّةٍ اتّجاهُها ltr هو
+   اليسار، فكان الرقم في طرف العمود وعنوانُه في الطرف الآخر (علي ١٧ ديسمبر ٢٠٢٦). */
+.a-tbl :is(th, td):is(.num, .ltr), .a-table :is(th, td) { text-align: right; }
 .muted { color: var(--n-ink-3); font-weight: 700; }
 /* خليّةٌ فيها أسئلة ولا تبلغ حدَّ العشرين: تلعب ولا تُعدَّل — القاعدة تردّ
    الحذفَ والنقلَ منها. لونُ تنبيهٍ لا لونُ خطأ. */
