@@ -39,7 +39,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- فطين لا يعرض إعلانات ولا يقرأ معرّف الإعلانات؛ هذه الأذون تدخل مع
-         Firebase (عبر @capacitor/push-notifications) فنشيلها كي يصدق تصريح Play. -->
+         Firebase (عبر @capacitor/push-notifications) وFacebook SDK، فنشيلها كي
+         يصدق تصريح Play. وقياس Meta يعمل بدونها (بالـinstall referrer). -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />

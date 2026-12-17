@@ -4,4 +4,7 @@
     <string name="title_activity_main">فطين</string>
     <string name="package_name">com.f6een.app</string>
     <string name="custom_url_scheme">com.f6een.app</string>
+    <!-- Meta: الرقمان من developers.facebook.com، علنيّان. فارغَين لا يقوم الـSDK (MainActivity). -->
+    <string name="facebook_app_id" translatable="false">2240600186871814</string>
+    <string name="facebook_client_token" translatable="false">87f230a01036c209d51510ff9ad7bd34</string>
 </resources>
