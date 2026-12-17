@@ -114,7 +114,7 @@ export function Uploads() {
                     <img className="art-thumb" src={f.url} alt="" loading="lazy" />
                   </td>
                   <td className="ltr">{f.path}</td>
-                  <td className="num">{Math.round(f.bytes / 1024)} ك.ب</td>
+                  <td>{Math.round(f.bytes / 1024)} ك.ب</td>
                   <td>{f.createdAt.slice(0, 10)}</td>
                   <td>
                     {by.length === 0 ? (

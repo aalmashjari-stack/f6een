@@ -177,18 +177,19 @@ function CodeRow({ code, onDelete }: { code: AdminCode; onDelete: () => void }) 
   const dead = code.expires_at !== null && new Date(code.expires_at) < new Date()
   const full = code.max_redemptions !== null && code.redeemed >= code.max_redemptions
 
+  /* ما فيه كلامٌ عربيّ مع الرقم بلا `num`: اتّجاهُها ltr فيقلب «3 ألعاب». */
   return (
     <tr>
       <td className="ltr">
         <b>{code.code}</b>
       </td>
-      <td className="num">
+      <td>
         {code.percent !== null
           ? `خصم ${code.percent}٪`
           : `${code.games} ${code.games === 1 ? 'لعبة' : 'ألعاب'}`}
       </td>
       <td className="num">{code.redeemed}</td>
-      <td className="num">
+      <td>
         {code.percent !== null ? (
           code.paid_count ? (
             <>
@@ -202,10 +203,20 @@ function CodeRow({ code, onDelete }: { code: AdminCode; onDelete: () => void }) 
         )}
       </td>
       <td className="num">{code.max_redemptions ?? '∞'}</td>
-      <td className="num">
+      <td>
         {code.expires_at ? day(code.expires_at) : '—'}
-        {dead && <span className="tag abandoned"> منتهٍ</span>}
-        {!dead && full && <span className="tag abandoned"> مكتمل</span>}
+        {dead && (
+          <>
+            {' '}
+            <span className="tag abandoned">منتهٍ</span>
+          </>
+        )}
+        {!dead && full && (
+          <>
+            {' '}
+            <span className="tag abandoned">مكتمل</span>
+          </>
+        )}
       </td>
       <td>{code.owner ?? <span className="muted">—</span>}</td>
       <td className="num">{day(code.created_at)}</td>
