@@ -39,7 +39,7 @@ import { CHARADES_CATEGORY } from '../src/game/charades.ts'
 import { questionKey } from '../src/lib/questionKey.ts'
 
 const CELL_FLOOR = 20
-const LEVELS = ['سهل', 'متوسط', 'صعب', 'تعجيزي']
+const LEVELS = ['سهل', 'متوسط', 'صعب']
 
 /* ── التطبيع: نفس ما تفعله `norm_question` في القاعدة تقريباً ── */
 const stripTashkeel = (s) => s.replace(/[ً-ْٰـ]/g, '')

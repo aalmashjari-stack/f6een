@@ -1,7 +1,7 @@
 import raw from '../../data/questions-bank-v5.json'
 import extraRaw from '../../data/questions-extra.json'
 import type { Level, Question } from './types'
-import { BOARD_LEVELS } from './levels'
+import { LEVELS } from './levels'
 import { shippedImage } from './shippedImage'
 import { isImageUrl } from './celebs'
 
@@ -318,7 +318,6 @@ export function hiddenCategories(): Set<string> {
 }
 
 /* صفوف اللوح من موضعها الواحد — انظر `levels.ts`. */
-const LEVELS = BOARD_LEVELS
 
 /**
  * الفئات الصالحة للّعب — **ما اكتملت صفوف لوحها كلُّها وحده**
@@ -399,7 +398,7 @@ export function poolShippedByLevels(levels: Level[]): Question[] {
   return allowed(levels.flatMap((l) => (byLevel.get(l) ?? []).filter((q) => SHIPPED_IDS.has(q.id))))
 }
 
-/** مستويا الديربي — سهل ومتوسط، لا صعب ولا تعجيزي (SPEC ٥). */
+/** مستويا الديربي — سهل ومتوسط، لا صعب (SPEC ٥). */
 export const DERBY_LEVELS: Level[] = ['سهل', 'متوسط']
 
 /**

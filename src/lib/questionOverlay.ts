@@ -3,7 +3,7 @@ import { setDerbyCategories, setExtraCategories, setQuestionOverlay, setHiddenCa
 import { setCategoryArt } from '../components/categoryArt'
 import { setCategoryInfo } from '../components/categoryInfo'
 import { setCategoryGroups, setCategoryOrder } from '../components/categoryGroups'
-import { LEVELS as ALL_LEVELS } from '../game/levels'
+import { LEVELS } from '../game/levels'
 import type { Level, Question } from '../game/types'
 
 /**
@@ -41,17 +41,9 @@ interface BankPayload {
 }
 
 /**
- * المستوياتُ المقبولة من القاعدة — من موضعها الواحد (`levels.ts`).
- *
- * كانت مكتوبةً هنا بيدها على ثلاثة، فلمّا دخل «تعجيزي» في ٩ سبتمبر ٢٠٢٦
- * صار كلُّ صفٍّ تعجيزيٍّ يأتي من القاعدة يُطرح هنا صامتاً. وفي وضع `db`
- * القاعدةُ هي البنك كلُّه، فخلا الصفُّ الرابع من كلّ تصنيف —
- * و`playableCategories` تشترط الصفوف الأربعة، فرجعت **فارغة**: لا فئة
- * تظهر في الإعداد لا في الموقع ولا في التطبيق (بلاغ علي في اليوم نفسه).
+ * صفٌّ من القاعدة إلى سؤال. الصفّ الفاسد — ومنه مستوىً ليس في `levels.ts` —
+ * يُطرح ولا يُسقط الطبقة كلّها.
  */
-const LEVELS: readonly Level[] = ALL_LEVELS
-
-/** صفٌّ من القاعدة إلى سؤال. الصفّ الفاسد يُطرح ولا يُسقط الطبقة كلّها. */
 function toQuestion(r: Row): Question | null {
   if (!r?.question_id || !r.question || !r.answer) return null
   if (!LEVELS.includes(r.level as Level)) return null

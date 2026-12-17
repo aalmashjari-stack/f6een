@@ -351,10 +351,7 @@ function Results({ r }: { r: Data['results'] }) {
         >
           <QuestionList list={r.too_hard} first empty="لا شيء بعد." />
         </Section>
-        <Section
-          title="«صعب» أو «تعجيزي» يُصيبه أكثرهم"
-          note="في اللوح، عُرض 3 مرّات على الأقلّ وأُصيب في 80% أو أكثر."
-        >
+        <Section title="«صعب» يُصيبه أكثرهم" note="في اللوح، عُرض 3 مرّات على الأقلّ وأُصيب في 80% أو أكثر.">
           <QuestionList list={r.too_easy} first empty="لا شيء بعد." />
         </Section>
       </div>

@@ -159,18 +159,18 @@ describe('drawOne — الخليّة الفارغة لا تُسقط المحرّ
   })
 
   /**
-   * البلاغ الذي أنشأ هذا الفحص: صفُّ «تعجيزي» وصل فارغاً إلى جهاز علي
+   * البلاغ الذي أنشأ هذا الفحص: صفٌّ وصل فارغاً إلى جهاز علي
    * (نسخةٌ مخزَّنة قديمة)، فسقط السحبُ إلى المستوى بلا تصنيف — وظهر سؤال
    * تمثيلٍ في خليّة «أحياء وفلك». والخليّة الفارغة حالٌ واردة دائماً:
    * بلاغاتٌ تحجز، أو مزامنةٌ لم تصل بعد.
    */
   it('صفٌّ كامل فارغ لا يُخرج الخليّة عن تصنيفها', () => {
-    const row = poolByCatLevel(CAT, 'تعجيزي')
+    const row = poolByCatLevel(CAT, 'صعب')
     expect(row.length, 'الفحص بلا معنى إن كان الصفّ فارغاً أصلاً').toBeGreaterThan(0)
     setBlockedQuestionIds(row.map((q) => q.id))
     try {
       for (let i = 0; i < 20; i++) {
-        expect(drawOne(CAT, 'تعجيزي', new Set()).category).toBe(CAT)
+        expect(drawOne(CAT, 'صعب', new Set()).category).toBe(CAT)
       }
     } finally {
       setBlockedQuestionIds([])

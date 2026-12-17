@@ -274,7 +274,6 @@ export function Drafts() {
             <th className="num">سهل</th>
             <th className="num">متوسط</th>
             <th className="num">صعب</th>
-            <th className="num">تعجيزي</th>
             <th className="num">المجموع</th>
             <th>الحالة</th>
             <th></th>
@@ -306,7 +305,6 @@ export function Drafts() {
                 <td className="num">{b.easy}</td>
                 <td className="num">{b.medium}</td>
                 <td className="num">{b.hard}</td>
-                <td className="num">{b.taajizi ?? 0}</td>
                 <td className="num">
                   {b.n}
                   {/* ما سيدخل البنك فعلاً حين تُضغط «اعتمد»: المعلَّق وحده.

@@ -22,7 +22,7 @@ import {
 import { uploadArt } from '../../lib/uploads'
 import { useBank, useLoad } from '../shared'
 import { CELL_FLOOR, merge } from '../questionRows'
-import { BOARD_LEVELS, LEVELS } from '../../game/levels'
+import { LEVELS } from '../../game/levels'
 import { ArtCell } from '../QuestionForm'
 import categoriesGroupsBarCss from './Categories.GroupsBar.css?inline'
 
@@ -75,8 +75,8 @@ export function Categories() {
         added: row?.is_extra !== false && byName.has(cat) && extraNames.includes(cat),
         uploaded: row?.art_url ?? null,
         shipped: art?.[cat] ?? null,
-        /* الناقص ما يمنع اللعب: صفوف اللوح وحدها — «تعجيزي» خارجه منذ ١٧ أكتوبر. */
-        missing: LEVELS.filter((l, i) => counts[i] === 0 && BOARD_LEVELS.includes(l)),
+        /* الناقص ما يمنع اللعب: خليّةٌ بلا سؤال. */
+        missing: LEVELS.filter((_, i) => counts[i] === 0),
         group: row?.group_name ?? null,
         /* مستبعَدة من اللوح مؤقّتاً — علمٌ يُرفع من الزرّ نفسه. */
         hidden: row?.hidden === true,
@@ -321,10 +321,7 @@ export function Categories() {
               <th>الفئة</th>
               <th>التصنيف</th>
               <th>المصدر</th>
-              {/* عناوينُ المستويات من مصدرها الواحد. كانت مكتوبةً بيدها على
-                  ثلاثة، فلمّا دخل «تعجيزي» في ٩ سبتمبر ٢٠٢٦ صار الجدول
-                  أربعةَ أرقامٍ تحت ثلاثة عناوين — و«في العجلة» يقف فوق
-                  أرقام التعجيزي. */}
+              {/* عناوينُ المستويات من مصدرها الواحد — فلا ينزاح رقمٌ عن عنوانه. */}
               {LEVELS.map((l) => (
                 <th key={l}>{l}</th>
               ))}

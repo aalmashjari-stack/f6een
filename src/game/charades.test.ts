@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOARD_LEVELS } from './levels'
+import { LEVELS } from './levels'
 import {
   CHARADE_KINDS,
   CHARADE_PAGE_PATH,
@@ -30,7 +30,7 @@ describe('ترميز ولا كلمة', () => {
   ]
 
   it('يعود كلُّ عنوان كما دخل، بمستواه — والأرقام لاتينيّة دائماً', () => {
-    for (const level of BOARD_LEVELS)
+    for (const level of LEVELS)
       for (const text of samples) {
         const got = decodeCharade('#' + encodeCharade(level, text))
         expect(got).not.toBeNull()
