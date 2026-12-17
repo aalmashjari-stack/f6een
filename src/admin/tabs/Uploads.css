@@ -3,3 +3,7 @@
   مكتوبةً في JSX: لا تُطبَّق إلّا وهو معروض، وموضعُها بعد ملفّات السمات يحسم التعادل لصالحها.
 */
 .art-thumb { width:56px; height:38px; object-fit:cover; border-radius:8px; background:var(--n-surface-2); display:block; }
+.up-pick { display: inline-block; margin-block-end: 10px; cursor: pointer; }
+/* مخفيٌّ بالعين لا بـdisplay:none، فيبقى يُبلغ بلوحة المفاتيح. */
+.up-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.up-pick:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
