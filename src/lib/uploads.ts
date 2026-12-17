@@ -40,6 +40,27 @@ export async function uploadArt(file: File, folder: ArtFolder): Promise<string> 
   return supabase.storage.from('art').getPublicUrl(path).data.publicUrl
 }
 
+/**
+ * يرفع ملفّ دفعةٍ إلى `questions/` **باسمه نفسه** — فالرابط معروفٌ قبل الرفع،
+ * وتُكتب الدفعة به بلا نسخ روابط. وبهذا تصل الصور الجديدة بلا تحديث المتجر
+ * (علي ١٧ ديسمبر ٢٠٢٦). الاسم لا يُستبدل: صورةٌ معدَّلة تُرفع باسمٍ جديد،
+ * فالقديمة محفوظةٌ سنةً عند المتصفّحات. يردّ `exists` لما رُفع قبلاً.
+ */
+export async function uploadNamedArt(file: File): Promise<'uploaded' | 'exists'> {
+  if (!/^[a-z0-9-]+\.(jpg|png|webp)$/.test(file.name))
+    throw new Error('اسم الملفّ أحرفٌ إنجليزيّة صغيرة وأرقام و«-» وحدها')
+  if (!EXT[file.type]) throw new Error('الصورة JPG أو PNG أو WebP')
+  if (file.size > MAX_BYTES) throw new Error('حجم الصورة فوق أربعة ميغابايت')
+
+  const { error } = await supabase.storage.from('art').upload(`questions/${file.name}`, file, {
+    contentType: file.type,
+    cacheControl: '31536000',
+  })
+  if (!error) return 'uploaded'
+  if (/already exists|duplicate/i.test(error.message)) return 'exists'
+  throw new Error(error.message)
+}
+
 export type ArtFolder = 'categories' | 'questions'
 
 export interface ArtFile {
