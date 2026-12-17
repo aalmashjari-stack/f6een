@@ -24,6 +24,19 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- قياسُ إعلانات Meta (طلب علي ١٧ ديسمبر ٢٠٢٦): التثبيت وفتح التطبيق لا غير.
+	     الرقمان من developers.facebook.com وهما علنيّان لا سرّ فيهما. وفارغَين
+	     لا يقوم الـSDK أصلاً (AppDelegate). ومعرّف الإعلانات (IDFA) لا يُقرأ. -->
+	<key>FacebookAppID</key>
+	<string>2240600186871814</string>
+	<key>FacebookClientToken</key>
+	<string>87f230a01036c209d51510ff9ad7bd34</string>
+	<key>FacebookDisplayName</key>
+	<string>فطين</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

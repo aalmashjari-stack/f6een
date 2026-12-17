@@ -186,7 +186,7 @@ export function SignUp({
       <form className="su-card" onSubmit={submit} noValidate>
         <h1 className="su-title">{signup ? 'إنشاء حساب' : 'تسجيل الدخول'}</h1>
         <p className="su-sub">
-          {signup ? 'بياناتك تبقى عندك — لا إعلانات ولا مشاركة' : 'بحسابك الذي أنشأته بالبريد'}
+          {signup ? 'لا نبيع بياناتك، ولا إعلانات داخل اللعبة' : 'بحسابك الذي أنشأته بالبريد'}
         </p>
 
         {signup && (
