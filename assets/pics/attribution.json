@@ -1,19 +1,5 @@
 [
   {
-    "key": "anc-agamemnon",
-    "licence": "Public domain",
-    "artist": "Gleb Simonov",
-    "page": "File:Athens — Mask of Agamemnon.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAthens_%E2%80%94_Mask_of_Agamemnon.jpg"
-  },
-  {
-    "key": "anc-antikythera",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Joyofmuseums",
-    "page": "File:Antikythera Mechanism - National Archaeological Museum, Athens by Joy of Museum.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAntikythera_Mechanism_-_National_Archaeological_Museum%2C_Athens_by_Joy_of_Museum.jpg"
-  },
-  {
     "key": "anc-hammurabi",
     "licence": "CC BY 3.0",
     "artist": "Mbzt",
@@ -91,13 +77,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3APantheon_(Rome)_-_Right_side_and_front.jpg"
   },
   {
-    "key": "anc-phaistos",
-    "licence": "Public domain",
-    "artist": "Gleb Simonov",
-    "page": "File:Phaistos Disc — Side A.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3APhaistos_Disc_%E2%80%94_Side_A.jpg"
-  },
-  {
     "key": "anc-pont-du-gard",
     "licence": "CC BY-SA 3.0",
     "artist": "Benh LIEU SONG (Flickr)",
@@ -119,32 +98,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ALe_Scribe_accroupi_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_3023.jpg"
   },
   {
-    "key": "anc-standard-ur",
-    "licence": "CC BY 2.0",
-    "artist": "Denis Bourez from France",
-    "page": "File:Denis Bourez - British Museum, London (8747049029) (2).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADenis_Bourez_-_British_Museum%2C_London_(8747049029)_(2).jpg"
-  },
-  {
     "key": "anc-taq-kasra",
     "licence": "CC BY-SA 4.0",
     "artist": "Safa.daneshvar",
     "page": "File:001125-TaqKasra-Iraq-IMG 7914-2.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7914-2.jpg"
-  },
-  {
-    "key": "anc-teotihuacan",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Burkhard Mücke",
-    "page": "File:2020-02-11 Teotihuacan la Avenida de los Muertos y la Pirámide del Sol.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3A2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pir%C3%A1mide_del_Sol.jpg"
-  },
-  {
-    "key": "anc-trajan",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Livioandronico2013",
-    "page": "File:Trajan's Column HD.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATrajan's_Column_HD.jpg"
   },
   {
     "key": "anc-tut-mask",
@@ -203,20 +161,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AMaghribi_script_sura_5.jpg"
   },
   {
-    "key": "arabic-muhaqqaq",
-    "licence": "Public domain",
-    "artist": "Unknown Calligrapher",
-    "page": "File:Muhaqqaq script - Qur'anic verses.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMuhaqqaq_script_-_Qur'anic_verses.jpg"
-  },
-  {
-    "key": "arabic-namara",
-    "licence": "Public domain",
-    "artist": "Marie-Lan Nguyen",
-    "page": "File:Epitaph Imru-l-Qays Louvre AO4083.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEpitaph_Imru-l-Qays_Louvre_AO4083.jpg"
-  },
-  {
     "key": "arabic-naskh",
     "licence": "Public domain",
     "artist": "Aziz Efendi (d. 16 August 1934)",
@@ -245,13 +189,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ASigned_by_Sultan_Mahmud_II_-_Levha_(calligraphic_inscription)_-_Google_Art_Project.jpg"
   },
   {
-    "key": "arabic-tughra",
-    "licence": "Public domain",
-    "artist": "Thadswanek, taken from here (uploaded by Pagan)",
-    "page": "File:Tughra Suleiman.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATughra_Suleiman.jpg"
-  },
-  {
     "key": "beauty-agarwood",
     "licence": "CC BY-SA 3.0",
     "artist": "Hafizmuar at English Wikipedia",
@@ -271,13 +208,6 @@
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Amouage Interlude Woman bottle white background",
     "source": "https://www.bing.com/images/search?q=Amouage%20Interlude%20Woman%20bottle%20white%20background"
-  },
-  {
-    "key": "beauty-amouage-gold",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Amouage Gold Woman bottle white background",
-    "source": "https://www.bing.com/images/search?q=Amouage%20Gold%20Woman%20bottle%20white%20background"
   },
   {
     "key": "beauty-angel",
@@ -714,20 +644,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3A2021_GMC_Yukon_Denali_in_Hunter_Metallic%2C_front_left.jpg"
   },
   {
-    "key": "disney-burbank",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Coolcaesar",
-    "page": "File:Walt Disney Studios Alameda Entrance.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWalt_Disney_Studios_Alameda_Entrance.jpg"
-  },
-  {
-    "key": "disney-catmull",
-    "licence": "CC BY 2.0",
-    "artist": "Web Summit",
-    "page": "File:Ed Catmull at Web Summit 2015 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEd_Catmull_at_Web_Summit_2015_(cropped).jpg"
-  },
-  {
     "key": "disney-cinderella-castle",
     "licence": "CC BY-SA 4.0",
     "artist": "TheWanderingTraders",
@@ -761,13 +677,6 @@
     "artist": "Parksfan1955",
     "page": "File:Sleeping Beauty Castle - February 2024.png",
     "source": "https://commons.wikimedia.org/wiki/File%3ASleeping_Beauty_Castle_-_February_2024.png"
-  },
-  {
-    "key": "disney-tokyo-land",
-    "licence": "CC BY-SA 4.0",
-    "artist": "LMP 2001",
-    "page": "File:Tokyo Disneyland Cinderella Castle 2023-07-02.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATokyo_Disneyland_Cinderella_Castle_2023-07-02.jpg"
   },
   {
     "key": "disney-tokyo-sea",
@@ -966,13 +875,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AEinstein_1921_by_F_Schmutzer_-_restoration.jpg"
   },
   {
-    "key": "face-albert-sabin",
-    "licence": "Public domain",
-    "artist": "Original uploader was Bobak at the English Wikipedia",
-    "page": "File:Albert Sabin.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAlbert_Sabin.jpg"
-  },
-  {
     "key": "face-alessandro-volta",
     "licence": "Public domain",
     "artist": "https://www.anthroposophie.net/bibliothek/nawi/physik/volta/bib_volta.htm",
@@ -999,13 +901,6 @@
     "artist": "Marie-Lan Nguyen",
     "page": "File:Alexander the Great Ny Carlsberg Glyptotek IN574 n1.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAlexander_the_Great_Ny_Carlsberg_Glyptotek_IN574_n1.jpg"
-  },
-  {
-    "key": "face-alexey-pajitnov",
-    "licence": "CC BY-SA 2.0",
-    "artist": "Eunice Szpillman",
-    "page": "File:Alexey Pajitnov - 2575833305 (crop).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAlexey_Pajitnov_-_2575833305_(crop).jpg"
   },
   {
     "key": "face-alfred-hitchcock",
@@ -1041,20 +936,6 @@
     "artist": "Olof Arenius",
     "page": "File:Anders-Celsius-Head.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAnders-Celsius-Head.jpg"
-  },
-  {
-    "key": "face-andreas-brehme",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Christophe95",
-    "page": "File:Andreas Brehme 2008.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAndreas_Brehme_2008.jpg"
-  },
-  {
-    "key": "face-andrew-stanton",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Victor Navone",
-    "page": "File:Andrew Stanton cropped.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAndrew_Stanton_cropped.jpg"
   },
   {
     "key": "face-anita-roddick",
@@ -1106,13 +987,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AAsmahan_photo.jpg"
   },
   {
-    "key": "face-bader-al-mutawa",
-    "licence": "CC BY 2.0",
-    "artist": "Abdullah Al-Qadeeri",
-    "page": "File:Bader Al-Mutwa.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABader_Al-Mutwa.jpg"
-  },
-  {
     "key": "face-badr-shakir-al-sayyab",
     "licence": "Public domain",
     "artist": "Unknown authorUnknown author",
@@ -1141,13 +1015,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AGeneral_Sir_Bernard_Montgomery_in_England%2C_1943_TR1036_(cropped).jpg"
   },
   {
-    "key": "face-bertha-benz",
-    "licence": "Public domain",
-    "artist": "Bühler, Mannheim",
-    "page": "File:Berthabenzportrait.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABerthabenzportrait.jpg"
-  },
-  {
     "key": "face-bill-gates",
     "licence": "CC BY 4.0",
     "artist": "Bogdan Hoyaux / European Union",
@@ -1167,20 +1034,6 @@
     "artist": "Unknown authorUnknown author",
     "page": "File:Bobby moore elgrafico 1970.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ABobby_moore_elgrafico_1970.jpg"
-  },
-  {
-    "key": "face-brad-bird",
-    "licence": "CC BY-SA 2.0",
-    "artist": "nicolas genin from Paris, France",
-    "page": "File:Brad bird cropped 2009.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABrad_bird_cropped_2009.jpg"
-  },
-  {
-    "key": "face-caleb-bradham",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Caleb Davis Bradham.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ACaleb_Davis_Bradham.jpg"
   },
   {
     "key": "face-carl-benz",
@@ -1295,25 +1148,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ACristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
   },
   {
-    "key": "face-daniel-peter",
-    "licence": "Public domain",
-    "artist": "Chocosuisse (unknown photographer)",
-    "page": "File:Daniel Peter.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADaniel_Peter.jpg"
-  },
-  {
     "key": "face-darius-iii",
     "licence": "CC BY-SA 2.0",
     "artist": "Carole Raddato from FRANKFURT, Germany",
     "page": "File:Darius III mosaic.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ADarius_III_mosaic.jpg"
-  },
-  {
-    "key": "face-davor-suker",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Ludovic Péron",
-    "page": "File:Football against poverty 2014 - Davor Šuker (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFootball_against_poverty_2014_-_Davor_%C5%A0uker_(cropped).jpg"
   },
   {
     "key": "face-diana-princess-of-wales",
@@ -1379,20 +1218,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AEdvard_Munch_1921.jpg"
   },
   {
-    "key": "face-edward-said",
-    "licence": "CC0",
-    "artist": "Barenboim-Said Akademie gGmbH",
-    "page": "File:Edward Said and Daniel Barenboim in Sevilla, 2002 Crop.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEdward_Said_and_Daniel_Barenboim_in_Sevilla%2C_2002_Crop.jpg"
-  },
-  {
-    "key": "face-el-sayed-nosseir",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:El-Sayed Nosseir (1928).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEl-Sayed_Nosseir_(1928).jpg"
-  },
-  {
     "key": "face-elie-saab",
     "licence": "CC BY 3.0",
     "artist": "Maison Chaplin",
@@ -1419,13 +1244,6 @@
     "artist": "David Shankbone",
     "page": "File:Elton John 2011 Shankbone 2.JPG",
     "source": "https://commons.wikimedia.org/wiki/File%3AElton_John_2011_Shankbone_2.JPG"
-  },
-  {
-    "key": "face-emil-jellinek",
-    "licence": "Public domain",
-    "artist": "Henri de Rothschild",
-    "page": "File:Emil jellinek businessman.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEmil_jellinek_businessman.jpg"
   },
   {
     "key": "face-emiliano-martinez",
@@ -1484,13 +1302,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AEug%C3%A8ne_Rimmel_portrait.jpg"
   },
   {
-    "key": "face-fabio-grosso",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Antonio Fraioli",
-    "page": "File:Frosinone Calcio - Benito Stirpe - vs Genoa 14 5 2023 - Fabio Grosso pugno 1 LAZ 5590 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFrosinone_Calcio_-_Benito_Stirpe_-_vs_Genoa_14_5_2023_-_Fabio_Grosso_pugno_1_LAZ_5590_(cropped).jpg"
-  },
-  {
     "key": "face-fairuz",
     "licence": "Public domain",
     "artist": "photographer unknown, published by AP",
@@ -1540,13 +1351,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFidel_Castro_1950s.jpg"
   },
   {
-    "key": "face-filippo-brunelleschi",
-    "licence": "Public domain",
-    "artist": "see filename or category",
-    "page": "File:Masaccio, cappella brancacci, san pietro in cattedra. ritratto di filippo brunelleschi.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMasaccio%2C_cappella_brancacci%2C_san_pietro_in_cattedra._ritratto_di_filippo_brunelleschi.jpg"
-  },
-  {
     "key": "face-florence-nightingale",
     "licence": "Public domain",
     "artist": "Henry Hering (1814-1893)",
@@ -1573,13 +1377,6 @@
     "artist": "Panini Group",
     "page": "File:Franz Beckenbauer (1975).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFranz_Beckenbauer_(1975).jpg"
-  },
-  {
-    "key": "face-fred-hoyle",
-    "licence": "Attribution",
-    "artist": "AIP Emilio Segrè Visual Archives, Clayton Collection",
-    "page": "File:Fred Hoyle 1967.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFred_Hoyle_1967.jpg"
   },
   {
     "key": "face-frida-kahlo",
@@ -1617,27 +1414,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AYuanEmperorAlbumGenghisPortrait.jpg"
   },
   {
-    "key": "face-george-c-scott",
-    "licence": "Public domain",
-    "artist": "unknown photographer -",
-    "page": "File:George C. Scott - publicity.JPG",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGeorge_C._Scott_-_publicity.JPG"
-  },
-  {
-    "key": "face-george-foreman",
-    "licence": "CC0",
-    "artist": "Bert Verhoeff, Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 926-2854",
-    "page": "File:George Foreman (1973).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGeorge_Foreman_(1973).jpg"
-  },
-  {
-    "key": "face-george-frideric-handel",
-    "licence": "Public domain",
-    "artist": "Attributed to Balthasar Denner",
-    "page": "File:George Frideric Handel by Balthasar Denner.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGeorge_Frideric_Handel_by_Balthasar_Denner.jpg"
-  },
-  {
     "key": "face-george-kordahi",
     "licence": "CC BY 2.0",
     "artist": "Ahmed Zayer",
@@ -1673,13 +1449,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AGilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"
   },
   {
-    "key": "face-georges-claude",
-    "licence": "Public domain",
-    "artist": "Agence de presse Meurisse",
-    "page": "File:Georges Claude 1926.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGeorges_Claude_1926.jpg"
-  },
-  {
     "key": "face-gerd-muller",
     "licence": "Public domain",
     "artist": "Unknown authorUnknown author",
@@ -1708,25 +1477,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AMarina_Ruy_Barbosa_com_Gigi_Hadid_em_Paris_(Gigi_Hadid).jpg"
   },
   {
-    "key": "face-giuseppe-farina",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:NinoFarina.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANinoFarina.jpg"
-  },
-  {
     "key": "face-giuseppe-garibaldi",
     "licence": "Public domain",
     "artist": "Fratelli Alinari",
     "page": "File:Garibaldi (1866).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AGaribaldi_(1866).jpg"
-  },
-  {
-    "key": "face-giuseppe-verdi",
-    "licence": "Public domain",
-    "artist": "Ferdinand Mulnier",
-    "page": "File:Giuseppi Verdi by Ferdinand Mulnier c1870.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGiuseppi_Verdi_by_Ferdinand_Mulnier_c1870.jpg"
   },
   {
     "key": "face-gosho-aoyama",
@@ -1764,13 +1519,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AGuglielmo_Marconi.jpg"
   },
   {
-    "key": "face-guido-van-rossum",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Kushal Das",
-    "page": "File:Guido van Rossum in PyConUS24 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGuido_van_Rossum_in_PyConUS24_(cropped).jpg"
-  },
-  {
     "key": "face-gustave-eiffel",
     "licence": "Public domain",
     "artist": "François Touranchet",
@@ -1790,34 +1538,6 @@
     "artist": "Unknown authorUnknown author",
     "page": "File:Hafez Ibrahim.JPG",
     "source": "https://commons.wikimedia.org/wiki/File%3AHafez_Ibrahim.JPG"
-  },
-  {
-    "key": "face-hajime-isayama",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Selbymay",
-    "page": "File:FIBD2023HajimeIsayama 01.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFIBD2023HajimeIsayama_01.jpg"
-  },
-  {
-    "key": "face-hakan-sukur",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Vulkahn at German Wikipedia",
-    "page": "File:Hakan.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHakan.jpg"
-  },
-  {
-    "key": "face-halim-el-roumi",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Halim el Roumi.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHalim_el_Roumi.jpg"
-  },
-  {
-    "key": "face-hamad-al-montashari",
-    "licence": "CC BY 2.0",
-    "artist": "Hussain Isa Alderazi",
-    "page": "File:Hamad Al-Montashari 2009.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHamad_Al-Montashari_2009.jpg"
   },
   {
     "key": "face-hannibal",
@@ -1890,25 +1610,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AHenrik_Ibsen_av_Eilif_Peterssen_1895.jpg"
   },
   {
-    "key": "face-henry-dunant",
-    "licence": "Public domain",
-    "artist": "Frédéric Boissonnas",
-    "page": "File:Henry Dunant-young.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHenry_Dunant-young.jpg"
-  },
-  {
     "key": "face-henry-ford",
     "licence": "Public domain",
     "artist": "Fred Hartsook",
     "page": "File:Henry ford 1919.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AHenry_ford_1919.jpg"
-  },
-  {
-    "key": "face-herodotus",
-    "licence": "CC0",
-    "artist": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
-    "page": "File:Marble bust of Herodotos MET DT11742 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMarble_bust_of_Herodotos_MET_DT11742_(cropped).jpg"
   },
   {
     "key": "face-herve-renard",
@@ -1932,13 +1638,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AHippocrates.jpg"
   },
   {
-    "key": "face-hironobu-sakaguchi",
-    "licence": "CC BY 2.0",
-    "artist": "Official GDC",
-    "page": "File:Hironobu Sakaguchi in 2015 (16102150083) (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHironobu_Sakaguchi_in_2015_(16102150083)_(cropped).jpg"
-  },
-  {
     "key": "face-homer",
     "licence": "CC BY-SA 4.0",
     "artist": "NikonZ7II",
@@ -1958,13 +1657,6 @@
     "artist": "Susan Alpin",
     "page": "File:HudaKattan.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AHudaKattan.jpg"
-  },
-  {
-    "key": "face-humphry-davy",
-    "licence": "Public domain",
-    "artist": "Thomas Phillips",
-    "page": "File:Sir Humphry Davy, Bt by Thomas Phillips.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASir_Humphry_Davy%2C_Bt_by_Thomas_Phillips.jpg"
   },
   {
     "key": "face-ibn-al-haytham",
@@ -2000,13 +1692,6 @@
     "artist": "en:User:Al Ameer son",
     "page": "File:Ibrahim Touqan.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AIbrahim_Touqan.jpg"
-  },
-  {
-    "key": "face-igor-sikorsky",
-    "licence": "Public domain",
-    "artist": "SDASM Archives",
-    "page": "File:Sikorsky, Igor.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASikorsky%2C_Igor.jpg"
   },
   {
     "key": "face-ingmar-bergman",
@@ -2100,25 +1785,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AJane_birkin_1970.jpg"
   },
   {
-    "key": "face-jasem-yaqoub",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Jasem Yaqoub in his playing days.png",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJasem_Yaqoub_in_his_playing_days.png"
-  },
-  {
     "key": "face-jean-francois-champollion",
     "licence": "Public domain",
     "artist": "Léon Cogniet",
     "page": "File:Leon Cogniet - Jean-Francois Champollion.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ALeon_Cogniet_-_Jean-Francois_Champollion.jpg"
-  },
-  {
-    "key": "face-jean-paul-sartre",
-    "licence": "CC BY-SA 3.0 nl",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Jean Paul Sartre 1965.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJean_Paul_Sartre_1965.jpg"
   },
   {
     "key": "face-jeff-bezos",
@@ -2135,13 +1806,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AJens_Lehmann_-_2019202184453_2019-07-21_Champions_for_Charity_-_3017_-_B70I3052_(cropped).jpg"
   },
   {
-    "key": "face-jimmy-wales",
-    "licence": "CC BY-SA 4.0",
-    "artist": "ZMcCune (WMF)",
-    "page": "File:Jimmy Wales in New York City March 2023 (3x4 cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJimmy_Wales_in_New_York_City_March_2023_(3x4_cropped).jpg"
-  },
-  {
     "key": "face-joachim-low",
     "licence": "CC BY-SA 4.0",
     "artist": "Granada",
@@ -2156,13 +1820,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AGutenberg.jpg"
   },
   {
-    "key": "face-johannes-vermeer",
-    "licence": "Public domain",
-    "artist": "Johannes Vermeer",
-    "page": "File:Cropped version of Jan Vermeer van Delft 002.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ACropped_version_of_Jan_Vermeer_van_Delft_002.jpg"
-  },
-  {
     "key": "face-john-f-kennedy",
     "licence": "Public domain",
     "artist": "Cecil W. Stoughton",
@@ -2170,25 +1827,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AJohn_F._Kennedy%2C_White_House_color_photo_portrait.jpg"
   },
   {
-    "key": "face-john-lasseter",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Eric Charbonneau",
-    "page": "File:John Lasseter 2002.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJohn_Lasseter_2002.jpg"
-  },
-  {
     "key": "face-john-logie-baird",
     "licence": "Public domain",
     "artist": "Unknown authorUnknown author",
     "page": "File:John Logie Baird in 1917.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AJohn_Logie_Baird_in_1917.jpg"
-  },
-  {
-    "key": "face-john-mccarthy",
-    "licence": "CC BY-SA 2.0",
-    "artist": "\"null0\"",
-    "page": "File:John McCarthy Stanford.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJohn_McCarthy_Stanford.jpg"
   },
   {
     "key": "face-john-steinbeck",
@@ -2212,25 +1855,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ADr_Jonas_Edward_Salk_(cropped).jpg"
   },
   {
-    "key": "face-jorge-burruchaga",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Burruchaga final cropped.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABurruchaga_final_cropped.jpg"
-  },
-  {
     "key": "face-jose-mourinho",
     "licence": "CC BY 4.0",
     "artist": "Zafer",
     "page": "File:José Mourinho 20250206 (1).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AJos%C3%A9_Mourinho_20250206_(1).jpg"
-  },
-  {
-    "key": "face-joseph-priestley",
-    "licence": "Public domain",
-    "artist": "Ellen Sharples",
-    "page": "File:Priestley.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3APriestley.jpg"
   },
   {
     "key": "face-julius-caesar",
@@ -2245,13 +1874,6 @@
     "artist": "Derivative work: EndzoneEnthusiast",
     "page": "File:2022-07-21 Fußball, Männer,Freundschaftsspiel, RB Leipzig - FC Liverpool 1DX 2243 by Stepro (cropped) (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3A2022-07-21_Fu%C3%9Fball%2C_M%C3%A4nner%2CFreundschaftsspiel%2C_RB_Leipzig_-_FC_Liverpool_1DX_2243_by_Stepro_(cropped)_(cropped).jpg"
-  },
-  {
-    "key": "face-just-fontaine",
-    "licence": "Public domain",
-    "artist": "Panini",
-    "page": "File:Just Fontaine en 1958.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJust_Fontaine_en_1958.jpg"
   },
   {
     "key": "face-kadim-al-sahir",
@@ -2275,39 +1897,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AKak%C3%A1_visited_Stadium_St._Petersburg.jpg"
   },
   {
-    "key": "face-karl-landsteiner",
-    "licence": "Public domain",
-    "artist": "Bachrach Studios",
-    "page": "File:Karl Landsteiner nobel.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKarl_Landsteiner_nobel.jpg"
-  },
-  {
     "key": "face-kate-winslet",
     "licence": "CC BY-SA 4.0",
     "artist": "Colleen Sturtevant",
     "page": "File:KateWinslet (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AKateWinslet_(cropped).jpg"
-  },
-  {
-    "key": "face-ken-aston",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Aysolaw5",
-    "page": "File:Ken Aston MBE Portrait.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKen_Aston_MBE_Portrait.jpg"
-  },
-  {
-    "key": "face-kenzo-tange",
-    "licence": "CC BY-SA 3.0 nl",
-    "artist": "Hans van Dijk for Anefo",
-    "page": "File:Kenzo Tange 1981 (3x4 cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKenzo_Tange_1981_(3x4_cropped).jpg"
-  },
-  {
-    "key": "face-khabib",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Airotcivss",
-    "page": "File:Khabib nurmagomedov.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKhabib_nurmagomedov.jpg"
   },
   {
     "key": "face-khalil-mutran",
@@ -2317,25 +1911,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AMotran.jpg"
   },
   {
-    "key": "face-koji-kondo",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Lupolele",
-    "page": "File:Koji Kondo 2019.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKoji_Kondo_2019.jpg"
-  },
-  {
     "key": "face-kylian-mbappe",
     "licence": "CC BY-SA 4.0",
     "artist": "Bryan Berlin",
     "page": "File:Kylian Mbappe France v Senegal 16 June 2026-391 (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AKylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"
-  },
-  {
-    "key": "face-lakhdar-belloumi",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Faycal.09",
-    "page": "File:Lakhdar Belloumi (2017).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALakhdar_Belloumi_(2017).jpg"
   },
   {
     "key": "face-laurent-blanc",
@@ -2373,13 +1953,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ALevi_Strauss_1.jpg"
   },
   {
-    "key": "face-lin-manuel-miranda",
-    "licence": "CC BY 3.0",
-    "artist": "Lyn Fairly Media",
-    "page": "File:Lin-Manuel Miranda during an interview, March 2022 (3) (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALin-Manuel_Miranda_during_an_interview%2C_March_2022_(3)_(cropped).jpg"
-  },
-  {
     "key": "face-lionel-messi",
     "licence": "CC BY-SA 4.0",
     "artist": "Bryan Berlin",
@@ -2392,13 +1965,6 @@
     "artist": "Bryan Berlin",
     "page": "File:Lionel Scaloni Argentina v Spain 19 July 2026-239 (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ALionel_Scaloni_Argentina_v_Spain_19_July_2026-239_(cropped).jpg"
-  },
-  {
-    "key": "face-lise-meitner",
-    "licence": "Public domain",
-    "artist": "Smithsonian Institution",
-    "page": "File:Lise Meitner (1878-1968), lecturing at Catholic University, Washington, D.C., 1946.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALise_Meitner_(1878-1968)%2C_lecturing_at_Catholic_University%2C_Washington%2C_D.C.%2C_1946.jpg"
   },
   {
     "key": "face-louis-braille",
@@ -2420,13 +1986,6 @@
     "artist": "Paul Nadar",
     "page": "File:Louis Pasteur.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ALouis_Pasteur.jpg"
-  },
-  {
-    "key": "face-lucy-maud-montgomery",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:LMM signed photo.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALMM_signed_photo.jpg"
   },
   {
     "key": "face-ludwig-van-beethoven",
@@ -2455,13 +2014,6 @@
     "artist": "Essam Azouz",
     "page": "File:Mahmoud Abdel Aziz الساحر محمود عبد العزيز.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AMahmoud_Abdel_Aziz_%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D8%B1_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.jpg"
-  },
-  {
-    "key": "face-majed-abdullah",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Majed Abdullah during his playing days.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMajed_Abdullah_during_his_playing_days.jpg"
   },
   {
     "key": "face-makoto-shinkai",
@@ -2506,20 +2058,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AMario_G%C3%B6tze%2C_Germany_national_football_team_(07).jpg"
   },
   {
-    "key": "face-mario-kempes",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Bryan Berlin",
-    "page": "File:Mario Kempes Argentina v Spain 19 July 2026-036 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMario_Kempes_Argentina_v_Spain_19_July_2026-036_(cropped).jpg"
-  },
-  {
-    "key": "face-mario-puzo",
-    "licence": "Public domain",
-    "artist": "Bernard Gotfryd",
-    "page": "File:Mario Puzo 1972 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMario_Puzo_1972_(cropped).jpg"
-  },
-  {
     "key": "face-mark-antony",
     "licence": "Public domain",
     "artist": "Commons member Amadscientist created the file from the book by William Smith, Abel Hendy Jones Greenidge, Andrew Dickson White",
@@ -2546,13 +2084,6 @@
     "artist": "Bernie Faingold",
     "page": "File:Martin Luther King, Jr..jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AMartin_Luther_King%2C_Jr..jpg"
-  },
-  {
-    "key": "face-masahiro-sakurai",
-    "licence": "CC BY 3.0",
-    "artist": "Katsuhiro Harada",
-    "page": "File:Masahiro Sakurai 2021.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMasahiro_Sakurai_2021.jpg"
   },
   {
     "key": "face-max-factor",
@@ -2695,13 +2226,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ANaguib_Mahfouz_HR.jpg"
   },
   {
-    "key": "face-naoko-takeuchi",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Christopher Fritz",
-    "page": "File:Naoko Takeuchi San Diego Comic-Con 1998-08-14.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANaoko_Takeuchi_San_Diego_Comic-Con_1998-08-14.jpg"
-  },
-  {
     "key": "face-naoto-ohshima",
     "licence": "CC BY 2.0",
     "artist": "Game Developers Conference",
@@ -2721,13 +2245,6 @@
     "artist": "Michel Bakni",
     "page": "File:Nasir al-Din al-Tusi portrait.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ANasir_al-Din_al-Tusi_portrait.jpg"
-  },
-  {
-    "key": "face-nasser-al-attiyah",
-    "licence": "CC BY 2.0",
-    "artist": "Mohan",
-    "page": "File:Nasser saleh al attiyah2.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANasser_saleh_al_attiyah2.jpg"
   },
   {
     "key": "face-nefertiti",
@@ -2779,13 +2296,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ANikolaus_Kopernikus_MOT.jpg"
   },
   {
-    "key": "face-niels-bohr",
-    "licence": "Public domain",
-    "artist": "The American Institute of Physics credits the photo [1] to AB Lagrelius &amp; Westphal, which is the Swedish company used by the Nobel Foundation for most photos of its book series Les Prix Nobel.",
-    "page": "File:Niels Bohr.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANiels_Bohr.jpg"
-  },
-  {
     "key": "face-nikola-tesla",
     "licence": "Public domain",
     "artist": "Napoleon Sarony",
@@ -2798,27 +2308,6 @@
     "artist": "Unknown authorUnknown author",
     "page": "File:Nizar qabbani 01.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ANizar_qabbani_01.jpg"
-  },
-  {
-    "key": "face-nobuo-uematsu",
-    "licence": "CC BY 2.0",
-    "artist": "Christoffer Blomqvist from There is no city on this Island, Finland",
-    "page": "File:Nobuo Uematsu.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANobuo_Uematsu.jpg"
-  },
-  {
-    "key": "face-nolan-bushnell",
-    "licence": "CC BY-SA 2.0",
-    "artist": "Tech Cocktail",
-    "page": "File:Nolan Bushnell 2013.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANolan_Bushnell_2013.jpg"
-  },
-  {
-    "key": "face-norman-whiteside",
-    "licence": "CC BY 2.0",
-    "artist": "apasciuto",
-    "page": "File:Norman whiteside head crop.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANorman_whiteside_head_crop.jpg"
   },
   {
     "key": "face-ole-gunnar-solskj-r",
@@ -2870,13 +2359,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AOrson_Welles_1937_cr3-4.jpg"
   },
   {
-    "key": "face-osamu-tezuka",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Osamu Tezuka 1951 Scan10008-2.JPG",
-    "source": "https://commons.wikimedia.org/wiki/File%3AOsamu_Tezuka_1951_Scan10008-2.JPG"
-  },
-  {
     "key": "face-ottmar-hitzfeld",
     "licence": "CC BY 3.0",
     "artist": "Biso",
@@ -2917,13 +2399,6 @@
     "artist": "Steffen Prößdorf",
     "page": "File:Josep Guardiola 2023-10-04 Fußball, Männer, UEFA Champions League, RB Leipzig - Manchester City FC 1DX 2797 (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AJosep_Guardiola_2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2797_(cropped).jpg"
-  },
-  {
-    "key": "face-pete-docter",
-    "licence": "CC BY-SA 2.0",
-    "artist": "nicolas genin from Paris, France",
-    "page": "File:Pete Docter cropped 2009.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3APete_Docter_cropped_2009.jpg"
   },
   {
     "key": "face-petr-cech",
@@ -2982,13 +2457,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B5%D9%88%D8%B1%D8%A9_%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%B3%D9%8A%D9%81_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D9%82%D8%B7%D8%B2_crop.jpg"
   },
   {
-    "key": "face-rachel-carson",
-    "licence": "Public domain",
-    "artist": "U.S. Fish and Wildlife Service",
-    "page": "File:Rachel-Carson.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARachel-Carson.jpg"
-  },
-  {
     "key": "face-ralph-lauren",
     "licence": "CC BY-SA 3.0",
     "artist": "Arnaldo Anaya-Lucca",
@@ -3001,20 +2469,6 @@
     "artist": "Pbuergler",
     "page": "File:Ramses II British Museum.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ARamses_II_British_Museum.jpg"
-  },
-  {
-    "key": "face-randy-newman",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Angela George",
-    "page": "File:Randy Newman and Neil Diamond HWOF Aug 2012 (levels adjusted) (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARandy_Newman_and_Neil_Diamond_HWOF_Aug_2012_(levels_adjusted)_(cropped).jpg"
-  },
-  {
-    "key": "face-ray-tomlinson",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Andreu Veà, WiWiW.org",
-    "page": "File:Ray Tomlinson (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARay_Tomlinson_(cropped).jpg"
   },
   {
     "key": "face-rembrandt",
@@ -3052,13 +2506,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ARobert_de_Niro_Cannes_Film_Festival_(3x4_cropped).jpg"
   },
   {
-    "key": "face-robert-h-goddard",
-    "licence": "Public domain",
-    "artist": "NASA",
-    "page": "File:Dr. Robert H. Goddard - GPN-2002-000131.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADr._Robert_H._Goddard_-_GPN-2002-000131.jpg"
-  },
-  {
     "key": "face-robert-koch",
     "licence": "Public domain",
     "artist": "Wilhelm Fechner",
@@ -3071,13 +2518,6 @@
     "artist": "Sven Mandel",
     "page": "File:2019147183134 2019-05-27 Fussball 1.FC Kaiserslautern vs FC Bayern München - Sven - 1D X MK II - 0228 - B70I8527 (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3A2019147183134_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0228_-_B70I8527_(cropped).jpg"
-  },
-  {
-    "key": "face-robert-watson-watt",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Robert Watson-Watt.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARobert_Watson-Watt.jpg"
   },
   {
     "key": "face-robin-williams",
@@ -3099,13 +2539,6 @@
     "artist": "John Mathew Smith &amp; www.celebrity-photos.com from Laurel Maryland, USA",
     "page": "File:Rosa Parks 1997.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ARosa_Parks_1997.jpg"
-  },
-  {
-    "key": "face-roy-makaay",
-    "licence": "Public domain",
-    "artist": "Knurftendans",
-    "page": "File:Roy Makaay 001.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARoy_Makaay_001.jpg"
   },
   {
     "key": "face-rudolf-diesel",
@@ -3148,13 +2581,6 @@
     "artist": "elCinema",
     "page": "File:Salah Abu Seif.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ASalah_Abu_Seif.jpg"
-  },
-  {
-    "key": "face-salah-jahin",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Essam Azouz",
-    "page": "File:صلاح جاهين.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B5%D9%84%D8%A7%D8%AD_%D8%AC%D8%A7%D9%87%D9%8A%D9%86.jpg"
   },
   {
     "key": "face-salah-zulfikar",
@@ -3227,25 +2653,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3A'Jujhar_Singh_Bundela_Kneels_in_Submission_to_Shah_Jahan'%2C_painted_by_Bichitr%2C_c._1630%2C_Chester_Beatty_Library_(cropped2).jpg"
   },
   {
-    "key": "face-shane-long",
-    "licence": "CC BY-SA 3.0 at",
-    "artist": "Michael Kranewitter",
-    "page": "File:FIFA WC-qualification 2014 - Austria vs Ireland 2013-09-10 - Shane Long 02.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFIFA_WC-qualification_2014_-_Austria_vs_Ireland_2013-09-10_-_Shane_Long_02.jpg"
-  },
-  {
     "key": "face-shigeru-miyamoto",
     "licence": "CC BY-SA 2.0",
     "artist": "Vincent Diamante",
     "page": "File:Shigeru Miyamoto GDC 2007.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AShigeru_Miyamoto_GDC_2007.jpg"
-  },
-  {
-    "key": "face-shinji-mikami",
-    "licence": "CC BY-SA 2.0",
-    "artist": "Antonio Fucito",
-    "page": "File:Shinji Mikami April 2013 3.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AShinji_Mikami_April_2013_3.jpg"
   },
   {
     "key": "face-sigmund-freud",
@@ -3332,13 +2744,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ATahaHussein.jpg"
   },
   {
-    "key": "face-takehiko-inoue",
-    "licence": "CC BY 4.0",
-    "artist": "文部科学省",
-    "page": "File:Takehiko Inoue 20240312 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATakehiko_Inoue_20240312_(cropped).jpg"
-  },
-  {
     "key": "face-talaat-harb",
     "licence": "Public domain",
     "artist": "http://www.thcc.gov.eg/images/talat.jpg",
@@ -3351,20 +2756,6 @@
     "artist": "Engfrompalestine",
     "page": "File:Tayeb saleh.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ATayeb_saleh.jpg"
-  },
-  {
-    "key": "face-theodore-roosevelt",
-    "licence": "Public domain",
-    "artist": "Adam Cuerden",
-    "page": "File:Theodore Roosevelt by the Pach Bros.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATheodore_Roosevelt_by_the_Pach_Bros.jpg"
-  },
-  {
-    "key": "face-theodosius-i",
-    "licence": "CC BY-SA 4.0",
-    "artist": "www.livius.org",
-    "page": "File:Bust of Theodosius I.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABust_of_Theodosius_I.jpg"
   },
   {
     "key": "face-thierry-henry",
@@ -3423,13 +2814,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AKing_Tut_Burial_Mask.jpg"
   },
   {
-    "key": "face-urbain-le-verrier",
-    "licence": "Public domain",
-    "artist": "User Magnus Manske on en.wikipedia",
-    "page": "File:Urbain Le Verrier.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AUrbain_Le_Verrier.jpg"
-  },
-  {
     "key": "face-vasco-da-gama",
     "licence": "CC BY 3.0",
     "artist": "Sailko",
@@ -3479,13 +2863,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AWalt_disney_portrait.jpg"
   },
   {
-    "key": "face-walt-whitman",
-    "licence": "Public domain",
-    "artist": "George Collins Cox / Adam Cuerden",
-    "page": "File:Walt Whitman - George Collins Cox.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWalt_Whitman_-_George_Collins_Cox.jpg"
-  },
-  {
     "key": "face-wernher-von-braun",
     "licence": "Public domain",
     "artist": "NASA/MSFC",
@@ -3514,25 +2891,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AWilliam_Harvey_2.jpg"
   },
   {
-    "key": "face-william-herschel",
-    "licence": "Public domain",
-    "artist": "Lemuel Francis Abbott",
-    "page": "File:William Herschel01.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWilliam_Herschel01.jpg"
-  },
-  {
     "key": "face-william-shakespeare",
     "licence": "Public domain",
     "artist": "Attributed to John Taylor",
     "page": "File:Shakespeare.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AShakespeare.jpg"
-  },
-  {
-    "key": "face-william-shockley",
-    "licence": "CC BY 3.0",
-    "artist": "Chuck Painter / Stanford News Service",
-    "page": "File:William Shockley, Stanford University.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWilliam_Shockley%2C_Stanford_University.jpg"
   },
   {
     "key": "face-willis-carrier",
@@ -3577,25 +2940,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AEnnesyri.jpg"
   },
   {
-    "key": "face-zakariyya-ahmad",
-    "licence": "Public domain",
-    "artist": "The original uploader was Classic 971 at Arabic Wikipedia.",
-    "page": "File:Ahmad zakaryia.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAhmad_zakaryia.jpg"
-  },
-  {
     "key": "face-zinedine-zidane",
     "licence": "CC BY 4.0",
     "artist": "Hadi Abyar",
     "page": "File:Zinedine Zidane by Tasnim 03.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AZinedine_Zidane_by_Tasnim_03.jpg"
-  },
-  {
-    "key": "face-zlatan-ibrahimovic",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Colleen Sturtevant",
-    "page": "File:Zlatan Ibrahimović nyc.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AZlatan_Ibrahimovi%C4%87_nyc.jpg"
   },
   {
     "key": "fashion-armani",
@@ -3955,13 +3304,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AZuhair_Murad_2024%2C_Beirut.png"
   },
   {
-    "key": "flag-ag",
-    "licence": "Public domain",
-    "artist": "Original: Sir Reginald Samuel Vector: David Benbennick",
-    "page": "File:Flag of Antigua and Barbuda.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Antigua_and_Barbuda.svg"
-  },
-  {
     "key": "flag-al",
     "licence": "Public domain",
     "artist": "Sadik Kaceli",
@@ -4011,13 +3353,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Bosnia_and_Herzegovina.svg"
   },
   {
-    "key": "flag-bb",
-    "licence": "Public domain",
-    "artist": "User:Denelson83",
-    "page": "File:Flag of Barbados.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Barbados.svg"
-  },
-  {
     "key": "flag-bd",
     "licence": "Public domain",
     "artist": "See File history below for details.",
@@ -4039,32 +3374,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Bulgaria.svg"
   },
   {
-    "key": "flag-bs",
-    "licence": "Public domain",
-    "artist": "Government of Bahamas",
-    "page": "File:Flag of the Bahamas.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_the_Bahamas.svg"
-  },
-  {
     "key": "flag-bt",
     "licence": "Public domain",
     "artist": "See File history below for details.",
     "page": "File:Flag of Bhutan.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Bhutan.svg"
-  },
-  {
-    "key": "flag-bw",
-    "licence": "Public domain",
-    "artist": "SKopp, Gabbe, Madden",
-    "page": "File:Flag of Botswana.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Botswana.svg"
-  },
-  {
-    "key": "flag-bz",
-    "licence": "Public domain",
-    "artist": "Caleb Moore",
-    "page": "File:Flag of Belize.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Belize.svg"
   },
   {
     "key": "flag-ch",
@@ -4137,13 +3451,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Denmark.svg"
   },
   {
-    "key": "flag-dm",
-    "licence": "Public domain",
-    "artist": "Alwin Bully",
-    "page": "File:Flag of Dominica.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Dominica.svg"
-  },
-  {
     "key": "flag-dz",
     "licence": "Public domain",
     "artist": "Original: National Liberation Front of Algeria Vector: SKopp",
@@ -4179,13 +3486,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Finland.svg"
   },
   {
-    "key": "flag-gd",
-    "licence": "Public domain",
-    "artist": "See file history below for details.",
-    "page": "File:Flag of Grenada.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Grenada.svg"
-  },
-  {
     "key": "flag-ge",
     "licence": "Public domain",
     "artist": "Last update by MapGrid SKopp",
@@ -4207,32 +3507,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Greece.svg"
   },
   {
-    "key": "flag-gw",
-    "licence": "Public domain",
-    "artist": "Drawn by User:SKopp",
-    "page": "File:Flag of Guinea-Bissau.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Guinea-Bissau.svg"
-  },
-  {
-    "key": "flag-gy",
-    "licence": "Public domain",
-    "artist": "Whitney Smith",
-    "page": "File:Flag of Guyana.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Guyana.svg"
-  },
-  {
     "key": "flag-hr",
     "licence": "Public domain",
     "artist": "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370,MaGa (based on Decision of the Parliament)",
     "page": "File:Flag of Croatia.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Croatia.svg"
-  },
-  {
-    "key": "flag-ht",
-    "licence": "Public domain",
-    "artist": "(colours and size changes of the now deleted versions) Madden, Vzb83, Denelson83, Chanheigeorge, Zscout370 and Nightstallion Coat of arms :Lokal_Profil and Myriam Thyes",
-    "page": "File:Flag of Haiti.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Haiti.svg"
   },
   {
     "key": "flag-hu",
@@ -4298,25 +3577,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Cambodia.svg"
   },
   {
-    "key": "flag-ki",
-    "licence": "Public domain",
-    "artist": "User:Hanzlan",
-    "page": "File:Flag of Kiribati.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Kiribati.svg"
-  },
-  {
     "key": "flag-km",
     "licence": "Public domain",
     "artist": "Original: Comoros; Vector: see file history",
     "page": "File:Flag of the Comoros.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_the_Comoros.svg"
-  },
-  {
-    "key": "flag-kn",
-    "licence": "Public domain",
-    "artist": "Edrice Lewis",
-    "page": "File:Flag of Saint Kitts and Nevis.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Saint_Kitts_and_Nevis.svg"
   },
   {
     "key": "flag-kr",
@@ -4333,25 +3598,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Kazakhstan.svg"
   },
   {
-    "key": "flag-lc",
-    "licence": "Public domain",
-    "artist": "Dunstan St Omer",
-    "page": "File:Flag of Saint Lucia.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Saint_Lucia.svg"
-  },
-  {
     "key": "flag-lk",
     "licence": "Public domain",
     "artist": "Original: Sri Lanka Vectorization: Zscout370, Mike Rohsopht",
     "page": "File:Flag of Sri Lanka.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Sri_Lanka.svg"
-  },
-  {
-    "key": "flag-ls",
-    "licence": "Public domain",
-    "artist": "See File history below for details.",
-    "page": "File:Flag of Lesotho.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Lesotho.svg"
   },
   {
     "key": "flag-ly",
@@ -4373,13 +3624,6 @@
     "artist": "غير مذكور",
     "page": "File:Flag of Madagascar.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Madagascar.svg"
-  },
-  {
-    "key": "flag-mh",
-    "licence": "Public domain",
-    "artist": "No machine-readable author provided. SKopp assumed (based on copyright claims).",
-    "page": "File:Flag of the Marshall Islands.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_the_Marshall_Islands.svg"
   },
   {
     "key": "flag-mm",
@@ -4459,13 +3703,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Nepal.svg"
   },
   {
-    "key": "flag-nr",
-    "licence": "Public domain",
-    "artist": "User:Skimel",
-    "page": "File:Flag of Nauru.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Nauru.svg"
-  },
-  {
     "key": "flag-nz",
     "licence": "Public domain",
     "artist": "Original: Albert Hastings Markham Vector: Zscout370, Hugh Jass, s. File history",
@@ -4478,13 +3715,6 @@
     "artist": "David Benbennick",
     "page": "File:Flag of Peru.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Peru.svg"
-  },
-  {
-    "key": "flag-pg",
-    "licence": "Public domain",
-    "artist": "User:Nightstallion",
-    "page": "File:Flag of Papua New Guinea.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Papua_New_Guinea.svg"
   },
   {
     "key": "flag-ph",
@@ -4529,20 +3759,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Russia.svg"
   },
   {
-    "key": "flag-sb",
-    "licence": "Public domain",
-    "artist": "User:SKopp",
-    "page": "File:Flag of the Solomon Islands.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_the_Solomon_Islands.svg"
-  },
-  {
-    "key": "flag-sc",
-    "licence": "Public domain",
-    "artist": "User:Vxb83",
-    "page": "File:Flag of Seychelles.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Seychelles.svg"
-  },
-  {
     "key": "flag-sd",
     "licence": "Public domain",
     "artist": "See File history below for details.",
@@ -4571,20 +3787,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Somalia.svg"
   },
   {
-    "key": "flag-st",
-    "licence": "Public domain",
-    "artist": "See File history below for details.",
-    "page": "File:Flag of Sao Tome and Principe.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Sao_Tome_and_Principe.svg"
-  },
-  {
-    "key": "flag-sz",
-    "licence": "Public domain",
-    "artist": "Sobhuza II",
-    "page": "File:Flag of Eswatini.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Eswatini.svg"
-  },
-  {
     "key": "flag-th",
     "licence": "Public domain",
     "artist": "Zscout370",
@@ -4592,32 +3794,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Thailand.svg"
   },
   {
-    "key": "flag-tm",
-    "licence": "Public domain",
-    "artist": "غير مذكور",
-    "page": "File:Flag of Turkmenistan.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Turkmenistan.svg"
-  },
-  {
     "key": "flag-tn",
     "licence": "Public domain",
     "artist": "Various Wikimedia Commons' contributors",
     "page": "File:Flag of Tunisia.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Tunisia.svg"
-  },
-  {
-    "key": "flag-tt",
-    "licence": "Public domain",
-    "artist": "See File history, below, for details.",
-    "page": "File:Flag of Trinidad and Tobago.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Trinidad_and_Tobago.svg"
-  },
-  {
-    "key": "flag-tv",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Flag of Tuvalu.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Tuvalu.svg"
   },
   {
     "key": "flag-tz",
@@ -4634,25 +3815,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Ukraine.svg"
   },
   {
-    "key": "flag-ug",
-    "licence": "Public domain",
-    "artist": "tobias",
-    "page": "File:Flag of Uganda.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Uganda.svg"
-  },
-  {
     "key": "flag-uz",
     "licence": "Public domain",
     "artist": "Farhod Yoʻldoshev",
     "page": "File:Flag of Uzbekistan.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Uzbekistan.svg"
-  },
-  {
-    "key": "flag-vc",
-    "licence": "Public domain",
-    "artist": "No machine-readable author provided. SKopp assumed (based on copyright claims).",
-    "page": "File:Flag of Saint Vincent and the Grenadines.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Saint_Vincent_and_the_Grenadines.svg"
   },
   {
     "key": "flag-ve",
@@ -4669,13 +3836,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Vietnam.svg"
   },
   {
-    "key": "flag-vu",
-    "licence": "Public domain",
-    "artist": "Kalontas Mahlon",
-    "page": "File:Flag of Vanuatu.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Vanuatu.svg"
-  },
-  {
     "key": "flag-ye",
     "licence": "Public domain",
     "artist": "Nightstallion et al., see File history below for details.",
@@ -4688,13 +3848,6 @@
     "artist": "Flag design by Frederick Brownell, image by Wikimedia Commons users",
     "page": "File:Flag of South Africa.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_South_Africa.svg"
-  },
-  {
-    "key": "games-dreamcast-vmu",
-    "licence": "Public domain",
-    "artist": "Evan-Amos",
-    "page": "File:Sega-Dreamcast-VMU.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASega-Dreamcast-VMU.jpg"
   },
   {
     "key": "games-iwata",
@@ -4788,13 +3941,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AEmilia_clarke_by_sachyn_mital_(close-up).jpg"
   },
   {
-    "key": "got-djawadi",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Unknown09111 (talk) (Uploads)",
-    "page": "File:Ramin Djawadi.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARamin_Djawadi.jpg"
-  },
-  {
     "key": "got-drogo",
     "licence": "CC BY-SA 2.0",
     "artist": "Gage Skidmore from Peoria, AZ, United States of America",
@@ -4828,13 +3974,6 @@
     "artist": "Gage Skidmore",
     "page": "File:Rory McCann in 2014 by Gage Skidmore.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ARory_McCann_in_2014_by_Gage_Skidmore.jpg"
-  },
-  {
-    "key": "got-jaime",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Harald Krichel",
-    "page": "File:Nikolaj Coster-Waldau-68363.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANikolaj_Coster-Waldau-68363.jpg"
   },
   {
     "key": "got-joffrey",
@@ -5005,25 +4144,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AAdidas_2022_logo.svg"
   },
   {
-    "key": "logo-aeroflot",
-    "licence": "CC0",
-    "artist": "Oleg Shiryaev",
-    "page": "File:Logo of Aeroflot Russian Airlines.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALogo_of_Aeroflot_Russian_Airlines.svg"
-  },
-  {
     "key": "logo-amazon",
     "licence": "Public domain",
     "artist": "Amazon.com, Inc.",
     "page": "File:Amazon icon.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAmazon_icon.svg"
-  },
-  {
-    "key": "logo-angular",
-    "licence": "CC BY 4.0",
-    "artist": "Emma Twersky",
-    "page": "File:Angular full color logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAngular_full_color_logo.svg"
   },
   {
     "key": "logo-applemusic",
@@ -5038,20 +4163,6 @@
     "artist": "Apple",
     "page": "File:App Store (iOS).svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AApp_Store_(iOS).svg"
-  },
-  {
-    "key": "logo-asclepius",
-    "licence": "CC0",
-    "artist": "Thomas Shafee",
-    "page": "File:Rod of Asclepius vector.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARod_of_Asclepius_vector.svg"
-  },
-  {
-    "key": "logo-asiangames",
-    "licence": "Public domain",
-    "artist": "Olympic Council of Asia",
-    "page": "File:Asian Games logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAsian_Games_logo.svg"
   },
   {
     "key": "logo-au",
@@ -5096,20 +4207,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ABitcoin.svg"
   },
   {
-    "key": "logo-blender",
-    "licence": "Public domain",
-    "artist": "™/®Blender Foundation",
-    "page": "File:Blender logo no text.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABlender_logo_no_text.svg"
-  },
-  {
-    "key": "logo-bluesky",
-    "licence": "Public domain",
-    "artist": "Eric Bailey",
-    "page": "File:Bluesky Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABluesky_Logo.svg"
-  },
-  {
     "key": "logo-bluetooth",
     "licence": "Public domain",
     "artist": "Jnmasek",
@@ -5122,13 +4219,6 @@
     "artist": "Unknown",
     "page": "File:Logo-citroen-1919.png",
     "source": "https://commons.wikimedia.org/wiki/File%3ALogo-citroen-1919.png"
-  },
-  {
-    "key": "logo-commons",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Reidab, Grunt, 3247, Pumbaa",
-    "page": "File:Commons-logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ACommons-logo.svg"
   },
   {
     "key": "logo-dropbox",
@@ -5180,13 +4270,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AGoogle_Drive_icon_(2020).svg"
   },
   {
-    "key": "logo-git",
-    "licence": "CC BY 3.0",
-    "artist": "Jason Long",
-    "page": "File:Git icon.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGit_icon.svg"
-  },
-  {
     "key": "logo-github",
     "licence": "MIT",
     "artist": "GitHub",
@@ -5236,32 +4319,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AJuventus_FC_-_logo_black_(Italy%2C_2020).svg"
   },
   {
-    "key": "logo-kubernetes",
-    "licence": "Public domain",
-    "artist": "Google, Inc.",
-    "page": "File:Kubernetes logo without workmark.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKubernetes_logo_without_workmark.svg"
-  },
-  {
     "key": "logo-linux",
     "licence": "Attribution",
     "artist": "Larry Ewing, Simon Budig, Garrett LeSage",
     "page": "File:Tux.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3ATux.svg"
-  },
-  {
-    "key": "logo-litecoin",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Albert dro Charlie Lee Bushido",
-    "page": "File:Litecoin.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALitecoin.svg"
-  },
-  {
-    "key": "logo-lufthansa",
-    "licence": "Public domain",
-    "artist": "Lufthansa Group",
-    "page": "File:Lufthansa Logo 2018 crane.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALufthansa_Logo_2018_crane.svg"
   },
   {
     "key": "logo-mastercard",
@@ -5271,25 +4333,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AMastercard_2019_logo.svg"
   },
   {
-    "key": "logo-mastodon",
-    "licence": "Public domain",
-    "artist": "Eugen Rochko &amp; other Mastodon contributors",
-    "page": "File:Mastodon logotype (simple) new hue.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMastodon_logotype_(simple)_new_hue.svg"
-  },
-  {
     "key": "logo-messenger",
     "licence": "Public domain",
     "artist": "Facebook",
     "page": "File:Facebook Messenger logo 2020.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFacebook_Messenger_logo_2020.svg"
-  },
-  {
-    "key": "logo-mozilla",
-    "licence": "CC BY 3.0",
-    "artist": "Original: Mozilla Vector: Hilst",
-    "page": "File:Mozilla dinosaur head logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMozilla_dinosaur_head_logo.svg"
   },
   {
     "key": "logo-nato",
@@ -5362,13 +4410,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3APinterest.svg"
   },
   {
-    "key": "logo-polestar",
-    "licence": "Public domain",
-    "artist": "Unknown artistUnknown artist",
-    "page": "File:Polestar logo 2020.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3APolestar_logo_2020.svg"
-  },
-  {
     "key": "logo-powerpoint",
     "licence": "Public domain",
     "artist": "Microsoft Corporation",
@@ -5381,13 +4422,6 @@
     "artist": "Original: Unknown authorUnknown author Vector: Uwe W.",
     "page": "File:Radiation warning symbol.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3ARadiation_warning_symbol.svg"
-  },
-  {
-    "key": "logo-react",
-    "licence": "Public domain",
-    "artist": "Facebook",
-    "page": "File:React-icon.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AReact-icon.svg"
   },
   {
     "key": "logo-recycle",
@@ -5411,13 +4445,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_the_Red_Cross.svg"
   },
   {
-    "key": "logo-redcrystal",
-    "licence": "Public domain",
-    "artist": "Adapted from File:Red Diamond.png by User:Denelson83 and Zscout370.",
-    "page": "File:Flag of the Red Crystal.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_the_Red_Crystal.svg"
-  },
-  {
     "key": "logo-renault",
     "licence": "Public domain",
     "artist": "Renault",
@@ -5432,13 +4459,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ARolls-Royce_Motor_Cars_logo.svg"
   },
   {
-    "key": "logo-rust",
-    "licence": "CC BY 4.0",
-    "artist": "™/®Rust Foundation",
-    "page": "File:Rust programming language black logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARust_programming_language_black_logo.svg"
-  },
-  {
     "key": "logo-shazam",
     "licence": "Public domain",
     "artist": "Shazam",
@@ -5451,13 +4471,6 @@
     "artist": "This vector image includes elements that have been taken or adapted from this file:",
     "page": "File:Shell.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AShell.svg"
-  },
-  {
-    "key": "logo-signal",
-    "licence": "Public domain",
-    "artist": "Signal App",
-    "page": "File:Signal-Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASignal-Logo.svg"
   },
   {
     "key": "logo-skype",
@@ -5481,13 +4494,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ASpotify_icon.svg"
   },
   {
-    "key": "logo-staroflife",
-    "licence": "Public domain",
-    "artist": "Gustavb",
-    "page": "File:Star of life.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AStar_of_life.svg"
-  },
-  {
     "key": "logo-steam",
     "licence": "Public domain",
     "artist": "Steam",
@@ -5500,13 +4506,6 @@
     "artist": "DC Comics, Inc. A subsidiary of Warner Bros. Discovery (c)2015.",
     "page": "File:Superman shield.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3ASuperman_shield.svg"
-  },
-  {
-    "key": "logo-target",
-    "licence": "Public domain",
-    "artist": "Target Corporation",
-    "page": "File:Target Corporation logo (vector).svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATarget_Corporation_logo_(vector).svg"
   },
   {
     "key": "logo-teams",
@@ -5565,25 +4564,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AUSB_icon.svg"
   },
   {
-    "key": "logo-vue",
-    "licence": "CC BY 4.0",
-    "artist": "Evan You, https://github.com/yyx990803",
-    "page": "File:Vue.js Logo 2.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AVue.js_Logo_2.svg"
-  },
-  {
     "key": "logo-vw",
     "licence": "Public domain",
     "artist": "Volkswagen",
     "page": "File:Volkswagen logo 2019.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AVolkswagen_logo_2019.svg"
-  },
-  {
-    "key": "logo-wechat",
-    "licence": "CC BY 4.0",
-    "artist": "CoreUI",
-    "page": "File:Cib-wechat (CoreUI Icons v1.0.0).svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ACib-wechat_(CoreUI_Icons_v1.0.0).svg"
   },
   {
     "key": "logo-who",
@@ -5612,13 +4597,6 @@
     "artist": "World Organization of the Scout Movement",
     "page": "File:WOSM 2024.svg",
     "source": "https://commons.wikimedia.org/wiki/File%3AWOSM_2024.svg"
-  },
-  {
-    "key": "logo-wto",
-    "licence": "Public domain",
-    "artist": "World Trade Organization",
-    "page": "File:World Trade Organization (logo globe only).svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWorld_Trade_Organization_(logo_globe_only).svg"
   },
   {
     "key": "logo-x",
@@ -5894,25 +4872,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ALebanon%2C_Baalbek%2C_Temple_of_Bacchus_2.jpg"
   },
   {
-    "key": "place-ملعب-البنك-الوطني-الأول",
-    "licence": "CC BY 2.0",
-    "artist": "Steve Evans",
-    "page": "File:FIFA World Cup 2010 Uruguay Ghana.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFIFA_World_Cup_2010_Uruguay_Ghana.jpg"
-  },
-  {
     "key": "place-ملعب-سانتياغو-برنابيو",
     "licence": "CC BY 4.0",
     "artist": "Zoser",
     "page": "File:Estadio Santiago Bernabéu Madrid.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AEstadio_Santiago_Bernab%C3%A9u_Madrid.jpg"
-  },
-  {
-    "key": "place-ملعب-سنتيناريو",
-    "licence": "Public domain",
-    "artist": "Ramiro Quesada",
-    "page": "File:Estadio centenario 2.JPG",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEstadio_centenario_2.JPG"
   },
   {
     "key": "place-وادي-الملوك",
@@ -5985,20 +4949,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AUthman_Koran_Taschkent_a.jpg"
   },
   {
-    "key": "quran-sanaa",
-    "licence": "Public domain",
-    "artist": "UnknownUnknown . The original uploader was Prima meditationes at English Wikipedia., 13 November 2014 (original upload date)",
-    "page": "File:Sana'a1 Stanford '07 recto.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASana'a1_Stanford_'07_recto.jpg"
-  },
-  {
-    "key": "quran-topkapi",
-    "licence": "Public domain",
-    "artist": "Unknown artistUnknown artist",
-    "page": "File:Topkapi 92.8-93.6.png",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATopkapi_92.8-93.6.png"
-  },
-  {
     "key": "sahaba-abu-hanifa",
     "licence": "CC BY-SA 4.0",
     "artist": "Zaid isam",
@@ -6020,32 +4970,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AKhaled_Ebn_El-Walid_Mosque3.jpg"
   },
   {
-    "key": "sahaba-sahaba-mosque",
-    "licence": "CC BY 4.0",
-    "artist": "Mheidegger",
-    "page": "File:Al Sahaba Mosque, Massawa.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAl_Sahaba_Mosque%2C_Massawa.jpg"
-  },
-  {
     "key": "seerah-baqi",
     "licence": "CC BY 4.0",
     "artist": "Saleh Al Hussain",
     "page": "File:Al-Baqi Cemetery 2021.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAl-Baqi_Cemetery_2021.jpg"
-  },
-  {
-    "key": "seerah-ghamama",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Diego Delso",
-    "page": "File:Mezquita de Al-Ghamama, Medina, Arabia Saudita, 2025-05-22, DD 03.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMezquita_de_Al-Ghamama%2C_Medina%2C_Arabia_Saudita%2C_2025-05-22%2C_DD_03.jpg"
-  },
-  {
-    "key": "seerah-green-dome",
-    "licence": "CC0",
-    "artist": "TheHadiRahim",
-    "page": "File:Wide shot of the Green Dome at The Prophet's Mosque (Al Masjid-e-Nabawi).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWide_shot_of_the_Green_Dome_at_The_Prophet's_Mosque_(Al_Masjid-e-Nabawi).jpg"
   },
   {
     "key": "seerah-jabal-nour",
@@ -6076,53 +5005,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AJabal-e-Uhud.jpg"
   },
   {
-    "key": "t-beauty-amber-oud",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Al Haramain Amber Oud Gold Edition bottle white background",
-    "source": "https://www.bing.com/images/search?q=Al%20Haramain%20Amber%20Oud%20Gold%20Edition%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-black-orchid",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Tom Ford Black Orchid bottle white background",
-    "source": "https://www.bing.com/images/search?q=Tom%20Ford%20Black%20Orchid%20bottle%20white%20background"
-  },
-  {
     "key": "t-beauty-chance",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Chanel Chance eau tendre round bottle white background",
     "source": "https://www.bing.com/images/search?q=Chanel%20Chance%20eau%20tendre%20round%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-elie-saab-parfum",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Elie Saab Le Parfum gold bottle white background",
-    "source": "https://www.bing.com/images/search?q=Elie%20Saab%20Le%20Parfum%20gold%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-flower-kenzo",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Kenzo Flower poppy tall bottle white background",
-    "source": "https://www.bing.com/images/search?q=Kenzo%20Flower%20poppy%20tall%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-khamrah",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Lattafa Khamrah perfume bottle white background",
-    "source": "https://www.bing.com/images/search?q=Lattafa%20Khamrah%20perfume%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-la-mer",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: La Mer Creme de la Mer jar white background",
-    "source": "https://www.bing.com/images/search?q=La%20Mer%20Creme%20de%20la%20Mer%20jar%20white%20background"
   },
   {
     "key": "t-beauty-lady-million",
@@ -6132,67 +5019,11 @@
     "source": "https://www.bing.com/images/search?q=Paco%20Rabanne%20Lady%20Million%20gold%20diamond%20bottle%20white%20background"
   },
   {
-    "key": "t-beauty-lair-du-temps",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Nina Ricci L'Air du Temps doves bottle white background",
-    "source": "https://www.bing.com/images/search?q=Nina%20Ricci%20L'Air%20du%20Temps%20doves%20bottle%20white%20background"
-  },
-  {
     "key": "t-beauty-libre",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: YSL Libre eau de parfum bottle tassel white background",
     "source": "https://www.bing.com/images/search?q=YSL%20Libre%20eau%20de%20parfum%20bottle%20tassel%20white%20background"
-  },
-  {
-    "key": "t-beauty-linterdit",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Givenchy L'Interdit eau de parfum bottle white background",
-    "source": "https://www.bing.com/images/search?q=Givenchy%20L'Interdit%20eau%20de%20parfum%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-moroccanoil",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Moroccanoil Treatment bottle white background",
-    "source": "https://www.bing.com/images/search?q=Moroccanoil%20Treatment%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-opium",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: YSL Opium classic perfume bottle white background",
-    "source": "https://www.bing.com/images/search?q=YSL%20Opium%20classic%20perfume%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-petite-robe-noire",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Guerlain La Petite Robe Noire bottle white background",
-    "source": "https://www.bing.com/images/search?q=Guerlain%20La%20Petite%20Robe%20Noire%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-poison",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Dior Poison purple bottle white background",
-    "source": "https://www.bing.com/images/search?q=Dior%20Poison%20purple%20bottle%20white%20background"
-  },
-  {
-    "key": "t-beauty-touche-eclat",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: YSL Touche Eclat radiant touch pen white background",
-    "source": "https://www.bing.com/images/search?q=YSL%20Touche%20Eclat%20radiant%20touch%20pen%20white%20background"
-  },
-  {
-    "key": "t-beauty-tresor",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Lancome Tresor eau de parfum bottle white background",
-    "source": "https://www.bing.com/images/search?q=Lancome%20Tresor%20eau%20de%20parfum%20bottle%20white%20background"
   },
   {
     "key": "t-fashion-air-force-1",
@@ -6202,53 +5033,11 @@
     "source": "https://www.bing.com/images/search?q=Nike%20Air%20Force%201%20white%20low%20white%20background"
   },
   {
-    "key": "t-fashion-amina-muaddi",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Amina Muaddi Begum flared heel sandal white background",
-    "source": "https://www.bing.com/images/search?q=Amina%20Muaddi%20Begum%20flared%20heel%20sandal%20white%20background"
-  },
-  {
-    "key": "t-fashion-antigona",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Givenchy Antigona bag black white background",
-    "source": "https://www.bing.com/images/search?q=Givenchy%20Antigona%20bag%20black%20white%20background"
-  },
-  {
-    "key": "t-fashion-book-tote",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Dior Book Tote oblique white background",
-    "source": "https://www.bing.com/images/search?q=Dior%20Book%20Tote%20oblique%20white%20background"
-  },
-  {
     "key": "t-fashion-boy-bag",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Chanel Boy bag black white background",
     "source": "https://www.bing.com/images/search?q=Chanel%20Boy%20bag%20black%20white%20background"
-  },
-  {
-    "key": "t-fashion-celine-triomphe",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Celine Triomphe bag tan white background",
-    "source": "https://www.bing.com/images/search?q=Celine%20Triomphe%20bag%20tan%20white%20background"
-  },
-  {
-    "key": "t-fashion-constance",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Hermes Constance bag white background",
-    "source": "https://www.bing.com/images/search?q=Hermes%20Constance%20bag%20white%20background"
-  },
-  {
-    "key": "t-fashion-hangisi",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Manolo Blahnik Hangisi blue satin pump white background",
-    "source": "https://www.bing.com/images/search?q=Manolo%20Blahnik%20Hangisi%20blue%20satin%20pump%20white%20background"
   },
   {
     "key": "t-fashion-juste-un-clou",
@@ -6277,48 +5066,6 @@
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Louis Vuitton Neverfull monogram tote white background",
     "source": "https://www.bing.com/images/search?q=Louis%20Vuitton%20Neverfull%20monogram%20tote%20white%20background"
-  },
-  {
-    "key": "t-fashion-oran",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Hermes Oran sandal white background",
-    "source": "https://www.bing.com/images/search?q=Hermes%20Oran%20sandal%20white%20background"
-  },
-  {
-    "key": "t-fashion-peekaboo",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Fendi Peekaboo bag white background",
-    "source": "https://www.bing.com/images/search?q=Fendi%20Peekaboo%20bag%20white%20background"
-  },
-  {
-    "key": "t-fashion-rockstud",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Valentino Rockstud pumps nude white background",
-    "source": "https://www.bing.com/images/search?q=Valentino%20Rockstud%20pumps%20nude%20white%20background"
-  },
-  {
-    "key": "t-fashion-serpenti",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Bulgari Serpenti Tubogas watch white background",
-    "source": "https://www.bing.com/images/search?q=Bulgari%20Serpenti%20Tubogas%20watch%20white%20background"
-  },
-  {
-    "key": "t-fashion-tabi",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Maison Margiela Tabi split toe boots white background",
-    "source": "https://www.bing.com/images/search?q=Maison%20Margiela%20Tabi%20split%20toe%20boots%20white%20background"
-  },
-  {
-    "key": "t-fashion-telfar",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Telfar shopping bag white background",
-    "source": "https://www.bing.com/images/search?q=Telfar%20shopping%20bag%20white%20background"
   },
   {
     "key": "wc-al-bayt",
@@ -6473,13 +5220,6 @@
     "artist": "Lula Oficial",
     "page": "File:12.12.2025 – Cerimônia de lançamento do SBT News - 54980664160 (cropped2).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3A12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_(cropped2).jpg"
-  },
-  {
-    "key": "wc-trophy",
-    "licence": "CC BY 2.0",
-    "artist": "Djuradj Vujcic",
-    "page": "File:FIFA World Cup Trophy photo by Djuradj Vujcic.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg"
   },
   {
     "key": "wc-wembley-old",
@@ -6860,130 +5600,11 @@
     "source": "https://i1.sndcdn.com/artworks-000238075581-0cl521-t1080x1080.jpg"
   },
   {
-    "key": "kilma-adil-alruh",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسلسل عديل الروح بوستر",
-    "source": "https://kuwaitpedia.com/wp-content/uploads/2023/03/IMG-20230322-WA0263.jpg"
-  },
-  {
-    "key": "kilma-souq-almaqasis",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسلسل سوق المقاصيص بوستر",
-    "source": "http://www.fnkuwait.com/up/uploads/15872898011.jpg"
-  },
-  {
-    "key": "kilma-dumu-fi-uyun",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "استُبدلت ٢٠ سبتمبر ٢٠٢٦ (وضوح/مقاس): بحث صور Bing: مسلسل دموع في عيون وقحة بوستر",
-    "source": "https://image.tmdb.org/t/p/original/eXqoRDLoMBEYRiY0G7qpVn3fJ3c.jpg"
-  },
-  {
-    "key": "kilma-arabesque",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "استُبدلت ٢٠ سبتمبر ٢٠٢٦ (وضوح/مقاس): بحث صور Bing: مسلسل أرابيسك بوستر",
-    "source": "https://elcinema.com/work/1010599/gallery/ — media0106.elcinema.com/uploads/_640x_bb3ef082cb6c7a2ead003aebd3ec0cc16cf89f6bfe5e0d3bbdbb63a632dba80c.jpg"
-  },
-  {
-    "key": "kilma-bakiza-w-zaghloul",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "استُبدلت ٢٠ سبتمبر ٢٠٢٦ (وضوح/مقاس): بحث صور Bing: مسلسل بكيزة وزغلول بوستر",
-    "source": "https://media.dhliz.com/8bac/a5c6/bakiza-8bac7087-0d0a-44a3-b71a-b46ceb3da5c6..jpg"
-  },
-  {
     "key": "kilma-alzir-salim",
     "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: مسلسل الزير سالم بوستر",
     "source": "https://i.pinimg.com/originals/61/23/53/612353ebce5aaf199e8af792c0d6f6b6.jpg"
-  },
-  {
-    "key": "kilma-ahl-algharam",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسلسل أهل الغرام بوستر",
-    "source": "https://www.nawa3em.com/images/criteria/834_cro22222222.jpg"
-  },
-  {
-    "key": "kilma-hammam-alqishani",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسلسل حمام القيشاني بوستر",
-    "source": "https://www.arageek.com/_next/image?url=https:%2F%2Fwww.arageek.com%2Fwp-content%2Fuploads%2F2018%2F08%2FUntitled.png&w=1080&q=75"
-  },
-  {
-    "key": "kilma-dua-alkarawan",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم دعاء الكروان بوستر",
-    "source": "https://media.dhliz.com/d/film/do3a2_al_karawan/دعاء_الكروان_1.jpg"
-  },
-  {
-    "key": "kilma-shay-min-alkhawf",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم شيء من الخوف بوستر",
-    "source": "https://www.marefa.org/w/images/1/13/شيء_من_الخوف.jpg"
-  },
-  {
-    "key": "kilma-bab-alhadid",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم باب الحديد بوستر",
-    "source": "https://images.akhbarelyom.com/images/images/large/20200807150207010.jpg"
-  },
-  {
-    "key": "kilma-sawwaq-alotobis",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم سواق الأتوبيس بوستر",
-    "source": "https://img.youm7.com/ArticleImgs/2018/6/23/69376-افيش-فيلم-سواق-الاتوبيس.jpg"
-  },
-  {
-    "key": "kilma-mumathil-alshaab",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "استُبدلت ٢٠ سبتمبر ٢٠٢٦ (وضوح/مقاس): بحث صور Bing: مسرحية ممثل الشعب بوستر",
-    "source": "https://elcinema.com/work/1710810/gallery/ — media0106.elcinema.com/uploads/_640x_6d133151ed655e47d4240cf7a5460d84941ab7638a1264653a7d1128ec41617b.jpg"
-  },
-  {
-    "key": "kilma-saif-alarab",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسرحية سيف العرب بوستر",
-    "source": "http://www.fnkuwait.com/up/uploads/14700538301.jpg"
-  },
-  {
-    "key": "kilma-hello-dolly",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسرحية هالو دولي بوستر",
-    "source": "https://www.aljarida.com/uploads/imported_images/images/1502559027184271100/1502560586000/1280x960.jpg"
-  },
-  {
-    "key": "kilma-sayidati-aljamila",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسرحية سيدتي الجميلة بوستر",
-    "source": "https://i.ytimg.com/vi/IHXTT1Jfstg/maxresdefault.jpg"
-  },
-  {
-    "key": "kilma-alatlal",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: أم كلثوم الأطلال غلاف",
-    "source": "https://i.discogs.com/k0Axml4iYkoi1wtlwmMiJxjA6S7jazD-asOS--QENzU/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc2MjE5/MjktMTQ0NTM0Mjcx/OC0xMzM2LmpwZWc.jpeg"
-  },
-  {
-    "key": "kilma-arak-asiy-aldam",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "استُبدلت ٢٠ سبتمبر ٢٠٢٦ (وضوح/مقاس): بحث صور Bing: أم كلثوم أراك عصي الدمع غلاف",
-    "source": "https://i.ytimg.com/vi/hOdbwID4Xh8/maxresdefault.jpg"
   },
   {
     "key": "club-real-madrid",
@@ -7413,13 +6034,6 @@
     "source": "https://en.wikipedia.org/wiki/AS_Saint-Étienne"
   },
   {
-    "key": "club-braga",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "S.C. Braga",
-    "source": "https://en.wikipedia.org/wiki/S.C._Braga"
-  },
-  {
     "key": "club-anderlecht",
     "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
     "artist": "النادي",
@@ -7616,32 +6230,11 @@
     "source": "https://en.wikipedia.org/wiki/FC_Nantes"
   },
   {
-    "key": "club-twente",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Twente",
-    "source": "https://en.wikipedia.org/wiki/FC_Twente"
-  },
-  {
     "key": "club-az",
     "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
     "artist": "النادي",
     "page": "AZ Alkmaar",
     "source": "https://en.wikipedia.org/wiki/AZ_Alkmaar"
-  },
-  {
-    "key": "club-guimaraes",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Vitória S.C.",
-    "source": "https://en.wikipedia.org/wiki/Vitória_S.C."
-  },
-  {
-    "key": "club-rapid-wien",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "SK Rapid Wien",
-    "source": "https://en.wikipedia.org/wiki/SK_Rapid_Wien"
   },
   {
     "key": "club-basel",
@@ -7677,13 +6270,6 @@
     "artist": "النادي",
     "page": "Legia Warsaw",
     "source": "https://en.wikipedia.org/wiki/Legia_Warsaw"
-  },
-  {
-    "key": "club-ferencvaros",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Ferencvárosi TC",
-    "source": "https://en.wikipedia.org/wiki/Ferencvárosi_TC"
   },
   {
     "key": "club-dinamo-zagreb",
@@ -7761,384 +6347,6 @@
     "artist": "النادي",
     "page": "FC Spartak Moscow",
     "source": "https://en.wikipedia.org/wiki/FC_Spartak_Moscow"
-  },
-  {
-    "key": "club-aberdeen",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Aberdeen F.C.",
-    "source": "https://en.wikipedia.org/wiki/Aberdeen_F.C."
-  },
-  {
-    "key": "club-hearts",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Heart of Midlothian F.C.",
-    "source": "https://en.wikipedia.org/wiki/Heart_of_Midlothian_F.C."
-  },
-  {
-    "key": "club-hibernian",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Hibernian F.C.",
-    "source": "https://en.wikipedia.org/wiki/Hibernian_F.C."
-  },
-  {
-    "key": "club-genk",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "K.R.C. Genk",
-    "source": "https://en.wikipedia.org/wiki/K.R.C._Genk"
-  },
-  {
-    "key": "club-standard",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Standard Liège",
-    "source": "https://en.wikipedia.org/wiki/Standard_Liège"
-  },
-  {
-    "key": "club-gent",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "K.A.A. Gent",
-    "source": "https://en.wikipedia.org/wiki/K.A.A._Gent"
-  },
-  {
-    "key": "club-union-sg",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Royale Union Saint-Gilloise",
-    "source": "https://en.wikipedia.org/wiki/Royale_Union_Saint-Gilloise"
-  },
-  {
-    "key": "club-heerenveen",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "SC Heerenveen",
-    "source": "https://en.wikipedia.org/wiki/SC_Heerenveen"
-  },
-  {
-    "key": "club-groningen",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Groningen",
-    "source": "https://en.wikipedia.org/wiki/FC_Groningen"
-  },
-  {
-    "key": "club-vitesse",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "SBV Vitesse",
-    "source": "https://en.wikipedia.org/wiki/SBV_Vitesse"
-  },
-  {
-    "key": "club-boavista",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Boavista F.C.",
-    "source": "https://en.wikipedia.org/wiki/Boavista_F.C."
-  },
-  {
-    "key": "club-rio-ave",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Rio Ave F.C.",
-    "source": "https://en.wikipedia.org/wiki/Rio_Ave_F.C."
-  },
-  {
-    "key": "club-servette",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Servette FC",
-    "source": "https://en.wikipedia.org/wiki/Servette_FC"
-  },
-  {
-    "key": "club-lugano",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Lugano",
-    "source": "https://en.wikipedia.org/wiki/FC_Lugano"
-  },
-  {
-    "key": "club-zurich",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Zürich",
-    "source": "https://en.wikipedia.org/wiki/FC_Zürich"
-  },
-  {
-    "key": "club-grasshopper",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Grasshopper Club Zürich",
-    "source": "https://en.wikipedia.org/wiki/Grasshopper_Club_Zürich"
-  },
-  {
-    "key": "club-st-gallen",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC St. Gallen",
-    "source": "https://en.wikipedia.org/wiki/FC_St._Gallen"
-  },
-  {
-    "key": "club-sturm",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "SK Sturm Graz",
-    "source": "https://en.wikipedia.org/wiki/SK_Sturm_Graz"
-  },
-  {
-    "key": "club-lask",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "LASK",
-    "source": "https://en.wikipedia.org/wiki/LASK"
-  },
-  {
-    "key": "club-austria-wien",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FK Austria Wien",
-    "source": "https://en.wikipedia.org/wiki/FK_Austria_Wien"
-  },
-  {
-    "key": "club-brondby",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Brøndby IF",
-    "source": "https://en.wikipedia.org/wiki/Brøndby_IF"
-  },
-  {
-    "key": "club-midtjylland",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Midtjylland",
-    "source": "https://en.wikipedia.org/wiki/FC_Midtjylland"
-  },
-  {
-    "key": "club-aik",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "AIK Fotboll",
-    "source": "https://en.wikipedia.org/wiki/AIK_Fotboll"
-  },
-  {
-    "key": "club-goteborg",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "IFK Göteborg",
-    "source": "https://en.wikipedia.org/wiki/IFK_Göteborg"
-  },
-  {
-    "key": "club-hammarby",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Hammarby Fotboll",
-    "source": "https://en.wikipedia.org/wiki/Hammarby_Fotboll"
-  },
-  {
-    "key": "club-bodo",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FK Bodø/Glimt",
-    "source": "https://en.wikipedia.org/wiki/FK_Bodø/Glimt"
-  },
-  {
-    "key": "club-molde",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Molde FK",
-    "source": "https://en.wikipedia.org/wiki/Molde_FK"
-  },
-  {
-    "key": "club-rosenborg",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Rosenborg BK",
-    "source": "https://en.wikipedia.org/wiki/Rosenborg_BK"
-  },
-  {
-    "key": "club-lech",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Lech Poznań",
-    "source": "https://en.wikipedia.org/wiki/Lech_Poznań"
-  },
-  {
-    "key": "club-wisla",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Wisła Kraków",
-    "source": "https://en.wikipedia.org/wiki/Wisła_Kraków"
-  },
-  {
-    "key": "club-sparta-prague",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "AC Sparta Prague",
-    "source": "https://en.wikipedia.org/wiki/AC_Sparta_Prague"
-  },
-  {
-    "key": "club-slavia",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "SK Slavia Prague",
-    "source": "https://en.wikipedia.org/wiki/SK_Slavia_Prague"
-  },
-  {
-    "key": "club-plzen",
-    "licence": "شعار من ويكيبيديا (استعمال عادل)",
-    "artist": "غير مذكور",
-    "page": "File:Viktoria Plzen logo.svg",
-    "source": "en.wikipedia: File:Viktoria Plzen logo.svg"
-  },
-  {
-    "key": "club-aek",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "AEK Athens F.C.",
-    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C."
-  },
-  {
-    "key": "club-paok",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "PAOK FC",
-    "source": "https://en.wikipedia.org/wiki/PAOK_FC"
-  },
-  {
-    "key": "club-hajduk",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "HNK Hajduk Split",
-    "source": "https://en.wikipedia.org/wiki/HNK_Hajduk_Split"
-  },
-  {
-    "key": "club-fcsb",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FCSB",
-    "source": "https://en.wikipedia.org/wiki/FCSB"
-  },
-  {
-    "key": "club-cluj",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "CFR Cluj",
-    "source": "https://en.wikipedia.org/wiki/CFR_Cluj"
-  },
-  {
-    "key": "club-ludogorets",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "PFC Ludogorets Razgrad",
-    "source": "https://en.wikipedia.org/wiki/PFC_Ludogorets_Razgrad"
-  },
-  {
-    "key": "club-levski",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "PFC Levski Sofia",
-    "source": "https://en.wikipedia.org/wiki/PFC_Levski_Sofia"
-  },
-  {
-    "key": "club-cska-moscow",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "PFC CSKA Moscow",
-    "source": "https://en.wikipedia.org/wiki/PFC_CSKA_Moscow"
-  },
-  {
-    "key": "club-lokomotiv",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Lokomotiv Moscow",
-    "source": "https://en.wikipedia.org/wiki/FC_Lokomotiv_Moscow"
-  },
-  {
-    "key": "club-shamrock",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Shamrock Rovers F.C.",
-    "source": "https://en.wikipedia.org/wiki/Shamrock_Rovers_F.C."
-  },
-  {
-    "key": "club-hjk",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "HJK Helsinki",
-    "source": "https://en.wikipedia.org/wiki/HJK_Helsinki"
-  },
-  {
-    "key": "club-slovan",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "ŠK Slovan Bratislava",
-    "source": "https://en.wikipedia.org/wiki/ŠK_Slovan_Bratislava"
-  },
-  {
-    "key": "club-maribor",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "NK Maribor",
-    "source": "https://en.wikipedia.org/wiki/NK_Maribor"
-  },
-  {
-    "key": "club-bate",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC BATE Borisov",
-    "source": "https://en.wikipedia.org/wiki/FC_BATE_Borisov"
-  },
-  {
-    "key": "club-sheriff",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "FC Sheriff Tiraspol",
-    "source": "https://en.wikipedia.org/wiki/FC_Sheriff_Tiraspol"
-  },
-  {
-    "key": "club-qarabag",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Qarabağ FK",
-    "source": "https://en.wikipedia.org/wiki/Qarabağ_FK"
-  },
-  {
-    "key": "club-apoel",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "APOEL FC",
-    "source": "https://en.wikipedia.org/wiki/APOEL_FC"
-  },
-  {
-    "key": "club-astana",
-    "licence": "شعار من ويكيبيديا (استعمال عادل)",
-    "artist": "غير مذكور",
-    "page": "File:FC Astana logo.svg",
-    "source": "en.wikipedia: File:FC Astana logo.svg"
-  },
-  {
-    "key": "club-linfield",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Linfield F.C.",
-    "source": "https://en.wikipedia.org/wiki/Linfield_F.C."
-  },
-  {
-    "key": "club-klaksvik",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "KÍ Klaksvík",
-    "source": "https://en.wikipedia.org/wiki/KÍ_Klaksvík"
-  },
-  {
-    "key": "club-lincoln",
-    "licence": "غير مرخّصة — شعار نادٍ من ويكيبيديا بقرار علي ٢١ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)؛ الاسم المطبوع مطموس",
-    "artist": "النادي",
-    "page": "Lincoln Red Imps F.C.",
-    "source": "https://en.wikipedia.org/wiki/Lincoln_Red_Imps_F.C."
   },
   {
     "key": "kilma-hammam-amsterdam",
@@ -8274,13 +6482,6 @@
     "source": "https://www.hawaalsham.com/wp-content/uploads/2024/05/4season.jpg"
   },
   {
-    "key": "kilma-alharafish",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم الحرافيش نور الشريف بوستر",
-    "source": "https://static.hiamag.com/inline-images/410223014_683648510611180_3864979337135142117_n_0_1_0.jpg"
-  },
-  {
     "key": "kilma-almumya",
     "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
@@ -8302,13 +6503,6 @@
     "source": "https://i.pinimg.com/originals/61/9d/a5/619da5d0c9d6132b9763f5836f724102.jpg"
   },
   {
-    "key": "kilma-zizinia",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسلسل زيزينيا يحيى الفخراني بوستر",
-    "source": "https://elmnassa.net/wp-content/uploads/2023/01/366972_0.jpg"
-  },
-  {
     "key": "kilma-hadith-alsabah",
     "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
@@ -8328,69 +6522,6 @@
     "artist": "غير مذكور",
     "page": "بحث صور Bing: مسلسل الجوارح نجدت أنزور بوستر",
     "source": "https://admango.cdn.mangomolo.com/analytics/uploads/71/62ae5bd2bd.jpg"
-  },
-  {
-    "key": "kilma-alrajul-alladhi",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم الرجل الذي فقد ظله بوستر",
-    "source": "https://braichposters.com/cdn/shop/files/IMG_1079_1024x1024.jpg?v=1722587895"
-  },
-  {
-    "key": "kilma-bidaya-w-nihaya",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم بداية ونهاية عمر الشريف بوستر",
-    "source": "https://braichposters.com/cdn/shop/files/IMG_9599_25776e41-33e5-44ae-b49a-ee23ea0610a5_1024x1024.jpg?v=1701620040"
-  },
-  {
-    "key": "kilma-alzawja-althaniya",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم الزوجة الثانية سعاد حسني بوستر",
-    "source": "https://i.pinimg.com/736x/48/4d/bd/484dbd806f9d53770f7c957cc0ff2721.jpg"
-  },
-  {
-    "key": "kilma-umm-alarusa",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم أم العروسة عماد حمدي بوستر",
-    "source": "https://braichposters.com/cdn/shop/files/IMG_6679_1024x1024.jpg?v=1694526867"
-  },
-  {
-    "key": "kilma-alhafid",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم الحفيد عبدالمنعم مدبولي بوستر",
-    "source": "http://photo.elcinema.com.s3.amazonaws.com/uploads/_640x_c9007e3b70fffb96f4e6e5085e020ca53bae6550b2228410c99a5660cc542e2e.jpg"
-  },
-  {
-    "key": "kilma-bain-alsama",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم بين السما والأرض هند رستم بوستر",
-    "source": "https://www.elmshaher.com/wp-content/uploads/2023/04/FB_IMG_1682857022460.jpg"
-  },
-  {
-    "key": "kilma-abu-kamil",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: مسلسل أبو كامل السوري بوستر",
-    "source": "https://syrmh.com/wp-content/uploads/2020/01/مسلسل-أبو-كامل-الجزء-الأول-1990-12452.png"
-  },
-  {
-    "key": "kilma-alaydi",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: فيلم الأيدي الناعمة بوستر",
-    "source": "http://photo.elcinema.com.s3.amazonaws.com/uploads/_640x_802a3d41269655dda8c8d0d280467ad27274525eb84778dc6604658162199b70.jpg"
-  },
-  {
-    "key": "kilma-fat-almiad",
-    "licence": "غير مرخّصة — بوستر عملٍ فنّيّ من الويب بقرار علي ٢٠ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: أغنية فات الميعاد أم كلثوم غلاف",
-    "source": "https://i.pinimg.com/originals/9b/90/17/9b9017c07cc43fcd8ac83b604a89f501.jpg"
   },
   {
     "key": "logo-mazda",
@@ -8477,13 +6608,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Infiniti_logo_1989_-_no_text.svg"
   },
   {
-    "key": "logo-acura",
-    "licence": "Public domain",
-    "artist": "Basavarajtalwar",
-    "page": "File:Acura logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Acura_logo.svg"
-  },
-  {
     "key": "logo-bentley",
     "licence": "CC0",
     "artist": "Kai xzzrs",
@@ -8517,13 +6641,6 @@
     "artist": "Glebushko0703",
     "page": "File:Lexus Logo.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Lexus_Logo.svg"
-  },
-  {
-    "key": "logo-umbro",
-    "licence": "Public domain",
-    "artist": "Umbro",
-    "page": "File:Umbro.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Umbro.svg"
   },
   {
     "key": "logo-underarmour",
@@ -8757,74 +6874,11 @@
     "source": "https://a.cdnsbn.com/images/products/xl/32590181101.jpg"
   },
   {
-    "key": "t-beauty-mitsouko",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Guerlain Mitsouko bottle product photo",
-    "source": "https://www.myperfumeshop.ae/cdn/shop/files/ggerrtt.png?v=1755416436&width=1000"
-  },
-  {
-    "key": "t-beauty-joy-patou",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Jean Patou Joy perfume bottle product photo",
-    "source": "https://i5.walmartimages.com/seo/Joy-by-Jean-Patou-Eau-de-Parfum-for-Women-1-0-oz_b9fc4c18-f2f0-4559-b4d1-3755ddbbcd04.b51051dfb1b94b09a73f84743aaa9b45.jpeg"
-  },
-  {
-    "key": "t-beauty-fracas",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Robert Piguet Fracas perfume bottle product photo",
-    "source": "https://www.instyle.com/thmb/o_xv0oLcUhGv-NrgKQ_em3v8Ht0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/robert-piguet-fracas-eau-de-parfum-fcd554ee4eeb4479924385af24f8e005.jpg"
-  },
-  {
-    "key": "t-beauty-grand-soir",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Maison Francis Kurkdjian Grand Soir bottle product photo",
-    "source": "https://www.myperfumeshop.com.au/cdn/shop/files/maison-francis-kurkdjian-grand-soir-edp-perfume-cologne-372473.png?v=1733353889&width=800"
-  },
-  {
-    "key": "t-beauty-oud-for-greatness",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Initio Oud for Greatness bottle product photo",
-    "source": "https://www.maxaroma.com/productimages/large/UP3700578520661.jpg?ver=1642732753"
-  },
-  {
-    "key": "t-beauty-interlude",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Amouage Interlude Man bottle product photo",
-    "source": "https://cdn.beymen.com/productimages/vh0z5rq3.wfd_IMG_01_701666315926.jpg"
-  },
-  {
     "key": "t-beauty-angels-share",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Kilian Angels' Share bottle product photo",
     "source": "https://nuochoarosa.com/wp-content/uploads/2020/11/FY21_LIQUORS_ANGELS_SHARE_50ML_2.jpg"
-  },
-  {
-    "key": "t-beauty-gypsy-water",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Byredo Gypsy Water bottle product photo",
-    "source": "https://parisgallery.ae/cdn/shop/products/GypsyWater100Ml.jpg?v=1663144802&width=1200"
-  },
-  {
-    "key": "t-beauty-shaghaf",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Swiss Arabian Shaghaf Oud bottle product photo",
-    "source": "https://dxbperfume.co.uk/cdn/shop/files/shaghafwomen2.jpg?v=1737554455&width=2000"
-  },
-  {
-    "key": "t-beauty-la-prairie",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: La Prairie Skin Caviar Luxe Cream blue jar product photo",
-    "source": "https://s.cdnsbn.com/images/products/xl/33005683301.jpg"
   },
   {
     "key": "fashion-nike",
@@ -8981,62 +7035,6 @@
     "source": "https://a.1stdibscdn.com/bulgari-18ct-rose-gold-white-ceramic-bzero1-ring-for-sale/j_1692/j_250613421736329516088/j_25061342_1736329516353_bg_processed.jpg"
   },
   {
-    "key": "t-fashion-richard-mille",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Richard Mille RM 011 watch product photo white background",
-    "source": "https://imagedelivery.net/lyg2LuGO05OELPt1DKJTnw/17379855-5acf-462f-8654-e455c8111700/public"
-  },
-  {
-    "key": "t-fashion-slingback",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Chanel slingback two tone beige black shoe product photo",
-    "source": "https://www.chanel.com/images/t_zoomfshacc/f_auto/slingbacks-beige-black-goatskin-grosgrain-goatskin-grosgrain-packshot-artistique-vue2-g31318y50006c8378-9543236943902.jpg"
-  },
-  {
-    "key": "t-fashion-horsebit",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Gucci horsebit loafer black leather product photo white background",
-    "source": "https://img.mytheresa.com/1094/1238/100/jpeg/catalog/product/ec/P00761358.jpg"
-  },
-  {
-    "key": "t-fashion-cassette",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Bottega Veneta Cassette bag padded intrecciato product photo",
-    "source": "https://medias.collectorsquare.com/images/products/400879/00pp-bottega-veneta-padded-cassette-shoulder-bag-in-blue-intrecciato-leather.jpg"
-  },
-  {
-    "key": "t-fashion-city",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Balenciaga City bag black motorcycle product photo white background",
-    "source": "https://cdn1.jolicloset.com/imgr/full/2022/11/691858-1/balenciaga-motorcycle-city-bag-in-black-chevre-leather-handbags.jpg"
-  },
-  {
-    "key": "t-fashion-bayswater",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Mulberry Bayswater bag oak product photo white background",
-    "source": "https://images.mulberry.com/i/mulberrygroup/G_HH9834_552G110_L?v=8&w=304"
-  },
-  {
-    "key": "t-fashion-jackie",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Gucci Jackie 1961 bag product photo white background",
-    "source": "https://a.1stdibscdn.com/archivesE/upload/1121189/v_230432221719572222456/23043222_datamatics.jpg"
-  },
-  {
-    "key": "t-fashion-happy-diamonds",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Chopard Happy Diamonds watch product photo white background",
-    "source": "https://a.1stdibscdn.com/chopard-happy-diamonds-icons-watch-18k-rose-gold-all-original-diamonds-for-sale/1121189/j_42768131527921884876/4276813_master.jpg?width=768"
-  },
-  {
     "key": "flag-iq",
     "licence": "Public domain",
     "artist": "See File history below for details.",
@@ -9128,20 +7126,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Latvia.svg"
   },
   {
-    "key": "flag-pw",
-    "licence": "Public domain",
-    "artist": "Original: John Blau Skebong Vector:  Nightstallion",
-    "page": "File:Flag of Palau.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Palau.svg"
-  },
-  {
-    "key": "flag-er",
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Flag of Eritrea.svg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFlag_of_Eritrea.svg"
-  },
-  {
     "key": "face-martin-scorsese",
     "licence": "CC BY 2.0",
     "artist": "Montclair Film",
@@ -9212,46 +7196,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AKazuo_Ishiguro_by_Kubik.JPG"
   },
   {
-    "key": "face-bob-dylan",
-    "licence": "CC BY 2.0",
-    "artist": "Raph_PH",
-    "page": "File:DylanYoungKilkenny140719v2 (50 of 52) (52246124397) (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADylanYoungKilkenny140719v2_%2850_of_52%29_%2852246124397%29_%28cropped%29.jpg"
-  },
-  {
-    "key": "face-andy-jassy",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Lisi Mezistrano Wolf",
-    "page": "File:Andy Jassy.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAndy_Jassy.jpg"
-  },
-  {
-    "key": "face-dan-brown",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Photographer Philip Scalia",
-    "page": "File:Dan Brown bookjacket cropped.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADan_Brown_bookjacket_cropped.jpg"
-  },
-  {
-    "key": "face-annie-ernaux",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Frankie Fouganthin",
-    "page": "File:Annie Ernaux in 2022 (5 av 11).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAnnie_Ernaux_in_2022_%285_av_11%29.jpg"
-  },
-  {
     "key": "face-riyad-mahrez",
     "licence": "CC BY-SA 4.0",
     "artist": "Jeanpierrekepseu",
     "page": "File:Mahrez 2021.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AMahrez_2021.jpg"
-  },
-  {
-    "key": "face-hakim-ziyech",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Кирилл Венедиктов",
-    "page": "File:Hakim Ziyech 2021.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHakim_Ziyech_2021.jpg"
   },
   {
     "key": "club-bordeaux",
@@ -9338,13 +7287,6 @@
     "key": "face-bryan-cranston"
   },
   {
-    "licence": "CC BY-SA 3.0",
-    "artist": "Gage Skidmore, derivative editing by Poke2001",
-    "page": "File:Jonathan Banks 2012 2.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJonathan_Banks_2012_2.jpg",
-    "key": "face-jonathan-banks"
-  },
-  {
     "licence": "CC BY-SA 4.0",
     "artist": "Bryan Berlin",
     "page": "File:Giancarlo Esposito Anemone-22 (cropped).jpg",
@@ -9357,13 +7299,6 @@
     "page": "File:Vince Gilligan at 53rd Saturn Awards 2026-03.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AVince_Gilligan_at_53rd_Saturn_Awards_2026-03.jpg",
     "key": "face-vince-gilligan"
-  },
-  {
-    "licence": "CC BY-SA 2.0",
-    "artist": "Dominick D",
-    "page": "File:Yvonne Strahovski at Nerd HQ 2014 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AYvonne_Strahovski_at_Nerd_HQ_2014_%28cropped%29.jpg",
-    "key": "face-yvonne-strahovski"
   },
   {
     "licence": "CC BY 2.0",
@@ -9380,13 +7315,6 @@
     "key": "face-jennifer-carpenter"
   },
   {
-    "licence": "CC BY-SA 3.0",
-    "artist": "TomdogCropped by LeeGer",
-    "page": "File:Desmond Harrington cropped 2010.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADesmond_Harrington_cropped_2010.jpg",
-    "key": "face-desmond-harrington"
-  },
-  {
     "licence": "CC BY 2.0",
     "artist": "Keith McDuffee",
     "page": "File:Michael C. Hall 2011.jpg",
@@ -9394,39 +7322,11 @@
     "key": "face-michael-c-hall"
   },
   {
-    "licence": "CC BY-SA 3.0",
-    "artist": "Toglenn",
-    "page": "File:Amaury Nolasco 10-13-2008.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAmaury_Nolasco_10-13-2008.jpg",
-    "key": "face-amaury-nolasco"
-  },
-  {
     "licence": "CC BY-SA 2.0",
     "artist": "Gage Skidmore from Peoria, AZ, United States of America",
     "page": "File:Dominic Purcell by Gage Skidmore 2 (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ADominic_Purcell_by_Gage_Skidmore_2_%28cropped%29.jpg",
     "key": "face-dominic-purcell"
-  },
-  {
-    "licence": "CC BY-SA 4.0",
-    "artist": "غير مذكور",
-    "page": "File:Rockmond Dunbar crop.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARockmond_Dunbar_crop.jpg",
-    "key": "face-rockmond-dunbar"
-  },
-  {
-    "licence": "CC BY 2.0",
-    "artist": "Burn_Notice_Panel_1_2010_CC.jpg: ewen and donabel\nderivative work: Ionutzmovie (talk)",
-    "page": "File:Chris Vance.PNG",
-    "source": "https://commons.wikimedia.org/wiki/File%3AChris_Vance.PNG",
-    "key": "face-chris-vance"
-  },
-  {
-    "licence": "CC BY-SA 2.0",
-    "artist": "Vanessa Lua at https://www.flickr.com/photos/vanessalua/",
-    "page": "File:WilliamFichtnerApr2011.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWilliamFichtnerApr2011.jpg",
-    "key": "face-william-fichtner"
   },
   {
     "licence": "CC BY-SA 2.0",
@@ -9476,13 +7376,6 @@
     "page": "File:Elia Abu Madi.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AElia_Abu_Madi.jpg",
     "key": "face-elia-abu-madi"
-  },
-  {
-    "licence": "Public domain",
-    "artist": "Владимир Савостьянов / ТАСС",
-    "page": "File:Boris Pasternak 1958 photo.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABoris_Pasternak_1958_photo.jpg",
-    "key": "face-boris-pasternak"
   },
   {
     "licence": "Public domain",
@@ -9546,13 +7439,6 @@
     "page": "File:Ali Ahmad Bakathir c. 1950s.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAli_Ahmad_Bakathir_c._1950s.jpg",
     "key": "face-ali-ahmad-bakathir"
-  },
-  {
-    "licence": "Public domain",
-    "artist": "Josef Anton Trčka",
-    "page": "File:Klimt.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKlimt.jpg",
-    "key": "face-gustav-klimt"
   },
   {
     "licence": "Public domain",
@@ -9668,13 +7554,6 @@
   },
   {
     "licence": "CC BY 3.0",
-    "artist": "WorldWide1z",
-    "page": "File:Ethan Nwaneri.png",
-    "source": "https://commons.wikimedia.org/wiki/File%3AEthan_Nwaneri.png",
-    "key": "face-ethan-nwaneri"
-  },
-  {
-    "licence": "CC BY 3.0",
     "artist": "Carlsberg",
     "page": "File:Peter Schmeichel 2012-01-25 001.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3APeter_Schmeichel_2012-01-25_001.jpg",
@@ -9714,13 +7593,6 @@
     "page": "File:Loco-Fener (10).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ALoco-Fener_%2810%29.jpg",
     "key": "face-robin-van-persie"
-  },
-  {
-    "licence": "CC BY 2.0",
-    "artist": "Tomasz Przechlewski",
-    "page": "File:Richard Dunne 2012 Sopot.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ARichard_Dunne_2012_Sopot.jpg",
-    "key": "face-richard-dunne"
   },
   {
     "licence": "CC BY-SA 4.0",
@@ -9829,24 +7701,10 @@
   },
   {
     "licence": "Public domain",
-    "artist": "غير مذكور",
-    "page": "File:Folke-Bernadotte.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFolke-Bernadotte.jpg",
-    "key": "face-folke-bernadotte"
-  },
-  {
-    "licence": "Public domain",
     "artist": "Henry Walter Barnett",
     "page": "File:Ed-Allenby.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AEd-Allenby.jpg",
     "key": "face-edmund-allenby-1st-viscount-allenby"
-  },
-  {
-    "licence": "Public domain",
-    "artist": "Harry Burton",
-    "page": "File:George Herbert, 5th Earl of Carnarvon, reading (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGeorge_Herbert%2C_5th_Earl_of_Carnarvon%2C_reading_%28cropped%29.jpg",
-    "key": "face-george-herbert-5th-earl-of-carnarvon"
   },
   {
     "licence": "CC BY 4.0",
@@ -10088,13 +7946,6 @@
   },
   {
     "licence": "Public domain",
-    "artist": "Maull &amp; Polyblank",
-    "page": "File:George Everest - Maull & Polyblank.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGeorge_Everest_-_Maull_%26_Polyblank.jpg",
-    "key": "face-george-everest"
-  },
-  {
-    "licence": "Public domain",
     "artist": "Maria Wodzińska",
     "page": "File:Chopin, by Wodzinska.JPG",
     "source": "https://commons.wikimedia.org/wiki/File%3AChopin%2C_by_Wodzinska.JPG",
@@ -10185,20 +8036,6 @@
     "key": "face-rafa-benitez"
   },
   {
-    "licence": "CC BY-SA 3.0",
-    "artist": "Садовников Дмитрий",
-    "page": "File:Fabio Capello 2012.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AFabio_Capello_2012.jpg",
-    "key": "face-fabio-capello"
-  },
-  {
-    "licence": "Public domain",
-    "artist": "UnknownUnknown",
-    "page": "File:Puskas (1971).tif",
-    "source": "https://commons.wikimedia.org/wiki/File%3APuskas_%281971%29.tif",
-    "key": "face-ferenc-puskas"
-  },
-  {
     "licence": "CC BY-SA 4.0",
     "artist": "Bryan Berlin",
     "page": "File:Vinícius Júnior Brazil V Morocco 13 June 2026-207 (cropped).jpg",
@@ -10213,25 +8050,11 @@
     "key": "face-kai-havertz"
   },
   {
-    "licence": "CC BY-SA 3.0",
-    "artist": "Кирилл Венедиктов",
-    "page": "File:Clarence Seedorf 2021.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AClarence_Seedorf_2021.jpg",
-    "key": "face-clarence-seedorf"
-  },
-  {
     "licence": "CC BY-SA 4.0",
     "artist": "Sven Mandel",
     "page": "File:Kingsley Coman (2019) (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AKingsley_Coman_%282019%29_%28cropped%29.jpg",
     "key": "face-kingsley-coman"
-  },
-  {
-    "licence": "CC BY-SA 4.0",
-    "artist": "Superbass",
-    "page": "File:2018-06-18-Mario Basler-hart aber fair-9090.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3A2018-06-18-Mario_Basler-hart_aber_fair-9090.jpg",
-    "key": "face-mario-basler"
   },
   {
     "licence": "CC BY-SA 3.0",
@@ -10263,13 +8086,6 @@
   },
   {
     "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:August Horch 1906.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAugust_Horch_1906.jpg",
-    "key": "face-august-horch"
-  },
-  {
-    "licence": "Public domain",
     "artist": "DHSgov",
     "page": "File:Arnold Schwarzenegger 2025 (cropped).jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AArnold_Schwarzenegger_2025_%28cropped%29.jpg",
@@ -10288,13 +8104,6 @@
     "page": "File:Jennifer Lawrence, Cannes Film Festival 2025.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AJennifer_Lawrence%2C_Cannes_Film_Festival_2025.jpg",
     "key": "face-jennifer-lawrence"
-  },
-  {
-    "licence": "CC BY 4.0",
-    "artist": "Raph_PH",
-    "page": "File:Daniel Day-Lewis - BFI Southbank - Wednesday 15th October 2025.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ADaniel_Day-Lewis_-_BFI_Southbank_-_Wednesday_15th_October_2025.jpg",
-    "key": "face-daniel-day-lewis"
   },
   {
     "licence": "CC BY-SA 2.0",
@@ -10332,20 +8141,6 @@
     "key": "face-marlon-brando"
   },
   {
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Identite-MauriceJarre-1950-Sacem.png",
-    "source": "https://commons.wikimedia.org/wiki/File%3AIdentite-MauriceJarre-1950-Sacem.png",
-    "key": "face-maurice-jarre"
-  },
-  {
-    "licence": "CC BY-SA 4.0",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Nino Rota.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANino_Rota.jpg",
-    "key": "face-nino-rota"
-  },
-  {
     "licence": "CC BY-SA 4.0",
     "artist": "Bryan Berlin",
     "page": "File:Hugh Jackman Is This Thing On-68 (cropped).jpg",
@@ -10358,13 +8153,6 @@
     "page": "File:Synthetic Production of Penicillin TR1468.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ASynthetic_Production_of_Penicillin_TR1468.jpg",
     "key": "face-alexander-fleming"
-  },
-  {
-    "licence": "CC BY-SA 4.0",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Maiman with the first laser.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMaiman_with_the_first_laser.jpg",
-    "key": "face-theodore-maiman"
   },
   {
     "licence": "Attribution",
@@ -10402,32 +8190,11 @@
     "key": "face-gary-lineker"
   },
   {
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Stabile hurac 1926.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AStabile_hurac_1926.jpg",
-    "key": "face-guillermo-stabile"
-  },
-  {
     "licence": "CC BY 2.0",
     "artist": "Mohammed Al-Attar from Kuwait",
     "page": "File:Elham Al-Fedhala.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AElham_Al-Fedhala.jpg",
     "key": "face-elham-alfedhalah"
-  },
-  {
-    "licence": "CC BY 2.0",
-    "artist": "سباق المشاهدين",
-    "page": "File:Abdulemam Abdullah.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAbdulemam_Abdullah.jpg",
-    "key": "face-abdulemam-abdullah"
-  },
-  {
-    "licence": "CC BY 2.0",
-    "artist": "Ahmed Zayer",
-    "page": "File:Abdulrahman Al-Aqel.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAbdulrahman_Al-Aqel.jpg",
-    "key": "face-abd-al-rahman-al-aqel"
   },
   {
     "licence": "Public domain",
@@ -10449,13 +8216,6 @@
     "page": "File:Fakhreia Khameis, AlRawdatain TV - May 30, 2017.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AFakhreia_Khameis%2C_AlRawdatain_TV_-_May_30%2C_2017.jpg",
     "key": "face-fakhreia-khamis"
-  },
-  {
-    "licence": "CC BY 2.0",
-    "artist": "Jassim Al-Ostath",
-    "page": "File:Mashari Al-Ballam.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AMashari_Al-Ballam.jpg",
-    "key": "face-mashari-al-ballam"
   },
   {
     "licence": "Public domain",
@@ -10599,13 +8359,6 @@
   },
   {
     "licence": "Public domain",
-    "artist": "Unknown (Comitetul Olimpic si Sportiv Roman)",
-    "page": "File:Nadia Comăneci Prague1977.jpeg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ANadia_Com%C4%83neci_Prague1977.jpeg",
-    "key": "face-nadia-comaneci"
-  },
-  {
-    "licence": "Public domain",
     "artist": "LaPine Studios",
     "page": "File:Harry Houdini by LaPine Studios, 1915.png",
     "source": "https://commons.wikimedia.org/wiki/File%3AHarry_Houdini_by_LaPine_Studios%2C_1915.png",
@@ -10638,34 +8391,6 @@
     "page": "File:Liaquat Ali Khan.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ALiaquat_Ali_Khan.jpg",
     "key": "face-liaquat-ali-khan"
-  },
-  {
-    "licence": "CC BY-SA 3.0",
-    "artist": "Tomdog",
-    "page": "File:C.S. Lee at PaleyFest2010.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AC.S._Lee_at_PaleyFest2010.jpg",
-    "key": "face-c-s-lee"
-  },
-  {
-    "licence": "CC BY-SA 3.0",
-    "artist": "Photo by Glenn Francis",
-    "page": "File:Jodi Lyn O'Keefe.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AJodi_Lyn_O%27Keefe.jpg",
-    "key": "face-jodi-lyn-o-keefe"
-  },
-  {
-    "licence": "Public domain",
-    "artist": "Unknown authorUnknown author",
-    "page": "File:Yasunari Kawabata 1938.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AYasunari_Kawabata_1938.jpg",
-    "key": "face-yasunari-kawabata"
-  },
-  {
-    "licence": "CC BY-SA 2.0",
-    "artist": "Norio NAKAYAMA from saitama, japan",
-    "page": "File:Aeroflot Manchester United Trophy Tour in Tokyo (13047502155).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAeroflot_Manchester_United_Trophy_Tour_in_Tokyo_%2813047502155%29.jpg",
-    "key": "face-andy-cole"
   },
   {
     "licence": "Public domain",
@@ -10948,130 +8673,11 @@
     "source": "https://www.bing.com/images/search?q=Kerastase%20Elixir%20Ultime%20hair%20oil%20bottle"
   },
   {
-    "key": "t-beauty-portrait-lady",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Frederic Malle Portrait of a Lady bottle",
-    "source": "https://www.bing.com/images/search?q=Frederic%20Malle%20Portrait%20of%20a%20Lady%20bottle"
-  },
-  {
-    "key": "t-beauty-oud-satin",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Maison Francis Kurkdjian Oud Satin Mood bottle",
-    "source": "https://www.bing.com/images/search?q=Maison%20Francis%20Kurkdjian%20Oud%20Satin%20Mood%20bottle"
-  },
-  {
     "key": "t-beauty-layton",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Parfums de Marly Layton bottle",
     "source": "https://www.bing.com/images/search?q=Parfums%20de%20Marly%20Layton%20bottle"
-  },
-  {
-    "key": "t-beauty-silver-mountain",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Creed Silver Mountain Water bottle",
-    "source": "https://www.bing.com/images/search?q=Creed%20Silver%20Mountain%20Water%20bottle"
-  },
-  {
-    "key": "t-beauty-jicky",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Guerlain Jicky bottle",
-    "source": "https://www.bing.com/images/search?q=Guerlain%20Jicky%20bottle"
-  },
-  {
-    "key": "t-beauty-ombre-leather",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Tom Ford Ombre Leather bottle",
-    "source": "https://www.bing.com/images/search?q=Tom%20Ford%20Ombre%20Leather%20bottle"
-  },
-  {
-    "key": "t-beauty-naxos",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Xerjoff Naxos bottle",
-    "source": "https://www.bing.com/images/search?q=Xerjoff%20Naxos%20bottle"
-  },
-  {
-    "key": "t-beauty-side-effect",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Initio Side Effect bottle",
-    "source": "https://www.bing.com/images/search?q=Initio%20Side%20Effect%20bottle"
-  },
-  {
-    "key": "t-beauty-philosykos",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Diptyque Philosykos eau de toilette bottle",
-    "source": "https://www.bing.com/images/search?q=Diptyque%20Philosykos%20eau%20de%20toilette%20bottle"
-  },
-  {
-    "key": "t-beauty-jazz-club",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Maison Margiela Replica Jazz Club bottle",
-    "source": "https://www.bing.com/images/search?q=Maison%20Margiela%20Replica%20Jazz%20Club%20bottle"
-  },
-  {
-    "key": "t-beauty-kalemat",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Arabian Oud Kalemat perfume bottle",
-    "source": "https://www.bing.com/images/search?q=Arabian%20Oud%20Kalemat%20perfume%20bottle"
-  },
-  {
-    "key": "t-beauty-anais",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Cacharel Anais Anais bottle",
-    "source": "https://www.bing.com/images/search?q=Cacharel%20Anais%20Anais%20bottle"
-  },
-  {
-    "key": "t-beauty-dune",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Dior Dune perfume bottle",
-    "source": "https://www.bing.com/images/search?q=Dior%20Dune%20perfume%20bottle"
-  },
-  {
-    "key": "t-beauty-samsara",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Guerlain Samsara bottle",
-    "source": "https://www.bing.com/images/search?q=Guerlain%20Samsara%20bottle"
-  },
-  {
-    "key": "t-beauty-youth-dew",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Estee Lauder Youth Dew bottle",
-    "source": "https://www.bing.com/images/search?q=Estee%20Lauder%20Youth%20Dew%20bottle"
-  },
-  {
-    "key": "t-beauty-fahrenheit",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Dior Fahrenheit bottle",
-    "source": "https://www.bing.com/images/search?q=Dior%20Fahrenheit%20bottle"
-  },
-  {
-    "key": "t-beauty-tabu",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Dana Tabu perfume bottle vintage",
-    "source": "https://www.bing.com/images/search?q=Dana%20Tabu%20perfume%20bottle%20vintage"
-  },
-  {
-    "key": "t-beauty-encre-noire",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Lalique Encre Noire bottle",
-    "source": "https://www.bing.com/images/search?q=Lalique%20Encre%20Noire%20bottle"
   },
   {
     "key": "t-beauty-terre-hermes",
@@ -11289,132 +8895,6 @@
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Dior Bobby bag",
     "source": "https://www.bing.com/images/search?q=Dior%20Bobby%20bag"
-  },
-  {
-    "key": "t-fashion-fendi-first",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Fendi First bag",
-    "source": "https://www.bing.com/images/search?q=Fendi%20First%20bag"
-  },
-  {
-    "key": "t-fashion-gabrielle",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Chanel Gabrielle hobo bag",
-    "source": "https://www.bing.com/images/search?q=Chanel%20Gabrielle%20hobo%20bag"
-  },
-  {
-    "key": "t-fashion-pouch",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Bottega Veneta The Pouch clutch",
-    "source": "https://www.bing.com/images/search?q=Bottega%20Veneta%20The%20Pouch%20clutch"
-  },
-  {
-    "key": "t-fashion-hammock",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Loewe Hammock bag",
-    "source": "https://www.bing.com/images/search?q=Loewe%20Hammock%20bag"
-  },
-  {
-    "key": "t-fashion-celine-belt",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Celine Belt bag",
-    "source": "https://www.bing.com/images/search?q=Celine%20Belt%20bag"
-  },
-  {
-    "key": "t-fashion-alexa",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Mulberry Alexa satchel",
-    "source": "https://www.bing.com/images/search?q=Mulberry%20Alexa%20satchel"
-  },
-  {
-    "key": "t-fashion-paddington",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Chloe Paddington bag padlock",
-    "source": "https://www.bing.com/images/search?q=Chloe%20Paddington%20bag%20padlock"
-  },
-  {
-    "key": "t-fashion-hourglass",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Balenciaga Hourglass bag",
-    "source": "https://www.bing.com/images/search?q=Balenciaga%20Hourglass%20bag"
-  },
-  {
-    "key": "t-fashion-so-kate",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Christian Louboutin So Kate pump",
-    "source": "https://www.bing.com/images/search?q=Christian%20Louboutin%20So%20Kate%20pump"
-  },
-  {
-    "key": "t-fashion-belle-vivier",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Roger Vivier Belle Vivier buckle pump",
-    "source": "https://www.bing.com/images/search?q=Roger%20Vivier%20Belle%20Vivier%20buckle%20pump"
-  },
-  {
-    "key": "t-fashion-wild-thing",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Aquazzura Wild Thing fringe sandal",
-    "source": "https://www.bing.com/images/search?q=Aquazzura%20Wild%20Thing%20fringe%20sandal"
-  },
-  {
-    "key": "t-fashion-mcqueen",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Alexander McQueen oversized sneaker",
-    "source": "https://www.bing.com/images/search?q=Alexander%20McQueen%20oversized%20sneaker"
-  },
-  {
-    "key": "t-fashion-j12",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Chanel J12 ceramic watch",
-    "source": "https://www.bing.com/images/search?q=Chanel%20J12%20ceramic%20watch"
-  },
-  {
-    "key": "t-fashion-panthere",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Panthere de Cartier watch",
-    "source": "https://www.bing.com/images/search?q=Panthere%20de%20Cartier%20watch"
-  },
-  {
-    "key": "t-fashion-messika-move",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Messika Move ring diamond",
-    "source": "https://www.bing.com/images/search?q=Messika%20Move%20ring%20diamond"
-  },
-  {
-    "key": "t-fashion-quatre",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Boucheron Quatre ring",
-    "source": "https://www.bing.com/images/search?q=Boucheron%20Quatre%20ring"
-  },
-  {
-    "key": "t-fashion-josephine",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Chaumet Josephine tiara ring",
-    "source": "https://www.bing.com/images/search?q=Chaumet%20Josephine%20tiara%20ring"
-  },
-  {
-    "key": "t-fashion-hardwear",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Tiffany HardWear link bracelet",
-    "source": "https://www.bing.com/images/search?q=Tiffany%20HardWear%20link%20bracelet"
   },
   {
     "key": "beauty-phantom",
@@ -11718,25 +9198,11 @@
     "source": "https://www.bing.com/images/search?q=Guerlain%20Terracotta%20bronzing%20powder%20open"
   },
   {
-    "key": "beauty-bader",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Augustinus Bader The Cream jar",
-    "source": "https://www.bing.com/images/search?q=Augustinus%20Bader%20The%20Cream%20jar"
-  },
-  {
     "key": "beauty-protini",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Drunk Elephant Protini polypeptide cream",
     "source": "https://www.bing.com/images/search?q=Drunk%20Elephant%20Protini%20polypeptide%20cream"
-  },
-  {
-    "key": "beauty-watermelon",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Glow Recipe watermelon glow niacinamide dew drops",
-    "source": "https://www.bing.com/images/search?q=Glow%20Recipe%20watermelon%20glow%20niacinamide%20dew%20drops"
   },
   {
     "key": "beauty-laura-powder",
@@ -11793,27 +9259,6 @@
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Paco Rabanne Pure XS bottle",
     "source": "https://www.bing.com/images/search?q=Paco%20Rabanne%20Pure%20XS%20bottle"
-  },
-  {
-    "key": "beauty-arpege",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Lanvin Arpege perfume black ball bottle",
-    "source": "https://www.bing.com/images/search?q=Lanvin%20Arpege%20perfume%20black%20ball%20bottle"
-  },
-  {
-    "key": "beauty-paloma",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Paloma Picasso perfume bottle round",
-    "source": "https://www.bing.com/images/search?q=Paloma%20Picasso%20perfume%20bottle%20round"
-  },
-  {
-    "key": "beauty-giorgio",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Giorgio Beverly Hills perfume bottle",
-    "source": "https://www.bing.com/images/search?q=Giorgio%20Beverly%20Hills%20perfume%20bottle"
   },
   {
     "key": "beauty-obsession",
@@ -12145,48 +9590,6 @@
     "source": "https://www.bing.com/images/search?q=Van%20Cleef%20Arpels%20Frivole%20pendant"
   },
   {
-    "key": "fashion-knot",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Bottega Veneta Knot minaudiere clutch",
-    "source": "https://www.bing.com/images/search?q=Bottega%20Veneta%20Knot%20minaudiere%20clutch"
-  },
-  {
-    "key": "fashion-herbag",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Hermes Herbag Zip bag",
-    "source": "https://www.bing.com/images/search?q=Hermes%20Herbag%20Zip%20bag"
-  },
-  {
-    "key": "fashion-bamboo",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Gucci Bamboo 1947 bag",
-    "source": "https://www.bing.com/images/search?q=Gucci%20Bamboo%201947%20bag"
-  },
-  {
-    "key": "fashion-brillant",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Delvaux Brillant bag",
-    "source": "https://www.bing.com/images/search?q=Delvaux%20Brillant%20bag"
-  },
-  {
-    "key": "fashion-crash",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Cartier Crash watch",
-    "source": "https://www.bing.com/images/search?q=Cartier%20Crash%20watch"
-  },
-  {
-    "key": "fashion-leiber",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Judith Leiber crystal minaudiere",
-    "source": "https://www.bing.com/images/search?q=Judith%20Leiber%20crystal%20minaudiere"
-  },
-  {
     "key": "beauty-garnier-micellar",
     "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
     "artist": "غير مذكور",
@@ -12213,13 +9616,6 @@
     "artist": "غير مذكور",
     "page": "بحث صور Bing: Azzaro The Most Wanted bottle",
     "source": "https://www.bing.com/images/search?q=Azzaro%20The%20Most%20Wanted%20bottle"
-  },
-  {
-    "key": "beauty-glossier-you",
-    "licence": "غير مرخّصة — صورة منتج/علامة من الويب بقرار علي ١٩ سبتمبر ٢٠٢٦ (الحقوق على مسؤوليته)",
-    "artist": "غير مذكور",
-    "page": "بحث صور Bing: Glossier You perfume bottle",
-    "source": "https://www.bing.com/images/search?q=Glossier%20You%20perfume%20bottle"
   },
   {
     "key": "beauty-hydro-boost",
@@ -12544,13 +9940,6 @@
     "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
   },
   {
-    "key": "sop-benny",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "صورة الشخصيّة الرسميّة في موقع HBO",
-    "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
-  },
-  {
     "key": "sop-bobby",
     "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "HBO",
@@ -12572,32 +9961,11 @@
     "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
   },
   {
-    "key": "sop-feech",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "صورة الشخصيّة الرسميّة في موقع HBO",
-    "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
-  },
-  {
     "key": "sop-furio",
     "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "HBO",
     "page": "صورة الشخصيّة الرسميّة في موقع HBO",
     "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
-  },
-  {
-    "key": "sop-gloria",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "صورة الشخصيّة الرسميّة في موقع HBO",
-    "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
-  },
-  {
-    "key": "sop-hesh",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "بحث صور Bing: colliderimages.com",
-    "source": "https://www.bing.com/images/search?q=Sopranos"
   },
   {
     "key": "sop-janice",
@@ -12621,13 +9989,6 @@
     "source": "https://www.bing.com/images/search?q=Sopranos"
   },
   {
-    "key": "sop-littlecarmine",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "بحث صور Bing: srcdn.com",
-    "source": "https://www.bing.com/images/search?q=Sopranos"
-  },
-  {
     "key": "sop-livia",
     "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "HBO",
@@ -12643,13 +10004,6 @@
   },
   {
     "key": "sop-melfi",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "صورة الشخصيّة الرسميّة في موقع HBO",
-    "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
-  },
-  {
-    "key": "sop-patsy",
     "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "HBO",
     "page": "صورة الشخصيّة الرسميّة في موقع HBO",
@@ -12706,13 +10060,6 @@
   },
   {
     "key": "sop-tonyb",
-    "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "HBO",
-    "page": "صورة الشخصيّة الرسميّة في موقع HBO",
-    "source": "https://static.hbo.com/content/dam/hbodata/series/the-sopranos/character/"
-  },
-  {
-    "key": "sop-vito",
     "licence": "غير مرخّصة — لقطة شخصيّة من المسلسل من الويب، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "HBO",
     "page": "صورة الشخصيّة الرسميّة في موقع HBO",
@@ -13272,111 +10619,6 @@
     "source": "https://www.google.com/maps/@29.089977,48.078075,16z"
   },
   {
-    "key": "loc-sadu",
-    "licence": "خريطة Google Maps (بيانات الخريطة © Google) — كبقيّة «لوكيشن»",
-    "artist": "غير مذكور",
-    "page": "Google Maps tiles (lyrs=m, hl=ar) z18 حول 29.37471,47.96726 — مطابق لدبّوس قوقل «بيت السدو» (Photon 29.37469,47.96726)",
-    "source": "Google Maps tiles (lyrs=m, hl=ar) z18 حول 29.37471,47.96726 — مطابق لدبّوس قوقل «بيت السدو» (Photon 29.37469,47.96726)"
-  },
-  {
-    "key": "loc-dickson",
-    "licence": "خريطة Google Maps (بيانات الخريطة © Google) — كبقيّة «لوكيشن»",
-    "artist": "غير مذكور",
-    "page": "Google Maps tiles (lyrs=m, hl=ar) حول 29.38393,47.97794 (Photon/OSM، ومطابق لدبّوس قوقل «متحف بيت ديكسون»)",
-    "source": "Google Maps tiles (lyrs=m, hl=ar) حول 29.38393,47.97794 (Photon/OSM، ومطابق لدبّوس قوقل «متحف بيت ديكسون»)"
-  },
-  {
-    "key": "loc-badrhouse",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — بيت البدر",
-    "source": "https://www.google.com/maps/@29.374417,47.966878,17z"
-  },
-  {
-    "key": "loc-kfas",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — مؤسسة الكويت للتقدم العلمي",
-    "source": "https://www.google.com/maps/@29.377540,47.978920,17z"
-  },
-  {
-    "key": "loc-redcrescent",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — جمعية الهلال الأحمر الكويتي",
-    "source": "https://www.google.com/maps/@29.343104,47.947106,17z"
-  },
-  {
-    "key": "loc-saharagolf",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — منتجع صحارى للغولف",
-    "source": "https://www.google.com/maps/@29.260054,48.024159,16z"
-  },
-  {
-    "key": "loc-motorsport",
-    "licence": "خريطة Google Maps (بيانات الخريطة © Google) — كبقيّة «لوكيشن»",
-    "artist": "غير مذكور",
-    "page": "Google Maps tiles (lyrs=m, hl=ar) z13 حول 28.92395,48.13978 — مطابق لدبّوس قوقل «مدينة الكويت لرياضة المحركات» (Photon 2",
-    "source": "Google Maps tiles (lyrs=m, hl=ar) z13 حول 28.92395,48.13978 — مطابق لدبّوس قوقل «مدينة الكويت لرياضة المحركات» (Photon 28.92520,48.13974)"
-  },
-  {
-    "key": "loc-sahelclub",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — نادي الساحل الرياضي",
-    "source": "https://www.google.com/maps/@29.121365,48.118951,16z"
-  },
-  {
-    "key": "loc-burganclub",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — نادي برقان الرياضي",
-    "source": "https://www.google.com/maps/@29.072590,48.090587,16z"
-  },
-  {
-    "key": "loc-nasrclub",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — نادي النصر الرياضي",
-    "source": "https://www.google.com/maps/@29.270358,47.925222,16z"
-  },
-  {
-    "key": "loc-fahaheelcoop",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — جمعية الفحيحيل التعاونية",
-    "source": "https://www.google.com/maps/@29.086115,48.121273,16z"
-  },
-  {
-    "key": "loc-mangafcoop",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — جمعية المنقف التعاونية",
-    "source": "https://www.google.com/maps/@29.104385,48.125278,16z"
-  },
-  {
-    "key": "loc-ahmadicoop",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — جمعية الأحمدي التعاونية",
-    "source": "https://www.google.com/maps/@29.077733,48.082626,16z"
-  },
-  {
-    "key": "loc-jahracoop",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — جمعية الجهراء التعاونية",
-    "source": "https://www.google.com/maps/@29.348537,47.670996,16z"
-  },
-  {
-    "key": "loc-farwaniyacoop",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — جمعية الفروانية التعاونية",
-    "source": "https://www.google.com/maps/@29.279337,47.960153,16z"
-  },
-  {
     "key": "loc-winterwonderland",
     "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "Google Maps",
@@ -13452,111 +10694,6 @@
     "artist": "Google Maps",
     "page": "خرائط قوقل — أرابيلا",
     "source": "https://www.google.com/maps/@29.302943,48.087126,17z"
-  },
-  {
-    "key": "loc-rai",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — ري سنتر",
-    "source": "https://www.google.com/maps/@29.310414,47.947427,17z"
-  },
-  {
-    "key": "loc-watiya",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — سوق الوطية",
-    "source": "https://www.google.com/maps/@29.362229,47.962934,17z"
-  },
-  {
-    "key": "loc-joantower",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — برج الجون",
-    "source": "https://www.google.com/maps/@29.367695,47.967559,17z"
-  },
-  {
-    "key": "loc-joanresort",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — منتجع الجون",
-    "source": "https://www.google.com/maps/@28.880350,48.286334,16z"
-  },
-  {
-    "key": "loc-friendship",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — حديقة الصداقة والسلام",
-    "source": "https://www.google.com/maps/@29.351489,47.951072,16z"
-  },
-  {
-    "key": "loc-maritime",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — المتحف البحري",
-    "source": "https://www.google.com/maps/@29.384921,47.982592,17z"
-  },
-  {
-    "key": "loc-symphony",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — مجمّع سيمفوني ستايل",
-    "source": "https://www.google.com/maps/@29.346252,48.084858,17z"
-  },
-  {
-    "key": "loc-courtyard",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — فندق كورت يارد ماريوت",
-    "source": "https://www.google.com/maps/@29.377580,47.990664,17z"
-  },
-  {
-    "key": "loc-kct",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — كلية الكويت التقنية",
-    "source": "https://www.google.com/maps/@29.134332,48.116685,17z"
-  },
-  {
-    "key": "loc-sulaibikhatclub",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — نادي الصليبيخات الرياضي",
-    "source": "https://www.google.com/maps/@29.320778,47.826303,16z"
-  },
-  {
-    "key": "loc-cancer",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — مركز الكويت لمكافحة السرطان",
-    "source": "https://www.google.com/maps/@29.323242,47.907928,17z"
-  },
-  {
-    "key": "loc-gatemall",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — ذا قيت مول",
-    "source": "https://www.google.com/maps/@29.174672,48.097111,17z"
-  },
-  {
-    "key": "loc-khiranmall",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — الخيران مول",
-    "source": "https://www.google.com/maps/@28.673291,48.348225,16z"
-  },
-  {
-    "key": "loc-scienceclub",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — النادي العلمي الكويتي",
-    "source": "https://www.google.com/maps/@29.267415,48.002787,16z"
-  },
-  {
-    "key": "loc-salammall",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — السلام مول",
-    "source": "https://www.google.com/maps/@29.335856,48.062971,17z"
   },
   {
     "key": "loc-assima",
@@ -13713,116 +10850,11 @@
     "source": "https://www.google.com/maps/@29.381027,47.976559,17z"
   },
   {
-    "key": "loc-nationalworks",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — بيت الكويت للأعمال الوطنية",
-    "source": "https://www.google.com/maps/@29.353606,47.945540,17z"
-  },
-  {
     "key": "loc-bloodbank",
     "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
     "artist": "Google Maps",
     "page": "خرائط قوقل — بنك الدم المركزي",
     "source": "https://www.google.com/maps/@29.327360,48.030504,17z"
-  },
-  {
-    "key": "loc-holidayinn",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — فندق هوليداي إن السالمية",
-    "source": "https://www.google.com/maps/@29.346324,48.094035,17z"
-  },
-  {
-    "key": "loc-tareqrajab",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — متحف طارق رجب",
-    "source": "https://www.google.com/maps/@29.316956,48.047192,17z"
-  },
-  {
-    "key": "loc-mubarakiyaschool",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — المدرسة المباركية",
-    "source": "https://www.google.com/maps/@29.376350,47.973962,17z"
-  },
-  {
-    "key": "loc-giftedness",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — مركز صباح الأحمد للموهبة والإبداع",
-    "source": "https://www.google.com/maps/@29.352946,47.998963,17z"
-  },
-  {
-    "key": "loc-kcst",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — كلية الكويت للعلوم والتكنولوجيا",
-    "source": "https://www.google.com/maps/@29.324218,47.788213,16z"
-  },
-  {
-    "key": "loc-ahmadihospital",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — مستشفى الأحمدي",
-    "source": "https://www.google.com/maps/@29.090866,48.055759,16z"
-  },
-  {
-    "key": "loc-warehouse",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — ذا ويرهاوس مول",
-    "source": "https://www.google.com/maps/@29.084613,48.103737,17z"
-  },
-  {
-    "key": "loc-plazacinema",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — سينما بلازا",
-    "source": "https://www.google.com/maps/@29.344400,48.080804,17z"
-  },
-  {
-    "key": "loc-kuwaitgolf",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — نادي الكويت الدولي للغولف",
-    "source": "https://www.google.com/maps/@28.934603,48.117266,15z"
-  },
-  {
-    "key": "loc-fahaheelsea",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — نادي الفحيحيل البحري",
-    "source": "https://www.google.com/maps/@29.092049,48.140134,17z"
-  },
-  {
-    "key": "loc-samamall",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — سما مول",
-    "source": "https://www.google.com/maps/@29.169814,48.097360,17z"
-  },
-  {
-    "key": "loc-maseel",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — سوق المسيل",
-    "source": "https://www.google.com/maps/@29.371303,47.975834,17z"
-  },
-  {
-    "key": "loc-qurainhouse",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — بيت القرين (متحف شهداء القرين)",
-    "source": "https://www.google.com/maps/@29.196972,48.070535,17z"
-  },
-  {
-    "key": "loc-liwan",
-    "licence": "غير مرخّصة — لقطة من خرائط قوقل (نمط الخريطة) طُمس فيها اسم المكان ووُضع عليه دبّوس، على نهج قرار علي ١٩ سبتمبر ٢٠٢٦ في صور الويب (الحقوق على مسؤوليته)",
-    "artist": "Google Maps",
-    "page": "خرائط قوقل — الليوان مول",
-    "source": "https://www.google.com/maps/@29.174412,48.095539,17z"
   },
   {
     "key": "loc-shamiyacoop",
@@ -13867,13 +10899,6 @@
     "source": "https://www.google.com/maps/@29.328643,47.963065,16z"
   },
   {
-    "key": "animal-aardwolf",
-    "licence": "CC BY 4.0",
-    "artist": "Stefan Haag",
-    "page": "File:Aardwolf, Buffalo Springs National Park, Kenya 1 (cropped).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AAardwolf%2C_Buffalo_Springs_National_Park%2C_Kenya_1_(cropped).jpg"
-  },
-  {
     "key": "animal-anteater",
     "licence": "CC BY-SA 3.0",
     "artist": "Malene Thyssen",
@@ -13893,20 +10918,6 @@
     "artist": "LoKiLeCh",
     "page": "File:Axolotl ganz.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAxolotl_ganz.jpg"
-  },
-  {
-    "key": "animal-ayeaye",
-    "licence": "CC BY 2.0",
-    "artist": "nomis-simon",
-    "page": "File:Wild aye aye.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWild_aye_aye.jpg"
-  },
-  {
-    "key": "animal-babirusa",
-    "licence": "CC BY-SA 2.0 de",
-    "artist": "Masteraah at German Wikipedia",
-    "page": "File:Hirscheber1a.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHirscheber1a.jpg"
   },
   {
     "key": "animal-baboon",
@@ -13937,25 +10948,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AOceanogr%C3%A0fic_29102004.jpg"
   },
   {
-    "key": "animal-birdofparadise",
-    "licence": "CC BY-SA 4.0",
-    "artist": "JJ Harrison",
-    "page": "File:Wilson's Bird-of-Paradise 0A2A1913.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AWilson's_Bird-of-Paradise_0A2A1913.jpg"
-  },
-  {
     "key": "animal-bison",
     "licence": "Public domain",
     "artist": "Jack Dykinga",
     "page": "File:American bison k5680-1.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AAmerican_bison_k5680-1.jpg"
-  },
-  {
-    "key": "animal-blobfish",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Rachel Caauwe",
-    "page": "File:Two Psychrolutes marcidus.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ATwo_Psychrolutes_marcidus.jpg"
   },
   {
     "key": "animal-capybara",
@@ -13993,32 +10990,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AFennec_Fox_Vulpes_zerda.jpg"
   },
   {
-    "key": "animal-fossa",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Ran Kirlian",
-    "page": "File:Cryptoprocta Ferox.JPG",
-    "source": "https://commons.wikimedia.org/wiki/File%3ACryptoprocta_Ferox.JPG"
-  },
-  {
-    "key": "animal-gerenuk",
-    "licence": "CC BY 2.0",
-    "artist": "Laura Wolf",
-    "page": "File:San diego zoo group 3 DSC 0908 (35305473932).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASan_diego_zoo_group_3_DSC_0908_(35305473932).jpg"
-  },
-  {
     "key": "animal-gharial",
     "licence": "CC BY-SA 4.0",
     "artist": "Charles J. Sharp",
     "page": "File:Gharial (Gavialis gangeticus) male.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AGharial_(Gavialis_gangeticus)_male.jpg"
-  },
-  {
-    "key": "animal-goldensnub",
-    "licence": "CC BY-SA 2.0",
-    "artist": "Giovanni Mari",
-    "page": "File:Golden Snub-nosed Monkeys, Qinling Mountains - China.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AGolden_Snub-nosed_Monkeys%2C_Qinling_Mountains_-_China.jpg"
   },
   {
     "key": "animal-hammerhead",
@@ -14077,25 +11053,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AJaculus_jaculus.jpg"
   },
   {
-    "key": "animal-kakapo",
-    "licence": "CC BY 2.0",
-    "artist": "Department of Conservation",
-    "page": "File:Kakapo Sirocco 1.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AKakapo_Sirocco_1.jpg"
-  },
-  {
     "key": "animal-koala",
     "licence": "CC BY-SA 3.0",
     "artist": "Diliff",
     "page": "File:Koala climbing tree.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AKoala_climbing_tree.jpg"
-  },
-  {
-    "key": "animal-leafyseadragon",
-    "licence": "CC BY-SA 4.0",
-    "artist": "James Rosindell",
-    "page": "File:Leafy Seadragon on Kangaroo Island.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALeafy_Seadragon_on_Kangaroo_Island.jpg"
   },
   {
     "key": "animal-lemur",
@@ -14119,25 +11081,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AMandrill_Albert_September_2015_Zoo_Berlin_(2).jpg"
   },
   {
-    "key": "animal-manedwolf",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Jonathan Wilkins",
-    "page": "File:Lobo Guará andando.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ALobo_Guar%C3%A1_andando.jpg"
-  },
-  {
     "key": "animal-meerkat",
     "licence": "CC BY-SA 4.0",
     "artist": "Charles J. Sharp",
     "page": "File:Meerkat (Suricata suricatta) Tswalu.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AMeerkat_(Suricata_suricatta)_Tswalu.jpg"
-  },
-  {
-    "key": "animal-okapi",
-    "licence": "CC BY 2.0",
-    "artist": "Daniel Jolivet",
-    "page": "File:Saint-Aignan (Loir-et-Cher). Okapi.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASaint-Aignan_(Loir-et-Cher)._Okapi.jpg"
   },
   {
     "key": "animal-orca",
@@ -14168,20 +11116,6 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AHystrix_cristata_qtl1.jpg"
   },
   {
-    "key": "animal-proboscis",
-    "licence": "CC BY-SA 2.0",
-    "artist": "David Dennis",
-    "page": "File:Proboscis Monkey in Borneo.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AProboscis_Monkey_in_Borneo.jpg"
-  },
-  {
-    "key": "animal-pygmyhippo",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Bardrock",
-    "page": "File:Hexaprotodon liberiensis in Edinburgh Zoo.JPG",
-    "source": "https://commons.wikimedia.org/wiki/File%3AHexaprotodon_liberiensis_in_Edinburgh_Zoo.JPG"
-  },
-  {
     "key": "animal-quokka",
     "licence": "CC BY-SA 4.0",
     "artist": "Christophe95",
@@ -14203,39 +11137,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3ARed_Panda%2C_Gentle_Tree-Dweller_of_the_Himalayas.jpg"
   },
   {
-    "key": "animal-saiga",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Andrey Giljov",
-    "page": "File:Saiga antelope at the Stepnoi Sanctuary.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASaiga_antelope_at_the_Stepnoi_Sanctuary.jpg"
-  },
-  {
-    "key": "animal-sandcat",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Payman sazesh",
-    "page": "File:Persian sand CAT.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3APersian_sand_CAT.jpg"
-  },
-  {
-    "key": "animal-scarletibis",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Rafa Esteve",
-    "page": "File:Oceanografic Scarlet Ibis 02.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AOceanografic_Scarlet_Ibis_02.jpg"
-  },
-  {
     "key": "animal-secretarybird",
     "licence": "CC BY-SA 4.0",
     "artist": "Sumeet Moghe",
     "page": "File:Secretary bird Mara for WC.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3ASecretary_bird_Mara_for_WC.jpg"
-  },
-  {
-    "key": "animal-shoebill",
-    "licence": "CC BY 2.0",
-    "artist": "Bob Owen",
-    "page": "File:Balaeniceps rex -Ueno Zoo, Tokyo, Japan-8a.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ABalaeniceps_rex_-Ueno_Zoo%2C_Tokyo%2C_Japan-8a.jpg"
   },
   {
     "key": "animal-sloth",
@@ -14259,25 +11165,11 @@
     "source": "https://commons.wikimedia.org/wiki/File%3AIrbis4.JPG"
   },
   {
-    "key": "animal-starnosedmole",
-    "licence": "Public domain",
-    "artist": "US National Parks Service",
-    "page": "File:Condylura.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ACondylura.jpg"
-  },
-  {
     "key": "animal-stork",
     "licence": "CC BY-SA 4.0",
     "artist": "Charles J. Sharp",
     "page": "File:White stork (Ciconia ciconia) Białowieza.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AWhite_stork_(Ciconia_ciconia)_Bia%C5%82owieza.jpg"
-  },
-  {
-    "key": "animal-sunbear",
-    "licence": "CC BY-SA 4.0",
-    "artist": "Rushenb",
-    "page": "File:Sun-bear.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3ASun-bear.jpg"
   },
   {
     "key": "animal-tapir",
@@ -14292,13 +11184,6 @@
     "artist": "Charles J. Sharp",
     "page": "File:Philippine tarsier (Carlito syrichta fraterculus) Bohol.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3APhilippine_tarsier_(Carlito_syrichta_fraterculus)_Bohol.jpg"
-  },
-  {
-    "key": "animal-thornydevil",
-    "licence": "CC BY-SA 3.0",
-    "artist": "Bäras (talk · contribs)",
-    "page": "File:Thornydevil.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File%3AThornydevil.jpg"
   },
   {
     "key": "animal-toucan",
@@ -14362,62 +11247,6 @@
     "artist": "U.S. National Oceanic and Atmospheric Administration",
     "page": "File:Mola mola.jpg",
     "source": "https://commons.wikimedia.org/wiki/File%3AMola_mola.jpg"
-  },
-  {
-    "key": "logo-daihatsu",
-    "licence": "Public domain",
-    "artist": "Daihatsu Motor Co., Ltd.",
-    "page": "File:Daihatsu symbol.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Daihatsu_symbol.svg"
-  },
-  {
-    "key": "logo-mclaren",
-    "licence": "Public domain",
-    "artist": "Ved havet",
-    "page": "File:McLaren Speedmark.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:McLaren_Speedmark.svg"
-  },
-  {
-    "key": "logo-paralympics",
-    "licence": "Public domain",
-    "artist": "International Paralympic Committee",
-    "page": "File:Paralympic flag (2019).svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Paralympic_flag_(2019).svg"
-  },
-  {
-    "key": "logo-safari",
-    "licence": "CC BY 4.0",
-    "artist": "Tristan Edwards",
-    "page": "File:Safari-icon-1024.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Safari-icon-1024.png"
-  },
-  {
-    "key": "logo-suzuki",
-    "licence": "Public domain",
-    "artist": "Suzuki Motor Corporation",
-    "page": "File:Suzuki Motor Corporation logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Motor_Corporation_logo.svg"
-  },
-  {
-    "key": "logo-vodafone",
-    "licence": "Public domain",
-    "artist": "Vodafone Group",
-    "page": "File:Vodafone logo 2017.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Vodafone_logo_2017.svg"
-  },
-  {
-    "key": "logo-motorola",
-    "licence": "Public domain",
-    "artist": "Motorola Mobility llc",
-    "page": "File:Motorola logo 2018.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Motorola_logo_2018.png"
-  },
-  {
-    "key": "logo-hondawing",
-    "licence": "Public domain",
-    "artist": "Honda Motor Co., Ltd.",
-    "page": "File:Honda Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Honda_Logo.svg"
   },
   {
     "key": "logo-gphotos",
@@ -14756,88 +11585,11 @@
     "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyrgyzstan.svg"
   },
   {
-    "key": "flag-tj",
-    "licence": "Public domain",
-    "artist": "Unknown author Unknown author",
-    "page": "File:Flag of Tajikistan.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tajikistan.svg"
-  },
-  {
-    "key": "flag-la",
-    "licence": "Public domain",
-    "artist": "SKopp",
-    "page": "File:Flag of Laos.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Laos.svg"
-  },
-  {
-    "key": "flag-tl",
-    "licence": "Public domain",
-    "artist": "See File history , below, for details.",
-    "page": "File:Flag of East Timor.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg"
-  },
-  {
-    "key": "flag-fj",
-    "licence": "Public domain",
-    "artist": "Tessa Mackenzie",
-    "page": "File:Flag of Fiji.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg"
-  },
-  {
-    "key": "flag-ws",
-    "licence": "Public domain",
-    "artist": "Original: Malietoa Tanumafili II and Tupua Tamasese Meaʻole Vector: See the file history below for details.",
-    "page": "File:Flag of Samoa.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Samoa.svg"
-  },
-  {
-    "key": "flag-to",
-    "licence": "Public domain",
-    "artist": "Uelingatoni Ngu Tupoumalohi",
-    "page": "File:Flag of Tonga.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tonga.svg"
-  },
-  {
-    "key": "flag-fm",
-    "licence": "Public domain",
-    "artist": "",
-    "page": "File:Flag of the Federated States of Micronesia.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg"
-  },
-  {
-    "key": "flag-bj",
-    "licence": "Public domain",
-    "artist": "Drawn by User:SKopp , rewritten by User:Gabbe",
-    "page": "File:Flag of Benin.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg"
-  },
-  {
-    "key": "flag-tg",
-    "licence": "Public domain",
-    "artist": "See File history below for details.",
-    "page": "File:Flag of Togo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Togo.svg"
-  },
-  {
     "key": "flag-bf",
     "licence": "Public domain",
     "artist": "Drawn by SKopp , rewritten by Gabbe and Андрей Перцев",
     "page": "File:Flag of Burkina Faso.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg"
-  },
-  {
-    "key": "flag-gq",
-    "licence": "Public domain",
-    "artist": "See File history below for details.",
-    "page": "File:Flag of Equatorial Guinea.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg"
-  },
-  {
-    "key": "flag-cv",
-    "licence": "Public domain",
-    "artist": "Original: Pedro Gregório Vector: SKopp",
-    "page": "File:Flag of Cape Verde (3-2).svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_(3-2).svg"
   },
   {
     "key": "beauty-sky-high",

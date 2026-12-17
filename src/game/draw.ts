@@ -1,5 +1,5 @@
 import type { Level, Question } from './types'
-import { BOARD_LEVELS } from './levels'
+import { LEVELS } from './levels'
 import { familiesOf, hiddenCategories, poolByCatLevel, poolByLevels, poolDerby } from './bank'
 import { isCharadesCategory } from './charades'
 
@@ -13,7 +13,6 @@ export function shuffle<T>(arr: T[]): T[] {
 }
 
 /* صفوف اللوح من موضعها الواحد — انظر `levels.ts`. */
-const LEVELS = BOARD_LEVELS
 
 /**
  * قيود السحب — صنفان لا صنف واحد (٧ سبتمبر ٢٠٢٦):
@@ -100,7 +99,7 @@ function fallback(category: string | null, level: Level, g: DrawGuards): Questio
   const q =
     inCategory ??
     pickFrom(poolByLevels([level]).filter(sayable), g) ??
-    pickFrom(poolByLevels(LEVELS).filter(sayable), g)
+    pickFrom(poolByLevels([...LEVELS]).filter(sayable), g)
   if (!q) throw new Error('بنك الأسئلة فارغ')
   return q
 }

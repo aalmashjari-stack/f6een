@@ -1,13 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
- * صفوفُ القاعدة تصل بمستوياتها كلّها — **وصفُّ اللوح الرابع ليس استثناءً**.
+ * صفوفُ القاعدة تصل بمستوياتها كلّها.
  *
- * كان `toQuestion` يرشّح بقائمة مستوياتٍ مكتوبةٍ بيدها على ثلاثة. فلمّا دخل
- * «تعجيزي» في ٩ سبتمبر ٢٠٢٦ صار كلُّ صفٍّ تعجيزيٍّ يُطرح هنا صامتاً — وفي
- * وضع `db` القاعدةُ هي البنك كلُّه، فخلا الصفُّ الرابع من كلّ تصنيف،
- * و`playableCategories` تشترط الصفوف الأربعة فرجعت فارغة: **لا فئة تظهر في
- * الإعداد**، لا في الموقع ولا في التطبيق (بلاغ علي في اليوم نفسه).
+ * كان `toQuestion` يرشّح بقائمة مستوياتٍ مكتوبةٍ بيدها، فلمّا زاد مستوىً في ٩
+ * سبتمبر ٢٠٢٦ طُرحت صفوفُه هنا صامتاً، وفي وضع `db` القاعدةُ هي البنك كلُّه
+ * — فرجعت `playableCategories` فارغة: **لا فئة تظهر في الإعداد** (بلاغ علي).
  *
  * فالفحص يقيس ما يراه اللاعب: تصنيفٌ كامل الصفوف يأتي من القاعدة، فيجب أن
  * يظهر في `playableCategories` — والصفُّ الفاسد وحده يُطرح.
@@ -42,7 +40,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 
 const { syncOverlay } = await import('./questionOverlay')
 const { playableCategories, poolByCatLevel, allQuestions } = await import('../game/bank')
-const { BOARD_LEVELS } = await import('../game/levels')
+const { LEVELS } = await import('../game/levels')
 
 /* تصنيفٌ مشحون: في وضع `db` لا يُقرأ من الملفّ شيء، فصفوفُه هنا من القاعدة
    وحدها — وهو في `allCategories` فيصحّ قياسُ `playableCategories` عليه. */
@@ -50,7 +48,7 @@ const CAT = 'الكويت'
 
 /** بنكٌ كاملُ الصفوف لتصنيفٍ واحد — سؤالان في كلّ صفّ. */
 function fullRows() {
-  return BOARD_LEVELS.flatMap((level, i) =>
+  return LEVELS.flatMap((level, i) =>
     [0, 1].map((n) => ({
       question_id: `DB${i}${n}`,
       category: CAT,
@@ -75,14 +73,14 @@ describe('طبقة الأسئلة من القاعدة', () => {
     rows.push(...fullRows())
     await syncOverlay()
 
-    for (const level of BOARD_LEVELS) {
+    for (const level of LEVELS) {
       expect(poolByCatLevel(CAT, level).length, `الصفّ «${level}» فارغ`).toBeGreaterThan(0)
     }
     expect(playableCategories()).toContain(CAT)
   })
 
   it('التصنيف ينقصه صفٌّ فلا يدخل الاختيار — والباقي يبقى', async () => {
-    const short = BOARD_LEVELS[BOARD_LEVELS.length - 1]
+    const short = LEVELS[LEVELS.length - 1]
     rows.push(...fullRows().filter((r) => r.level !== short))
     await syncOverlay()
 
@@ -110,7 +108,7 @@ describe('طبقة الأسئلة من القاعدة', () => {
     rows.push(...fullRows(), {
       question_id: '',
       category: CAT,
-      level: BOARD_LEVELS[0],
+      level: LEVELS[0],
       topic: null,
       question: '',
       answer: '',

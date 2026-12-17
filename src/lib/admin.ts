@@ -351,7 +351,7 @@ const ERRORS: Record<string, string> = {
   bad_status: 'حالة غير معروفة',
   empty_question: 'السؤال والإجابة لا يكونان فارغين',
   no_category: 'اختر تصنيفاً',
-  bad_level: 'المستوى: سهل أو متوسط أو صعب أو تعجيزي',
+  bad_level: 'المستوى: سهل أو متوسط أو صعب',
   no_such_question: 'لا تعديل محفوظاً لهذا السؤال',
   name_too_short: 'الاسم حرفان فأكثر',
   category_exists: 'هذه الفئة موجودة',
@@ -794,8 +794,6 @@ export interface DraftBatch {
   easy: number
   medium: number
   hard: number
-  /** «تعجيزي» — رابعُ الصفوف منذ ٩ سبتمبر ٢٠٢٦. قد يغيب: قاعدةٌ لم تُرقَّ. */
-  taajizi?: number
   /** ما لم يُبتّ فيه بعدُ، وما استُبعد منه — يظهران معاً فيُعرف ما سيُعتمد. */
   pending?: number
   rejected?: number
