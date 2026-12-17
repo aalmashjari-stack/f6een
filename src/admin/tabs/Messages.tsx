@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { stamp } from '../../lib/date'
-import { type AdminMessage, fetchMessages, setMessageStatus } from '../../lib/messages'
+import { type AdminMessage, deleteMessage, fetchMessages, setMessageStatus } from '../../lib/messages'
 
 /**
  * صندوق «تواصل معنا». الحالة ثلاث: جديدة · مقروءة · منتهية — والانتقال
@@ -9,6 +9,7 @@ import { type AdminMessage, fetchMessages, setMessageStatus } from '../../lib/me
 export function Messages() {
   const [rows, setRows] = useState<AdminMessage[] | null>(null)
   const [err, setErr] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState<string | null>(null)
 
   const load = useCallback(() => {
     fetchMessages()
@@ -26,6 +27,21 @@ export function Messages() {
       await setMessageStatus(m.id, status)
     } catch {
       load()
+    }
+  }
+
+  async function remove(m: AdminMessage) {
+    const head = m.body.length > 80 ? m.body.slice(0, 80) + '…' : m.body
+    if (!window.confirm(`مسحُ رسالة ${m.email} نهائيّاً؟\n«${head}»`)) return
+    /* لا تفاؤل هنا: الصفّ لا يختفي حتى تؤكّد القاعدة، فالمسح بلا رجعة. */
+    setDeleting(m.id)
+    try {
+      await deleteMessage(m.id)
+      setRows((r) => r && r.filter((x) => x.id !== m.id))
+    } catch {
+      window.alert('تعذّر مسح الرسالة. جرّب مرّة ثانية.')
+    } finally {
+      setDeleting(null)
     }
   }
 
@@ -78,6 +94,9 @@ export function Messages() {
                     <a className="a-btn" href={`mailto:${encodeURIComponent(m.email)}`}>
                       ردّ
                     </a>
+                    <button className="a-btn danger" disabled={deleting === m.id} onClick={() => remove(m)}>
+                      مسح
+                    </button>
                   </div>
                 </td>
               </tr>

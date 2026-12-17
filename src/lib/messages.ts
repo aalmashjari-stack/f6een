@@ -44,3 +44,9 @@ export async function setMessageStatus(id: string, status: AdminMessage['status'
   })
   if (error) throw error
 }
+
+/** حذفٌ نهائيّ — للمدير العامّ وحده، والحراسة في القاعدة. */
+export async function deleteMessage(id: string): Promise<void> {
+  const { error } = await supabase.rpc('admin_delete_message', { p_id: id })
+  if (error) throw error
+}
