@@ -46,3 +46,11 @@ export function answerFaceSrc(q: Question): string | null {
   const key = q.answerImage
   return key ? (isImageUrl(key) ? key : shippedImage(key)) : null
 }
+
+/** صورةُ إجابةٍ **كبيرة** كاملةٌ بلا قصّ بدل الوجه الدائريّ (طلب علي ١٨ ديسمبر
+    ٢٠٢٦: «الصورة تكون بالجواب كبيرة»). يقولها اسمُ الملفّ — يبدأ بـ`big-` — لا
+    قائمةُ فئات: الوجوه القديمة مقصوصةٌ صغيرة تتبكسل لو كُبّرت، ودفعةٌ قادمة
+    تختار الشكل باسم صورها. */
+export function isBigAnswerPic(src: string): boolean {
+  return /(^|\/)big-[^/]*$/.test(src)
+}

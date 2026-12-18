@@ -5,7 +5,7 @@ import type { Action } from '../game/reducer'
 import { ScoreBar } from '../components/ScoreBar'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
-import { answerFaceSrc } from '../components/AnswerFace'
+import { answerFaceSrc, isBigAnswerPic } from '../components/AnswerFace'
 import { celebSrc } from '../game/celebs'
 import { isCharadeKind, isCharadesCategory } from '../game/charades'
 import { shippedImage } from '../game/shippedImage'
@@ -63,17 +63,30 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
      دائرةٌ رسمها على لقطة): بجانب الاسم وحده كان بقطر سطرٍ واحد. وسؤالُ
      الصورة والتمثيل لهما صورتهما فلا وجه. */
   const face = !q.image && !charade ? answerFaceSrc(q) : null
+  const big = face !== null && isBigAnswerPic(face)
 
   return (
-    <div className="screen">
+    <div className={'screen' + (big ? ' screen--big' : '')}>
       <ScoreBar
         onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })}
         teams={state.teams}
         turnTeam={owner}
       />
 
-      <div className={'rv-card' + (face ? ' rv-card--face' : '')}>
-        {face && (
+      {big && (
+        <div className="rv-big">
+          <img
+            src={face}
+            alt=""
+            onError={(e) => {
+              e.currentTarget.style.display = 'none'
+            }}
+          />
+        </div>
+      )}
+
+      <div className={'rv-card' + (face && !big ? ' rv-card--face' : '')}>
+        {face && !big && (
           <img
             className="rv-face rv-face-side"
             src={face}
