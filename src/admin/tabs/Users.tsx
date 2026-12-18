@@ -1,36 +1,43 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { day } from '../../lib/date'
 import { type AdminUser, setAdminRole, listUsers, setBalance } from '../../lib/admin'
 import { useLoad, wholeNumber } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 
 export function Users({ onChanged, me }: { onChanged: () => void; me: string }) {
   const { data, err, reload } = useLoad<AdminUser[]>(listUsers)
-  const [q, setQ] = useState('')
-
-  const rows = useMemo(() => {
-    if (!data) return null
-    const needle = q.trim().toLowerCase()
-    if (!needle) return data
-    return data.filter((u) =>
-      [u.email, u.name, u.phone].some((v) => (v ?? '').toLowerCase().includes(needle)),
-    )
-  }, [data, q])
+  const f = useFilter(data, {
+    views: [
+      { id: 'played', label: 'لعبوا', test: (u) => u.games > 0 },
+      { id: 'idle', label: 'لم يلعبوا', test: (u) => u.games === 0 },
+      { id: 'balance', label: 'عندهم رصيد', test: (u) => (u.balance ?? 0) > 0 },
+      { id: 'team', label: 'الإدارة', test: (u) => u.role !== null },
+    ],
+    text: (u) => [u.email, u.name, u.phone],
+    placeholder: 'بحث ببريد أو اسم أو هاتف',
+    sorts: [
+      {
+        id: 'new',
+        label: 'الأحدث انضماماً',
+        by: (a, b) => Date.parse(b.joined_at) - Date.parse(a.joined_at),
+      },
+      { id: 'games', label: 'الأكثر لعباً', by: (a, b) => b.games - a.games },
+      {
+        id: 'last',
+        label: 'آخر من لعب',
+        by: (a, b) => Date.parse(b.last_game ?? '1970-01-01') - Date.parse(a.last_game ?? '1970-01-01'),
+      },
+      { id: 'balance', label: 'الأعلى رصيداً', by: (a, b) => (b.balance ?? 0) - (a.balance ?? 0) },
+    ],
+  })
 
   if (err) return <p className="a-err">{err}</p>
-  if (!rows) return <p className="a-note">…</p>
+  if (!data) return <p className="a-note">…</p>
 
   return (
     <>
-      <div className="a-bar">
-        <input
-          className="a-in"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="بحث ببريد أو اسم أو هاتف"
-        />
-        <span className="muted num">{rows.length}</span>
-      </div>
-
+      <FilterBar f={f} />
       <div className="a-card a-scroll">
         <table className="a-tbl">
           <thead>
@@ -48,7 +55,7 @@ export function Users({ onChanged, me }: { onChanged: () => void; me: string }) 
             </tr>
           </thead>
           <tbody>
-            {rows.map((u) => (
+            {f.shown.map((u) => (
               <UserRow
                 key={u.id}
                 user={u}
