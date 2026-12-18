@@ -10,6 +10,8 @@ import {
 } from '../../lib/admin'
 import { listArt, deleteArt, uploadNamedArt, type ArtFile } from '../../lib/uploads'
 import { useLoad } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 import uploadsCss from './Uploads.css?inline'
 
 /**
@@ -59,6 +61,25 @@ export function Uploads() {
     }
     return m
   }, [edits, cats, drafts])
+
+  const withUse = useMemo(
+    () => files?.map((f) => ({ f, by: users.get(f.url) ?? [] })) ?? null,
+    [files, users],
+  )
+  const filter = useFilter(withUse, {
+    views: [
+      { id: 'orphan', label: 'بلا استعمال', test: (x) => x.by.length === 0 },
+      { id: 'questions', label: 'صور أسئلة', test: (x) => x.f.path.startsWith('questions/') },
+      { id: 'categories', label: 'صور فئات', test: (x) => x.f.path.startsWith('categories/') },
+    ],
+    text: (x) => [x.f.path, ...x.by],
+    placeholder: 'بحث باسم الملفّ أو مستعمِله',
+    sorts: [
+      { id: 'folder', label: 'حسب المجلّد' },
+      { id: 'new', label: 'الأحدث', by: (a, b) => b.f.createdAt.localeCompare(a.f.createdAt) },
+      { id: 'size', label: 'الأكبر حجماً', by: (a, b) => b.f.bytes - a.f.bytes },
+    ],
+  })
 
   async function uploadAll(picked: File[]) {
     setMsg(null)
@@ -130,6 +151,7 @@ export function Uploads() {
         />
       </label>
       {msg && <p className={msg.ok ? 'a-ok' : 'a-err'}>{msg.text}</p>}
+      <FilterBar f={filter} />
       <div className="a-scroll">
         <table className="a-tbl">
           <thead>
@@ -143,8 +165,7 @@ export function Uploads() {
             </tr>
           </thead>
           <tbody>
-            {files.map((f) => {
-              const by = users.get(f.url) ?? []
+            {filter.shown.map(({ f, by }) => {
               return (
                 <tr key={f.path}>
                   <td>

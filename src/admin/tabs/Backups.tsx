@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fetchBackups, type BackupRun } from '../../lib/admin'
 import { stamp } from '../../lib/date'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 
 /**
  * لسان «النسخ الاحتياطي» — طلب علي ٩ أكتوبر ٢٠٢٦.
@@ -30,6 +32,13 @@ export function Backups() {
   const [runs, setRuns] = useState<BackupRun[] | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+
+  const f = useFilter(runs, {
+    views: [
+      { id: 'ok', label: 'ناجحة', test: (r) => r.ok },
+      { id: 'bad', label: 'فشلت', test: (r) => !r.ok },
+    ],
+  })
 
   const load = useCallback(() => {
     setLoading(true)
@@ -81,6 +90,7 @@ export function Backups() {
         </div>
       )}
 
+      {runs.length > 0 && <FilterBar f={f} />}
       {runs.length === 0 ? (
         <p className="a-note">لم يُسجَّل تشغيلٌ بعد — أوّل سطر بعد نسخة الأحد الساعة 3 فجراً.</p>
       ) : (
@@ -98,7 +108,7 @@ export function Backups() {
               </tr>
             </thead>
             <tbody>
-              {runs.map((r) => (
+              {f.shown.map((r) => (
                 <tr key={r.id}>
                   <td className="num">{stamp(r.at)}</td>
                   <td>
