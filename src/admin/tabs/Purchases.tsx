@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { stamp } from '../../lib/date'
 import { type AdminPurchase, listPurchases, sendReceipt, settlePurchase } from '../../lib/admin'
 import { useLoad } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 
 /**
  * المشتريات على الموقع (ماي فاتورة) — طلب علي ٢٦ نوفمبر ٢٠٢٦.
@@ -20,8 +22,29 @@ function label(p: AdminPurchase): [string, string] {
   return Date.now() - Date.parse(p.created_at) > EXPIRY_MS ? ['لم يكتمل', 'abandoned'] : ['معلّق', 'open']
 }
 
+/** الوقت المعروض، وعليه الترتيب: لحظةُ الدفع، وإلّا لحظةُ فتح الفاتورة. */
+const when = (p: AdminPurchase) => p.paid_at ?? p.created_at
+const receipt = (p: AdminPurchase) => `F6-${String(p.receipt_no).padStart(6, '0')}`
+
 export function Purchases() {
-  const { data, err, reload } = useLoad<AdminPurchase[]>(() => listPurchases(300))
+  /* ألفٌ هو سقف القاعدة: الفلترة على ما وصل، فما لم يُجلب يغيب بلا أثر. */
+  const { data, err, reload } = useLoad<AdminPurchase[]>(() => listPurchases(1000))
+  const f = useFilter(data, {
+    views: [
+      ...['مدفوع', 'معلّق', 'لم يكتمل', 'ملغى'].map((t) => ({
+        id: t,
+        label: t,
+        test: (p: AdminPurchase) => label(p)[0] === t,
+      })),
+      { id: 'unsent', label: 'بلا إيصال', test: (p) => p.status === 'paid' && !p.receipt_sent_at },
+    ],
+    text: (p) => [p.email, p.invoice_id, p.receipt_no === null ? null : receipt(p)],
+    placeholder: 'بحث ببريد أو فاتورة أو إيصال',
+    sorts: [
+      { id: 'new', label: 'الأحدث', by: (a, b) => Date.parse(when(b)) - Date.parse(when(a)) },
+      { id: 'amount', label: 'الأعلى مبلغاً', by: (a, b) => Number(b.amount) - Number(a.amount) },
+    ],
+  })
   const [busy, setBusy] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
 
@@ -92,6 +115,7 @@ export function Purchases() {
           <span>لعبة مُباعة</span>
         </div>
       </div>
+      <FilterBar f={f} />
       {note && <p className="a-note">{note}</p>}
       <div className="a-card a-scroll">
         <table className="a-tbl">
@@ -108,11 +132,11 @@ export function Purchases() {
             </tr>
           </thead>
           <tbody>
-            {data.map((p) => {
+            {f.shown.map((p) => {
               const [text, cls] = label(p)
               return (
                 <tr key={p.id}>
-                  <td className="num">{stamp(p.paid_at ?? p.created_at)}</td>
+                  <td className="num">{stamp(when(p))}</td>
                   <td className="ltr">{p.email ?? '—'}</td>
                   <td>
                     <span className="num">{p.games}</span>{' '}
@@ -128,7 +152,7 @@ export function Purchases() {
                       <span className="muted">—</span>
                     ) : p.receipt_sent_at ? (
                       <span className="tag finished" title={stamp(p.receipt_sent_at)}>
-                        F6-{String(p.receipt_no).padStart(6, '0')}
+                        {receipt(p)}
                       </span>
                     ) : (
                       <button

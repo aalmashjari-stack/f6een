@@ -3,6 +3,8 @@ import { stamp } from '../../lib/date'
 import { supabase } from '../../lib/supabase'
 import { isNativeApp } from '../../lib/platform'
 import { useLoad } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 
 /**
  * لسان «الإشعارات» — إعلانٌ من المدير العامّ إلى كلّ من فعّل الإشعارات في
@@ -81,6 +83,15 @@ export function Push() {
     }
   }
 
+  const f = useFilter(data?.log, {
+    views: [
+      { id: 'ok', label: 'وصل كلّه', test: (l) => l.failed === 0 },
+      { id: 'failed', label: 'فيه تعذّر', test: (l) => l.failed > 0 },
+    ],
+    text: (l) => [l.title, l.body],
+    placeholder: 'بحث في العنوان أو النصّ',
+  })
+
   const ready = title.trim() && body.trim() && title.trim().length <= 120 && body.trim().length <= 500
 
   return (
@@ -133,6 +144,7 @@ export function Push() {
       </form>
 
       {data && data.log.length === 0 && <p className="a-note">لم يُرسل إعلانٌ بعد.</p>}
+      {data && data.log.length > 0 && <FilterBar f={f} />}
       {data && data.log.length > 0 && (
         <div className="a-card a-scroll">
           <table className="a-tbl">
@@ -146,7 +158,7 @@ export function Push() {
               </tr>
             </thead>
             <tbody>
-              {data.log.map((l) => (
+              {f.shown.map((l) => (
                 <tr key={l.id}>
                   <td className="num">{stamp(l.sent_at)}</td>
                   <td>{l.title}</td>

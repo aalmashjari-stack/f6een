@@ -10,6 +10,8 @@ import {
   setFlag,
 } from '../../lib/admin'
 import { useBank, useLoad } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 import { type Row, merge } from '../questionRows'
 import { QuestionForm } from '../QuestionForm'
 
@@ -38,6 +40,24 @@ export function Reports() {
   const [busy, setBusy] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const [editing, setEditing] = useState<Row | null>(null)
+
+  /* البحث في نصّ السؤال لا في البلاغ وحده — والنصّ يصل مع البنك بعد البلاغات،
+     فيُركَّب الصفّان أوّلاً كي تُعاد الفلترة حين يصل. */
+  const joined = useMemo(() => data?.map((f) => ({ f, row: bank?.get(f.question_id) })) ?? null, [data, bank])
+  const filter = useFilter(joined, {
+    views: (['pending', 'ok', 'disabled'] as const).map((st) => ({
+      id: st,
+      label: FLAG_LABEL[st],
+      test: (x: { f: AdminFlag }) => x.f.status === st,
+    })),
+    text: ({ f, row }) => [f.question_id, row?.q.question, row?.q.answer, row?.q.category],
+    placeholder: 'بحث في السؤال أو الإجابة أو الفئة',
+    sorts: [
+      { id: 'queue', label: 'المحجوز أوّلاً' },
+      { id: 'last', label: 'آخر بلاغ', by: (a, b) => Date.parse(b.f.last_at) - Date.parse(a.f.last_at) },
+      { id: 'most', label: 'الأكثر بلاغاً', by: (a, b) => b.f.reports - a.f.reports },
+    ],
+  })
 
   async function decide(id: string, status: AdminFlag['status']) {
     setBusy(id)
@@ -97,6 +117,7 @@ export function Reports() {
       {/* المحجوز لا يُسحب لأحد حتى يُراجَع — والصفّ يقول ذلك صراحةً كي لا
           يُترك الطابور بظنّ أنّ البلاغ مجرّد ملاحظة. */}
       <p className="a-note">السؤال المحجوز لا يظهر لأيّ لاعب. «يُسحب» يعيده، و«ملغى» يمنعه نهائياً.</p>
+      <FilterBar f={filter} />
       <div className="a-card a-scroll">
         <table className="a-tbl">
           <thead>
@@ -111,8 +132,7 @@ export function Reports() {
             </tr>
           </thead>
           <tbody>
-            {data.map((f) => {
-              const row = bank?.get(f.question_id)
+            {filter.shown.map(({ f, row }) => {
               const q = row?.q
               return (
                 <tr key={f.question_id}>

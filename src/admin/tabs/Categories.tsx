@@ -21,6 +21,8 @@ import {
 } from '../../lib/admin'
 import { uploadArt } from '../../lib/uploads'
 import { useBank, useLoad } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
 import { CELL_FLOOR, merge } from '../questionRows'
 import { LEVELS } from '../../game/levels'
 import { ArtCell } from '../QuestionForm'
@@ -110,6 +112,19 @@ export function Categories() {
       return ga - gb || (a.sort ?? big) - (b.sort ?? big) || a.at - b.at
     })
   }, [rows, groups])
+
+  const f = useFilter(ordered, {
+    views: [
+      { id: 'live', label: 'في اللوح', test: (r) => !r.hidden && r.missing.length === 0 },
+      { id: 'hidden', label: 'مستبعَدة', test: (r) => r.hidden },
+      { id: 'missing', label: 'ناقصة', test: (r) => r.missing.length > 0 },
+      { id: 'thin', label: 'تحت الحدّ', test: (r) => r.thin.length > 0 },
+      { id: 'noinfo', label: 'بلا نبذة', test: (r) => !r.info.brief },
+      { id: 'added', label: 'مضافة', test: (r) => r.added },
+    ],
+    text: (r) => [r.cat, r.group],
+    placeholder: 'بحث باسم الفئة أو التصنيف',
+  })
 
   /* ── ترتيب الفئات داخل تصنيفها (طلب علي ٢٣ سبتمبر ٢٠٢٦) ──
      يُرسَل ترتيب القسم كلّه لا خطوةً واحدة — كما في `GroupsBar`. */
@@ -312,6 +327,7 @@ export function Categories() {
         مع التطبيق.
       </p>
 
+      <FilterBar f={f} />
       <div className="a-card a-scroll">
         <table className="a-tbl">
           <thead>
@@ -330,12 +346,12 @@ export function Categories() {
             </tr>
           </thead>
           <tbody>
-            {ordered.map((r, i) => (
+            {f.shown.map((r, i) => (
               <Fragment key={r.cat}>
                 {/* عنوانُ المظلّة فوق فئاتها — صفٌّ واحد لا عمودٌ يتكرّر في
                     كل سطر. الجدول مرتَّبٌ بالمظلّة أصلاً (`ordered`)، فتبدُّلُ
                     الاسم عن الصفّ السابق هو الحدُّ بين قسمٍ وقسم. */}
-                {(i === 0 || ordered[i - 1].group !== r.group) && (
+                {(i === 0 || f.shown[i - 1].group !== r.group) && (
                   <tr className="grp-row">
                     {/* رقمٌ أكبر من عدد الأعمدة عمداً: المتصفّح يقصّه إلى
                         عرض الصفّ، فلا يحتاج عدّاً يدويّاً ينزاح كلّما
@@ -343,30 +359,36 @@ export function Categories() {
                         (أربعة أرقامٍ تحت ثلاثة عناوين، ٩ سبتمبر ٢٠٢٦). */}
                     <th colSpan={99} scope="colgroup">
                       {r.group ?? 'بلا مظلّة'}
-                      <span className="grp-n">{ordered.filter((x) => x.group === r.group).length} فئة</span>
+                      <span className="grp-n">{f.shown.filter((x) => x.group === r.group).length} فئة</span>
                     </th>
                   </tr>
                 )}
                 <tr>
                   <td className="ord-cell">
+                    {/* والقائمةُ المفلترة بلا سهمين: الجارُ الحقيقيّ قد يكون مخفيّاً،
+                      فتُضغط ولا يتحرّك شيءٌ أمام العين. */}
                     {/* السهمان داخل التصنيف وحده: عنوانُ القسم حدٌّ لا يُعبَر —
                       النقلُ بين التصنيفات من عمود «التصنيف». */}
-                    <button
-                      className="a-btn slim"
-                      aria-label={`رفع ${r.cat}`}
-                      onClick={() => moveCat(r.cat, -1)}
-                      disabled={i === 0 || ordered[i - 1].group !== r.group}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      className="a-btn slim"
-                      aria-label={`خفض ${r.cat}`}
-                      onClick={() => moveCat(r.cat, 1)}
-                      disabled={i === ordered.length - 1 || ordered[i + 1].group !== r.group}
-                    >
-                      ↓
-                    </button>
+                    {!f.narrowed && (
+                      <>
+                        <button
+                          className="a-btn slim"
+                          aria-label={`رفع ${r.cat}`}
+                          onClick={() => moveCat(r.cat, -1)}
+                          disabled={i === 0 || ordered[i - 1].group !== r.group}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          className="a-btn slim"
+                          aria-label={`خفض ${r.cat}`}
+                          onClick={() => moveCat(r.cat, 1)}
+                          disabled={i === ordered.length - 1 || ordered[i + 1].group !== r.group}
+                        >
+                          ↓
+                        </button>
+                      </>
+                    )}
                   </td>
                   <td>
                     <ArtCell
