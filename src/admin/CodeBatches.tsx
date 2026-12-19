@@ -95,7 +95,7 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
             className="a-in ltr"
             value={prefix}
             onChange={(e) => setPrefix(e.target.value)}
-            placeholder="BRAND"
+            placeholder="JIMMIS"
             maxLength={12}
           />
         </div>

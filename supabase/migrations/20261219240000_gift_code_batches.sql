@@ -23,8 +23,10 @@ alter table public.gift_codes
 create index gift_codes_batch_idx on public.gift_codes (batch_id) where batch_id is not null;
 
 -- ─── ١. التوليد ──────────────────────────────────────────────────────────
--- ثمانية رموز من 32 (بلا O و0 وI و1) من gen_random_uuid العشوائيّ تشفيريّاً.
--- وتُتخطّى البايتات 6–9 ففيها رقم إصدار UUID الثابت. و32 قاسمٌ لـ256 فلا انحياز.
+-- الكود قصيرٌ ليُكتب باليد: JIMMIS-4K7 (طلب علي ١٩ ديسمبر ٢٠٢٦، وكان ثمانية رموز).
+-- ثلاثة رموز من 32 (بلا O و0 وI و1)، وأربعةٌ إذا زادت أكواد البداية نفسها على 300:
+-- فيبقى احتمال أن يصيب تخمينٌ واحد تحت 1٪، وللحساب خمس محاولات خاطئة في اليوم.
+-- والعشوائيّة من gen_random_uuid، و32 قاسمٌ لـ256 فلا انحياز.
 create function public.admin_create_gift_batch(
   p_prefix  text,
   p_count   integer,
@@ -46,7 +48,7 @@ declare
   b    bytea;
   c    text;
   made integer := 0;
-  n    integer;
+  size integer;
 begin
   if not public.is_super() then
     raise exception 'not_super';
@@ -68,10 +70,13 @@ begin
   values (who, p_games, p_expires)
   returning id into bid;
 
+  select case when count(*) + p_count > 300 then 4 else 3 end into size
+    from public.gift_codes g where g.code like pre || '-%';
+
   while made < p_count loop
     b := uuid_send(gen_random_uuid());
     c := '';
-    foreach n in array array[0, 1, 2, 3, 4, 5, 10, 11] loop
+    for n in 0 .. size - 1 loop
       c := c || substr(abc, (get_byte(b, n) & 31) + 1, 1);
     end loop;
     insert into public.gift_codes (code, games, max_redemptions, expires_at, owner, batch_id)
