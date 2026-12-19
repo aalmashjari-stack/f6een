@@ -337,6 +337,8 @@ export async function fetchBackups(): Promise<BackupRun[]> {
 
 /* أخطاء القاعدة إنجليزيّة بطبعها، واللوحة عربيّة كبقيّة التطبيق. */
 const ERRORS: Record<string, string> = {
+  draft_decided: 'هذه المسوّدة بُتّ فيها — أعد فتح الدفعة',
+  same_level: 'السؤال على هذا المستوى أصلاً — استبعده إن لم ترد نقله',
   not_admin: 'هذا الحساب ليس مديراً',
   not_super: 'هذا الفعل للمدير العامّ وحده',
   cannot_change_self: 'لا تغيّر دورَ نفسك — اطلبه من مديرٍ عامّ آخر',
@@ -857,6 +859,12 @@ export async function rejectDraftRows(ids: number[]): Promise<number> {
   const { data, error } = await supabase.rpc('admin_reject_draft_rows', { p_ids: ids })
   if (error) throw new Error(translate(error.message))
   return data as number
+}
+
+/** يغيّر مستوى مسوّدةٍ معلَّقة قبل اعتمادها (طلب علي ١٩ ديسمبر ٢٠٢٦). */
+export async function setDraftLevel(id: number, level: Level): Promise<void> {
+  const { error } = await supabase.rpc('admin_set_draft_level', { p_id: id, p_level: level })
+  if (error) throw new Error(translate(error.message))
 }
 
 export async function rejectDrafts(batch: string): Promise<number> {

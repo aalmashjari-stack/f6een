@@ -19,3 +19,19 @@
 .move-lvl b { color:var(--n-brand); }
 /* سببُ الاقتراح تحت السؤال — يُقرأ قبل القرار ولا يزاحم النصّ. */
 .draft-note { display:block; margin-top:2px; font-size:.85em; color:var(--n-ink-3); }
+
+/* المستويات الثلاثة بجانب «استبعد»: الحاليّ مملوء، والضغطة على غيره تنقله. */
+.draft-acts { display:inline-flex; align-items:center; gap:8px; }
+.lvl-seg { display:inline-flex; border-radius:999px; overflow:hidden; box-shadow:0 0 0 1.5px rgba(34, 32, 28, .22); }
+.lvl-seg button { border:0; background:var(--n-surface); color:var(--n-ink); font:inherit; font-size:12px; padding:5px 10px; cursor:pointer; }
+.lvl-seg button + button { border-inline-start:1px solid rgba(34, 32, 28, .14); }
+.lvl-seg button.on { background:var(--n-ink); color:#fff; cursor:default; }
+.lvl-seg button:disabled { opacity:.6; }
+/* على الجوال: السؤال ثمّ جوابه ثمّ أزراره بعضُها تحت بعض بعرض الشاشة — وإلّا
+   خرجت الأزرار من يسار الجدول وضاق السؤال كلمةً في السطر. */
+@media (max-width: 700px) {
+  .a-table.sub { display:block; position:sticky; inset-inline-start:0; width:calc(100vw - 44px); min-width:0; }
+  .a-table.sub tbody { display:block; }
+  .a-table.sub tr { display:block; padding:8px 4px; border-bottom:1px solid var(--n-line); }
+  .a-table.sub td { display:block; width:auto; padding:3px 8px; border:0; text-align:start; }
+}
