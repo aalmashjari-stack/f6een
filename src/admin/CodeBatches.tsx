@@ -15,6 +15,8 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
   const [owner, setOwner] = useState('')
   const [prefix, setPrefix] = useState('')
   const [count, setCount] = useState('100')
+  const [kind, setKind] = useState<'games' | 'percent'>('games')
+  /* عدد الألعاب أو النسبة — بحسب النوع. */
   const [games, setGames] = useState('1')
   const [expires, setExpires] = useState('')
   const [busy, setBusy] = useState(false)
@@ -32,6 +34,10 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
       setMsg({ ok: false, text: 'عدد الأكواد: رقم صحيح من 1 إلى 2000' })
       return
     }
+    if (kind === 'percent' && (g === null || g < 1 || g > 90)) {
+      setMsg({ ok: false, text: 'نسبة الخصم: رقم صحيح من 1 إلى 90' })
+      return
+    }
     if (g === null || g < 1) {
       setMsg({ ok: false, text: 'عدد الألعاب: رقم صحيح من 1 فأكثر' })
       return
@@ -39,7 +45,14 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
     setBusy(true)
     setMsg(null)
     try {
-      await createBatch({ prefix, count: n, games: g, expires: expires || null, owner })
+      await createBatch({
+        prefix,
+        count: n,
+        games: kind === 'games' ? g : null,
+        percent: kind === 'percent' ? g : null,
+        expires: expires || null,
+        owner,
+      })
       setOwner('')
       setPrefix('')
       setMsg({ ok: true, text: `أُنشئت الدفعة (${n}) — نزّل أكوادها من سطرها` })
@@ -110,7 +123,23 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
           />
         </div>
         <div className="a-field">
-          <label htmlFor="b-games">ألعاب لكل كود</label>
+          <label htmlFor="b-kind">النوع</label>
+          <select
+            id="b-kind"
+            className="a-in"
+            value={kind}
+            onChange={(e) => {
+              const k = e.target.value as 'games' | 'percent'
+              setKind(k)
+              setGames(k === 'games' ? '1' : '20')
+            }}
+          >
+            <option value="games">ألعاب مجانية</option>
+            <option value="percent">خصم ٪</option>
+          </select>
+        </div>
+        <div className="a-field">
+          <label htmlFor="b-games">{kind === 'games' ? 'ألعاب لكل كود' : 'النسبة ٪'}</label>
           <input
             id="b-games"
             className="a-num"
@@ -145,7 +174,8 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
               <tr>
                 <th>المشروع</th>
                 <th>استُخدم</th>
-                <th>لكل كود</th>
+                <th>يمنح</th>
+                <th>دفعوا</th>
                 <th>ينتهي</th>
                 <th>أُنشئ</th>
                 <th />
@@ -185,7 +215,16 @@ function BatchRow({
       <td>
         {b.redeemed} من {b.total}
       </td>
-      <td>{b.games === 1 ? 'لعبة' : `${b.games} ألعاب`}</td>
+      <td>{b.percent !== null ? `خصم ${b.percent}٪` : b.games === 1 ? 'لعبة' : `${b.games} ألعاب`}</td>
+      <td>
+        {b.percent === null ? (
+          <span className="muted">—</span>
+        ) : b.paid_count ? (
+          `${b.paid_count} · ${Number(b.paid_amount).toFixed(3)} د.ك`
+        ) : (
+          '0'
+        )}
+      </td>
       <td>
         {b.expires_at ? day(b.expires_at) : '—'}
         {(stopped || dead) && (
