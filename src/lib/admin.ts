@@ -184,12 +184,16 @@ export async function deleteCode(code: string): Promise<void> {
 export interface AdminBatch {
   id: string
   owner: string
-  games: number
+  /** ألعاب أو نسبة خصم — واحدٌ منهما، كالكود المفرد. */
+  games: number | null
+  percent: number | null
   expires_at: string | null
   stopped_at: string | null
   created_at: string
   total: number
   redeemed: number
+  paid_count: number
+  paid_amount: number
 }
 
 export async function listBatches(): Promise<AdminBatch[]> {
@@ -201,7 +205,8 @@ export async function listBatches(): Promise<AdminBatch[]> {
 export async function createBatch(b: {
   prefix: string
   count: number
-  games: number
+  games: number | null
+  percent: number | null
   expires: string | null
   owner: string
 }): Promise<void> {
@@ -209,6 +214,7 @@ export async function createBatch(b: {
     p_prefix: b.prefix,
     p_count: b.count,
     p_games: b.games,
+    p_percent: b.percent,
     /* نهاية اليوم لا فجره — كما في createCode. */
     p_expires: b.expires ? endOfDay(b.expires) : null,
     p_owner: b.owner,
