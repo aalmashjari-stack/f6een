@@ -8,7 +8,10 @@ import {
   listDraftRows,
   rejectDraftRows,
   rejectDrafts,
+  setDraftLevel,
 } from '../../lib/admin'
+import { LEVELS } from '../../game/levels'
+import type { Level } from '../../game/types'
 import { useLoad } from '../shared'
 import { FilterBar } from '../FilterBar'
 import { useFilter } from '../filter'
@@ -19,7 +22,7 @@ import draftsCss from './Drafts.css?inline'
 /**
  * اقتراحات أسئلة كتبها طريقٌ خارجيّ بمفتاحه، تنتظر قرار المدير.
  *
- * **الشاشة قرارٌ لا تحرير.** الدفعة تُعتمد أو تُرفض كتلةً واحدة: مئةٌ
+ * **الشاشة قرارٌ لا تحرير** — والاستثناء مستوى السؤال (١٩ ديسمبر ٢٠٢٦). الدفعة تُعتمد أو تُرفض كتلةً واحدة: مئةٌ
  * وخمسون سؤالاً قرارٌ واحد لا مئة وخمسون ضغطة. ومن أراد تصحيح سؤالٍ بعينه
  * يعتمد الدفعة ثمّ يصحّحه من شاشة الأسئلة كأيّ سؤالٍ مضاف — فالتصحيح هناك
  * موجودٌ ومختبَر، وتكرارُه هنا شاشةٌ ثانية بلا داعٍ.
@@ -191,6 +194,32 @@ export function Drafts() {
     }
   }
 
+  /* المسوّداتُ التي يُحفظ مستواها الآن — و«اعتمد» ينتظرها، وإلّا دخل السؤال
+     البنك بمستواه القديم. */
+  const [leveling, setLeveling] = useState<Set<number>>(new Set())
+
+  /** **تغييرُ مستوى سؤالٍ قبل اعتماد دفعته** (طلب علي ١٩ ديسمبر ٢٠٢٦). الصفّ
+      يبقى في موضعه فلا تقفز القائمة تحت يد المراجِع. */
+  const changeLevel = async (r: DraftRow, level: Level) => {
+    const put = (l: Level) => setRows((rs) => rs && rs.map((x) => (x.id === r.id ? { ...x, level: l } : x)))
+    setMsg(null)
+    setLeveling((s) => new Set(s).add(r.id))
+    put(level)
+    try {
+      await setDraftLevel(r.id, level)
+      reload()
+    } catch (e) {
+      put(r.level)
+      setMsg({ ok: false, text: e instanceof Error ? e.message : 'تعذّر تغيير المستوى' })
+    } finally {
+      setLeveling((s) => {
+        const n = new Set(s)
+        n.delete(r.id)
+        return n
+      })
+    }
+  }
+
   const show = (batch: string) => {
     if (open === batch) {
       setOpen(null)
@@ -249,7 +278,7 @@ export function Drafts() {
       )}
       {picked.size > 0 && (
         <>
-          <button className="a-btn primary" disabled={busy} onClick={approvePicked}>
+          <button className="a-btn primary" disabled={busy || leveling.size > 0} onClick={approvePicked}>
             اعتمد المحدَّد ({picked.size})
           </button>
           <button className="a-btn danger" disabled={busy} onClick={rejectPicked}>
@@ -337,7 +366,7 @@ export function Drafts() {
                       <>
                         <button
                           className="a-btn primary"
-                          disabled={busy || b.missing_category}
+                          disabled={busy || leveling.size > 0 || b.missing_category}
                           title={b.missing_category ? 'أنشئ الفئة أوّلاً من لسان الفئات' : ''}
                           onClick={() => decide(b, true)}
                         >
@@ -401,13 +430,31 @@ export function Drafts() {
                                       <span className="tag">مستبعَد</span>
                                     ) : (
                                       b.status === 'pending' && (
-                                        <button
-                                          className="a-btn danger"
-                                          onClick={() => drop(r)}
-                                          title="لا يدخل البنك عند اعتماد الدفعة"
-                                        >
-                                          استبعد
-                                        </button>
+                                        <span className="draft-acts">
+                                          <span className="lvl-seg" role="group" aria-label="مستوى السؤال">
+                                            {LEVELS.filter((l) => !r.move_of || l !== r.from_level).map(
+                                              (l) => (
+                                                <button
+                                                  key={l}
+                                                  type="button"
+                                                  className={l === r.level ? 'on' : ''}
+                                                  aria-pressed={l === r.level}
+                                                  disabled={busy || leveling.has(r.id)}
+                                                  onClick={() => l !== r.level && changeLevel(r, l)}
+                                                >
+                                                  {l}
+                                                </button>
+                                              ),
+                                            )}
+                                          </span>
+                                          <button
+                                            className="a-btn danger"
+                                            onClick={() => drop(r)}
+                                            title="لا يدخل البنك عند اعتماد الدفعة"
+                                          >
+                                            استبعد
+                                          </button>
+                                        </span>
                                       )
                                     )}
                                   </td>
