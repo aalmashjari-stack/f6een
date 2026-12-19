@@ -1,5 +1,6 @@
 import { giftDay, giftLabel, readGiftLink } from './lib/giftLink'
 import { fillGiftPage, type GiftView } from './lib/giftPage'
+import { openAppUrl } from './lib/storeLinks'
 
 /**
  * صفحة الكوبون (`gift.html`): تعرض كود الرابط وتنسخه — بلا React ولا عميل القاعدة.
@@ -58,6 +59,8 @@ copy.addEventListener('click', async () => {
     copy.textContent = 'اضغط على الكود مطوّلاً ثم انسخه'
   }
 })
+
+for (const a of document.querySelectorAll<HTMLAnchorElement>('a.go')) a.href = openAppUrl(navigator)
 
 addEventListener('hashchange', () => void show())
 void show()
