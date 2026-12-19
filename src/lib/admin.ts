@@ -194,6 +194,10 @@ export interface AdminBatch {
   redeemed: number
   paid_count: number
   paid_amount: number
+  /** بداية أكوادها، ووسمُها في رابط QR، وشعار الشركة المحفوظ ببدايتها. */
+  prefix: string
+  tag: string
+  logo: string | null
 }
 
 export async function listBatches(): Promise<AdminBatch[]> {
@@ -218,6 +222,16 @@ export async function createBatch(b: {
     /* نهاية اليوم لا فجره — كما في createCode. */
     p_expires: b.expires ? endOfDay(b.expires) : null,
     p_owner: b.owner,
+  })
+  if (error) throw new Error(translate(error.message))
+}
+
+/** اسم الشركة وشعارها في `f6een.com/gift`. بلا شعار يبقى المحفوظ. */
+export async function setGiftPartner(prefix: string, name: string, logo: string | null): Promise<void> {
+  const { error } = await supabase.rpc('admin_set_gift_partner', {
+    p_prefix: prefix,
+    p_name: name,
+    p_logo: logo,
   })
   if (error) throw new Error(translate(error.message))
 }
@@ -407,7 +421,9 @@ const ERRORS: Record<string, string> = {
   bad_percent: 'نسبة الخصم من 1 إلى 90',
   code_exists: 'هذا الكود موجود',
   bad_prefix: 'بداية الكود: من 2 إلى 12 حرفاً إنجليزيّاً أو رقماً',
-  no_batch_owner: 'اكتب اسم المشروع',
+  no_batch_owner: 'اكتب اسم الشركة',
+  bad_partner_name: 'اسم الشركة: حتى 60 حرفاً',
+  bad_logo: 'رابط الشعار غير صالح — ارفعه من جديد',
   bad_batch_count: 'عدد الأكواد من 1 إلى 2000',
   no_such_batch: 'هذه الدفعة غير موجودة',
   code_not_found: 'هذا الكود غير موجود',
