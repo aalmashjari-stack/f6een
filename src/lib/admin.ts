@@ -177,6 +177,54 @@ export async function deleteCode(code: string): Promise<void> {
   if (error) throw new Error(translate(error.message))
 }
 
+/** دفعة أكواد لمشروعٍ متعاون: كلُّ كودٍ لحسابٍ واحد (طلب علي ١٩ ديسمبر ٢٠٢٦). */
+export interface AdminBatch {
+  id: string
+  owner: string
+  games: number
+  expires_at: string | null
+  stopped_at: string | null
+  created_at: string
+  total: number
+  redeemed: number
+}
+
+export async function listBatches(): Promise<AdminBatch[]> {
+  const { data, error } = await supabase.rpc('admin_gift_batches')
+  if (error) throw new Error(translate(error.message))
+  return (data ?? []) as AdminBatch[]
+}
+
+export async function createBatch(b: {
+  prefix: string
+  count: number
+  games: number
+  expires: string | null
+  owner: string
+}): Promise<void> {
+  const { error } = await supabase.rpc('admin_create_gift_batch', {
+    p_prefix: b.prefix,
+    p_count: b.count,
+    p_games: b.games,
+    /* نهاية اليوم لا فجره — كما في createCode. */
+    p_expires: b.expires ? `${b.expires}T23:59:59` : null,
+    p_owner: b.owner,
+  })
+  if (error) throw new Error(translate(error.message))
+}
+
+export async function listBatchCodes(id: string): Promise<{ code: string; used: boolean }[]> {
+  const { data, error } = await supabase.rpc('admin_gift_batch_codes', { p_batch: id })
+  if (error) throw new Error(translate(error.message))
+  return (data ?? []) as { code: string; used: boolean }[]
+}
+
+/** الإيقاف ينهي صلاحية ما لم يُستخدم، والتشغيل يعيد تاريخها الأصليّ. */
+export async function stopBatch(id: string, stop: boolean): Promise<void> {
+  const { error } = await supabase.rpc('admin_stop_gift_batch', { p_batch: id, p_stop: stop })
+  if (error) throw new Error(translate(error.message))
+}
+
 export type FlagStatus = 'pending' | 'ok' | 'disabled'
 
 export interface AdminFlag {
@@ -349,6 +397,10 @@ const ERRORS: Record<string, string> = {
   bad_games: 'عدد الألعاب واحد فأكثر',
   bad_percent: 'نسبة الخصم من 1 إلى 90',
   code_exists: 'هذا الكود موجود',
+  bad_prefix: 'بداية الكود: من 2 إلى 12 حرفاً إنجليزيّاً أو رقماً',
+  no_batch_owner: 'اكتب اسم المشروع',
+  bad_batch_count: 'عدد الأكواد من 1 إلى 2000',
+  no_such_batch: 'هذه الدفعة غير موجودة',
   code_not_found: 'هذا الكود غير موجود',
   bad_status: 'حالة غير معروفة',
   empty_question: 'السؤال والإجابة لا يكونان فارغين',
