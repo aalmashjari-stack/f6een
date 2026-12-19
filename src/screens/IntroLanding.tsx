@@ -5,6 +5,7 @@ import { isNativeApp } from '../lib/platform'
 import appStoreBadge from '../../assets/stores/app-store-ar.svg'
 import googlePlayBadge from '../../assets/stores/google-play-ar.png'
 import css from './IntroLanding.css?inline'
+import { APP_STORE, PLAY_STORE } from '../lib/storeLinks'
 
 /**
  * صفحة الهبوط — ما يراه الزائر قبل الدخول (علي ٢ نوفمبر ٢٠٢٦: «اعد تصميم
@@ -80,10 +81,10 @@ function Stores() {
     <section className="lp-stores" aria-labelledby="lp-stores-title">
       <h2 id="lp-stores-title">متوفر على</h2>
       <div className="lp-stores-row">
-        <a href="https://apps.apple.com/app/id6840741489" target="_blank" rel="noopener">
+        <a href={APP_STORE} target="_blank" rel="noopener">
           <img src={appStoreBadge} alt="نزّل فطين من App Store" />
         </a>
-        <a href="https://play.google.com/store/apps/details?id=com.f6een.app" target="_blank" rel="noopener">
+        <a href={PLAY_STORE} target="_blank" rel="noopener">
           <img src={googlePlayBadge} alt="احصل على فطين من Google Play" />
         </a>
       </div>

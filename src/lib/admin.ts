@@ -157,6 +157,9 @@ export interface NewCode {
   owner: string | null
 }
 
+/** آخر لحظة في اليوم بتوقيت الكويت. بلا المنطقة تقرؤها القاعدة UTC فتعرض اللوحة اليوم التالي. */
+const endOfDay = (d: string) => `${d}T23:59:59+03:00`
+
 export async function createCode(c: NewCode): Promise<string> {
   const { data, error } = await supabase.rpc('admin_create_gift_code', {
     p_code: c.code,
@@ -164,7 +167,7 @@ export async function createCode(c: NewCode): Promise<string> {
     p_max: c.max,
     /* التاريخ يصل يوماً (YYYY-MM-DD) ويُقرأ في القاعدة لحظةً — فبلا نهاية
        اليوم ينتهي الكود فجراً، وصاحبه يظنّه صالحاً طوال اليوم الأخير. */
-    p_expires: c.expires ? `${c.expires}T23:59:59` : null,
+    p_expires: c.expires ? endOfDay(c.expires) : null,
     p_owner: c.owner,
     p_percent: c.percent,
   })
@@ -174,6 +177,74 @@ export async function createCode(c: NewCode): Promise<string> {
 
 export async function deleteCode(code: string): Promise<void> {
   const { error } = await supabase.rpc('admin_delete_gift_code', { p_code: code })
+  if (error) throw new Error(translate(error.message))
+}
+
+/** دفعة أكواد لمشروعٍ متعاون: كلُّ كودٍ لحسابٍ واحد (طلب علي ١٩ ديسمبر ٢٠٢٦). */
+export interface AdminBatch {
+  id: string
+  owner: string
+  /** ألعاب أو نسبة خصم — واحدٌ منهما، كالكود المفرد. */
+  games: number | null
+  percent: number | null
+  expires_at: string | null
+  stopped_at: string | null
+  created_at: string
+  total: number
+  redeemed: number
+  paid_count: number
+  paid_amount: number
+  /** بداية أكوادها، ووسمُها في رابط QR، وشعار الشركة المحفوظ ببدايتها. */
+  prefix: string
+  tag: string
+  logo: string | null
+}
+
+export async function listBatches(): Promise<AdminBatch[]> {
+  const { data, error } = await supabase.rpc('admin_gift_batches')
+  if (error) throw new Error(translate(error.message))
+  return (data ?? []) as AdminBatch[]
+}
+
+export async function createBatch(b: {
+  prefix: string
+  count: number
+  games: number | null
+  percent: number | null
+  expires: string | null
+  owner: string
+}): Promise<void> {
+  const { error } = await supabase.rpc('admin_create_gift_batch', {
+    p_prefix: b.prefix,
+    p_count: b.count,
+    p_games: b.games,
+    p_percent: b.percent,
+    /* نهاية اليوم لا فجره — كما في createCode. */
+    p_expires: b.expires ? endOfDay(b.expires) : null,
+    p_owner: b.owner,
+  })
+  if (error) throw new Error(translate(error.message))
+}
+
+/** اسم الشركة وشعارها في `f6een.com/gift`. بلا شعار يبقى المحفوظ. */
+export async function setGiftPartner(prefix: string, name: string, logo: string | null): Promise<void> {
+  const { error } = await supabase.rpc('admin_set_gift_partner', {
+    p_prefix: prefix,
+    p_name: name,
+    p_logo: logo,
+  })
+  if (error) throw new Error(translate(error.message))
+}
+
+export async function listBatchCodes(id: string): Promise<{ code: string; used: boolean }[]> {
+  const { data, error } = await supabase.rpc('admin_gift_batch_codes', { p_batch: id })
+  if (error) throw new Error(translate(error.message))
+  return (data ?? []) as { code: string; used: boolean }[]
+}
+
+/** الإيقاف ينهي صلاحية ما لم يُستخدم، والتشغيل يعيد تاريخها الأصليّ. */
+export async function stopBatch(id: string, stop: boolean): Promise<void> {
+  const { error } = await supabase.rpc('admin_stop_gift_batch', { p_batch: id, p_stop: stop })
   if (error) throw new Error(translate(error.message))
 }
 
@@ -337,6 +408,8 @@ export async function fetchBackups(): Promise<BackupRun[]> {
 
 /* أخطاء القاعدة إنجليزيّة بطبعها، واللوحة عربيّة كبقيّة التطبيق. */
 const ERRORS: Record<string, string> = {
+  draft_decided: 'هذه المسوّدة بُتّ فيها — أعد فتح الدفعة',
+  same_level: 'السؤال على هذا المستوى أصلاً — استبعده إن لم ترد نقله',
   not_admin: 'هذا الحساب ليس مديراً',
   not_super: 'هذا الفعل للمدير العامّ وحده',
   cannot_change_self: 'لا تغيّر دورَ نفسك — اطلبه من مديرٍ عامّ آخر',
@@ -347,6 +420,12 @@ const ERRORS: Record<string, string> = {
   bad_games: 'عدد الألعاب واحد فأكثر',
   bad_percent: 'نسبة الخصم من 1 إلى 90',
   code_exists: 'هذا الكود موجود',
+  bad_prefix: 'بداية الكود: من 2 إلى 12 حرفاً إنجليزيّاً أو رقماً',
+  no_batch_owner: 'اكتب اسم الشركة',
+  bad_partner_name: 'اسم الشركة: حتى 60 حرفاً',
+  bad_logo: 'رابط الشعار غير صالح — ارفعه من جديد',
+  bad_batch_count: 'عدد الأكواد من 1 إلى 2000',
+  no_such_batch: 'هذه الدفعة غير موجودة',
   code_not_found: 'هذا الكود غير موجود',
   bad_status: 'حالة غير معروفة',
   empty_question: 'السؤال والإجابة لا يكونان فارغين',
@@ -857,6 +936,12 @@ export async function rejectDraftRows(ids: number[]): Promise<number> {
   const { data, error } = await supabase.rpc('admin_reject_draft_rows', { p_ids: ids })
   if (error) throw new Error(translate(error.message))
   return data as number
+}
+
+/** يغيّر مستوى مسوّدةٍ معلَّقة قبل اعتمادها (طلب علي ١٩ ديسمبر ٢٠٢٦). */
+export async function setDraftLevel(id: number, level: Level): Promise<void> {
+  const { error } = await supabase.rpc('admin_set_draft_level', { p_id: id, p_level: level })
+  if (error) throw new Error(translate(error.message))
 }
 
 export async function rejectDrafts(batch: string): Promise<number> {
