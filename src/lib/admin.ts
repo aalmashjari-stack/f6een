@@ -157,6 +157,9 @@ export interface NewCode {
   owner: string | null
 }
 
+/** آخر لحظة في اليوم بتوقيت الكويت. بلا المنطقة تقرؤها القاعدة UTC فتعرض اللوحة اليوم التالي. */
+const endOfDay = (d: string) => `${d}T23:59:59+03:00`
+
 export async function createCode(c: NewCode): Promise<string> {
   const { data, error } = await supabase.rpc('admin_create_gift_code', {
     p_code: c.code,
@@ -164,7 +167,7 @@ export async function createCode(c: NewCode): Promise<string> {
     p_max: c.max,
     /* التاريخ يصل يوماً (YYYY-MM-DD) ويُقرأ في القاعدة لحظةً — فبلا نهاية
        اليوم ينتهي الكود فجراً، وصاحبه يظنّه صالحاً طوال اليوم الأخير. */
-    p_expires: c.expires ? `${c.expires}T23:59:59` : null,
+    p_expires: c.expires ? endOfDay(c.expires) : null,
     p_owner: c.owner,
     p_percent: c.percent,
   })
@@ -207,7 +210,7 @@ export async function createBatch(b: {
     p_count: b.count,
     p_games: b.games,
     /* نهاية اليوم لا فجره — كما في createCode. */
-    p_expires: b.expires ? `${b.expires}T23:59:59` : null,
+    p_expires: b.expires ? endOfDay(b.expires) : null,
     p_owner: b.owner,
   })
   if (error) throw new Error(translate(error.message))
