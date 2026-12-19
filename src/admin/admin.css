@@ -566,3 +566,7 @@ table.a-tbl-q { table-layout: fixed; width: max(100%, 860px); }
   .a-filter > input.a-in { flex: 1 1 55%; width: auto; min-width: 0; }
   .a-filter > select.a-in { flex: 1 1 30%; min-width: 0; }
 }
+
+/* عنوانُ قسمٍ داخل لسان — لسان الأكواد فيه نموذجان: دفعةٌ وكودٌ واحد. */
+.a-h { font-size: 15px; font-weight: 800; color: var(--n-ink); margin: 18px 0 10px; }
+.a-h:first-child { margin-block-start: 0; }

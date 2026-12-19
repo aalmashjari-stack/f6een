@@ -4,6 +4,7 @@ import { type AdminCode, createCode, deleteCode, listCodes } from '../../lib/adm
 import { useLoad, wholeNumber } from '../shared'
 import { FilterBar } from '../FilterBar'
 import { useFilter } from '../filter'
+import { CodeBatches } from '../CodeBatches'
 
 const isDead = (c: AdminCode) => c.expires_at !== null && new Date(c.expires_at) < new Date()
 const isFull = (c: AdminCode) => c.max_redemptions !== null && c.redeemed >= c.max_redemptions
@@ -87,6 +88,10 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
 
   return (
     <>
+      <h2 className="a-h">دفعة أكواد لمشروع</h2>
+      <CodeBatches onChanged={onChanged} />
+
+      <h2 className="a-h">كود واحد</h2>
       <form className="a-form" onSubmit={create}>
         <div className="a-field">
           <label htmlFor="c-code">الكود</label>
