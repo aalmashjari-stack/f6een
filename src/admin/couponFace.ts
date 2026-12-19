@@ -83,17 +83,25 @@ export async function drawCoupon(
   /* ── جهة الكلام: عمودٌ موسَّط عموديّاً فوق هامشٍ سفليّ 24 ── */
   const ownW = partner ? 262 : 210
   const ownH = (ownW * own.height) / own.width
-  const top = partner ? ownH : ownH + 26 + 54.6
+  /* المساحة واحدة لا الارتفاع: بارتفاعٍ واحد كان المربّع (برجر كنج) ثلث العريض. */
+  const k = partner
+    ? Math.min(
+        Math.sqrt((303 * 118) / (partner.width * partner.height)),
+        340 / partner.width,
+        190 / partner.height,
+      )
+    : 0
+  const pw = partner ? partner.width * k : 0
+  const ph = partner ? partner.height * k : 0
+  const rowH = Math.max(ownH, ph)
+  const top = partner ? rowH : ownH + 26 + 54.6
   const col = top + 44 + 168 + 54 + 49.4 + 12 + 36.4
   let y = (H - 24 - col) / 2
 
   if (partner) {
-    c.drawImage(own, CX + COL / 2 - ownW, y, ownW, ownH)
-    const k = Math.min(118 / partner.height, 340 / partner.width)
-    const pw = partner.width * k
-    const ph = partner.height * k
+    c.drawImage(own, CX + COL / 2 - ownW, y + (rowH - ownH) / 2, ownW, ownH)
     const px = CX - COL / 2
-    const py = y + (ownH - ph) / 2
+    const py = y + (rowH - ph) / 2
     c.save()
     c.beginPath()
     c.roundRect(px, py, pw, ph, 20)
