@@ -543,3 +543,26 @@ table.a-tbl-q { table-layout: fixed; width: max(100%, 860px); }
   .a-wrap > .a-top .a-btn { padding: 5px 8px; }
   .a-wrap > .a-tiles .a-tile { padding: 8px 12px; }
 }
+
+/* ─── شريط الفلترة (١٨ ديسمبر ٢٠٢٦، طلب علي) ───
+   واحدٌ فوق كلّ قائمة: الحالات بأعدادها، ثمّ البحث والترتيب في الطرف. المختارة
+   بحبرٍ لا ببرتقاليّ — البرتقاليّ للّسان المختار فوقها، ولا يتنافسان. */
+.a-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 0 12px; }
+.a-wrap > .a-tiles + .a-filter { margin-block-start: 14px; }
+.a-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-inline-end: auto; }
+.a-chip {
+  font: inherit; font-family: var(--n-display); font-weight: 800; font-size: 13px; cursor: pointer;
+  padding: 5px 12px; border: 0; border-radius: 999px; white-space: nowrap;
+  background: var(--n-surface); color: var(--n-ink-2); box-shadow: 0 0 0 1.5px rgba(34, 32, 28, .22);
+}
+.a-chip .num { margin-inline-start: 3px; color: var(--n-ink-3); }
+.a-chip:hover { background: var(--n-surface-2); }
+.a-chip.on { background: var(--n-ink); color: #fff; box-shadow: 0 0 0 1.5px var(--n-ink); }
+.a-chip.on .num { color: rgba(255, 255, 255, .75); }
+.a-chip:focus-visible { outline: 3px solid var(--n-brand); outline-offset: 2px; }
+.a-filter > input.a-in { width: 230px; }
+@media (max-width: 640px) {
+  .a-chips { flex: 1 1 100%; }
+  .a-filter > input.a-in { flex: 1 1 55%; width: auto; min-width: 0; }
+  .a-filter > select.a-in { flex: 1 1 30%; min-width: 0; }
+}

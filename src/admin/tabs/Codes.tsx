@@ -2,9 +2,29 @@ import { useState } from 'react'
 import { day } from '../../lib/date'
 import { type AdminCode, createCode, deleteCode, listCodes } from '../../lib/admin'
 import { useLoad, wholeNumber } from '../shared'
+import { FilterBar } from '../FilterBar'
+import { useFilter } from '../filter'
+
+const isDead = (c: AdminCode) => c.expires_at !== null && new Date(c.expires_at) < new Date()
+const isFull = (c: AdminCode) => c.max_redemptions !== null && c.redeemed >= c.max_redemptions
 
 export function Codes({ onChanged }: { onChanged: () => void }) {
   const { data, err, reload } = useLoad<AdminCode[]>(listCodes)
+  const f = useFilter(data, {
+    views: [
+      { id: 'live', label: 'فعّال', test: (c) => !isDead(c) && !isFull(c) },
+      { id: 'dead', label: 'منتهٍ', test: isDead },
+      { id: 'full', label: 'مكتمل', test: (c) => !isDead(c) && isFull(c) },
+      { id: 'games', label: 'ألعاب مجانية', test: (c) => c.percent === null },
+      { id: 'percent', label: 'خصم', test: (c) => c.percent !== null },
+    ],
+    text: (c) => [c.code, c.owner],
+    placeholder: 'بحث بالكود أو صاحبه',
+    sorts: [
+      { id: 'new', label: 'الأحدث' },
+      { id: 'used', label: 'الأكثر استعمالاً', by: (a, b) => b.redeemed - a.redeemed },
+    ],
+  })
   const [code, setCode] = useState('')
   /* نوع الكود: ألعاب مجانية أو نسبة خصم على الشراء القادم (قرار علي ١٣ ديسمبر ٢٠٢٦). */
   const [kind, setKind] = useState<'games' | 'percent'>('games')
@@ -144,6 +164,7 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
       {err && <p className="a-err">{err}</p>}
       {!err && !data && <p className="a-note">…</p>}
       {data && data.length === 0 && <p className="a-note">لا أكواد بعد.</p>}
+      {data && data.length > 0 && <FilterBar f={f} />}
       {data && data.length > 0 && (
         <div className="a-card a-scroll">
           <table className="a-tbl">
@@ -161,7 +182,7 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
               </tr>
             </thead>
             <tbody>
-              {data.map((c) => (
+              {f.shown.map((c) => (
                 <CodeRow key={c.code} code={c} onDelete={() => remove(c.code)} />
               ))}
             </tbody>
@@ -174,8 +195,8 @@ export function Codes({ onChanged }: { onChanged: () => void }) {
 
 function CodeRow({ code, onDelete }: { code: AdminCode; onDelete: () => void }) {
   const [armed, setArmed] = useState(false)
-  const dead = code.expires_at !== null && new Date(code.expires_at) < new Date()
-  const full = code.max_redemptions !== null && code.redeemed >= code.max_redemptions
+  const dead = isDead(code)
+  const full = isFull(code)
 
   /* ما فيه كلامٌ عربيّ مع الرقم بلا `num`: اتّجاهُها ltr فيقلب «3 ألعاب». */
   return (
