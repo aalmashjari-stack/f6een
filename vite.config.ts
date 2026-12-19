@@ -54,6 +54,8 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
         k: resolve(import.meta.dirname, 'k.html'),
+        // صفحة كوبون المشروع المتعاون: `/gift#الكود` — مستقلّة كـ`k.html`.
+        gift: resolve(import.meta.dirname, 'gift.html'),
       },
     },
   },
