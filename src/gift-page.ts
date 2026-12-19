@@ -25,11 +25,11 @@ copy.addEventListener('click', async () => {
   const code = el('code')
   try {
     await navigator.clipboard.writeText(code.textContent ?? '')
-    copy.textContent = 'انتسخ الكود ✓'
+    copy.textContent = 'تم نسخ الكود ✓'
   } catch {
     /* متصفّحٌ داخل تطبيقٍ قد يمنع النسخ: يُظلَّل الكود لينسخه بيده. */
     getSelection()?.selectAllChildren(code)
-    copy.textContent = 'اضغط على الكود مطوّلاً وانسخه'
+    copy.textContent = 'اضغط على الكود مطوّلاً ثم انسخه'
   }
 })
 
