@@ -61,7 +61,7 @@ export async function uploadNamedArt(file: File): Promise<'uploaded' | 'exists'>
   throw new Error(error.message)
 }
 
-export type ArtFolder = 'categories' | 'questions'
+export type ArtFolder = 'categories' | 'questions' | 'partners'
 
 export interface ArtFile {
   /** المسار داخل الدلو — `questions/1789…-abc.jpg`. */

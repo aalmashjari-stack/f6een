@@ -1,14 +1,60 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { day } from '../lib/date'
-import { type AdminBatch, createBatch, listBatchCodes, listBatches, stopBatch } from '../lib/admin'
+import {
+  type AdminBatch,
+  createBatch,
+  listBatchCodes,
+  listBatches,
+  setGiftPartner,
+  stopBatch,
+} from '../lib/admin'
+import { uploadArt } from '../lib/uploads'
+import { giftDay, giftLabel, giftUrl } from '../lib/giftLink'
+import { couponPdf } from '../lib/couponPdf'
+import { GiftPreview } from './GiftPreview'
+import { printFace } from './couponFace'
 import { useLoad, wholeNumber } from './shared'
 
 const errText = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback)
+
+const PREFIX = /^[A-Z0-9]{2,12}$/
+
+function saveFile(data: BlobPart, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([data], { type }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = name
+  a.click()
+  /* بعد مهلة: سفاري يقرأ الرابط بعد النقرة، وإلغاؤه فوراً يُسقط التنزيل. */
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+}
+
+/** زرّ اختيار صورة، يظهر عليه اسم ما اختير. */
+function LogoPicker({ label, busy, onPick }: { label: string; busy?: boolean; onPick: (f: File) => void }) {
+  return (
+    <label className="a-btn gift-file">
+      {busy ? '…' : label}
+      <input
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        aria-label="شعار الشركة"
+        disabled={busy}
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          if (f) onPick(f)
+          e.target.value = ''
+        }}
+      />
+    </label>
+  )
+}
 
 /**
  * دفعات الأكواد — لتعاونٍ مع مشروع: مئات الأكواد، كلٌّ منها لحسابٍ واحد.
  *
  * والدفعة سطرٌ واحد لا مئتا سطر: كم استُخدم منها، وتنزيلُ أكوادها، وإيقافُها.
+ * ولكلّ شركةٍ صفحتها وكوبونها بشعارها (طلب علي ١٩ ديسمبر ٢٠٢٦): تُعاينان قبل
+ * الإنشاء، ومن سطر الدفعة يُنزَّل ملفّ المطبعة.
  */
 export function CodeBatches({ onChanged }: { onChanged: () => void }) {
   const { data, err, reload } = useLoad<AdminBatch[]>(listBatches)
@@ -19,8 +65,17 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
   /* عدد الألعاب أو النسبة — بحسب النوع. */
   const [games, setGames] = useState('1')
   const [expires, setExpires] = useState('')
+  const [logo, setLogo] = useState<{ file: File; url: string } | null>(null)
+  const [open, setOpen] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+
+  useEffect(() => () => void (logo && URL.revokeObjectURL(logo.url)), [logo])
+
+  const pre = prefix.trim().toUpperCase()
+  /* شركةٌ سبقت لها دفعة: شعارها محفوظٌ ببداية الكود. */
+  const saved = data?.find((b) => b.prefix === pre)?.logo ?? null
+  const gift = wholeNumber(games)
 
   async function create(e: React.FormEvent) {
     e.preventDefault()
@@ -45,6 +100,8 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
     setBusy(true)
     setMsg(null)
     try {
+      /* الشركة قبل الدفعة: إن فشل رفع الشعار لا تبقى أكوادٌ بلا صفحة. */
+      await setGiftPartner(prefix, owner, logo ? await uploadArt(logo.file, 'partners') : null)
       await createBatch({
         prefix,
         count: n,
@@ -55,7 +112,8 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
       })
       setOwner('')
       setPrefix('')
-      setMsg({ ok: true, text: `أُنشئت الدفعة (${n}) — نزّل أكوادها من سطرها` })
+      setLogo(null)
+      setMsg({ ok: true, text: `أُنشئت الدفعة (${n}) — نزّل كوبوناتها من سطرها` })
       reload()
       onChanged()
     } catch (e2) {
@@ -73,12 +131,7 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
       const csv =
         '\uFEFF' +
         ['الكود,الحالة', ...codes.map((c) => `${c.code},${c.used ? 'مستخدم' : 'جديد'}`)].join('\r\n')
-      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `أكواد-فطين-${b.owner}.csv`
-      a.click()
-      URL.revokeObjectURL(url)
+      saveFile(csv, 'text/csv;charset=utf-8', `أكواد-فطين-${b.owner}.csv`)
     } catch (e) {
       setMsg({ ok: false, text: errText(e, 'تعذّر التنزيل') })
     }
@@ -98,8 +151,14 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
     <>
       <form className="a-form" onSubmit={create}>
         <div className="a-field">
-          <label htmlFor="b-owner">المشروع</label>
-          <input id="b-owner" className="a-in" value={owner} onChange={(e) => setOwner(e.target.value)} />
+          <label htmlFor="b-owner">اسم الشركة (يظهر للزبون)</label>
+          <input
+            id="b-owner"
+            className="a-in"
+            value={owner}
+            maxLength={60}
+            onChange={(e) => setOwner(e.target.value)}
+          />
         </div>
         <div className="a-field">
           <label htmlFor="b-prefix">بداية الكود</label>
@@ -158,11 +217,36 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
             onChange={(e) => setExpires(e.target.value)}
           />
         </div>
+        <div className="a-field">
+          <label>الشعار</label>
+          <LogoPicker
+            label={logo ? logo.file.name.slice(0, 24) : saved ? 'تغيير الشعار المحفوظ' : 'اختر صورة'}
+            onPick={(file) => setLogo({ file, url: URL.createObjectURL(file) })}
+          />
+        </div>
         <button className="a-btn go" type="submit" disabled={busy || !owner.trim() || !prefix.trim()}>
           {busy ? '…' : 'إنشاء الدفعة'}
         </button>
         {msg && <p className={msg.ok ? 'a-ok' : 'a-err'}>{msg.text}</p>}
       </form>
+
+      {owner.trim() && PREFIX.test(pre) && gift !== null && gift > 0 && (
+        <>
+          <p className="a-note">معاينة — الكود هنا مثال</p>
+          <GiftPreview
+            code={`${pre}-4K7`}
+            tag="0000"
+            face={{
+              name: owner.trim(),
+              logo: logo?.url ?? saved,
+              gift: giftLabel(
+                kind === 'games' ? { games: gift, percent: null } : { games: null, percent: gift },
+              ),
+              expires: expires ? expires.replace(/-/g, '/') : null,
+            }}
+          />
+        </>
+      )}
 
       {err && <p className="a-err">{err}</p>}
       {!err && !data && <p className="a-note">…</p>}
@@ -172,7 +256,7 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
           <table className="a-tbl">
             <thead>
               <tr>
-                <th>المشروع</th>
+                <th>الشركة</th>
                 <th>استُخدم</th>
                 <th>يمنح</th>
                 <th>دفعوا</th>
@@ -183,7 +267,15 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
             </thead>
             <tbody>
               {data.map((b) => (
-                <BatchRow key={b.id} batch={b} onDownload={() => download(b)} onToggle={() => toggle(b)} />
+                <BatchRow
+                  key={b.id}
+                  batch={b}
+                  open={open === b.id}
+                  onOpen={() => setOpen(open === b.id ? null : b.id)}
+                  onDownload={() => download(b)}
+                  onToggle={() => toggle(b)}
+                  onSaved={reload}
+                />
               ))}
             </tbody>
           </table>
@@ -195,12 +287,18 @@ export function CodeBatches({ onChanged }: { onChanged: () => void }) {
 
 function BatchRow({
   batch: b,
+  open,
+  onOpen,
   onDownload,
   onToggle,
+  onSaved,
 }: {
   batch: AdminBatch
+  open: boolean
+  onOpen: () => void
   onDownload: () => void
   onToggle: () => void
+  onSaved: () => void
 }) {
   /* الإيقاف بضغطتين: أكوادٌ في يد زبائن. والتشغيل بواحدة. */
   const [armed, setArmed] = useState(false)
@@ -208,49 +306,127 @@ function BatchRow({
   const dead = b.expires_at !== null && new Date(b.expires_at) < new Date()
 
   return (
-    <tr>
-      <td>
-        <b>{b.owner}</b>
-      </td>
-      <td>
-        {b.redeemed} من {b.total}
-      </td>
-      <td>{b.percent !== null ? `خصم ${b.percent}٪` : b.games === 1 ? 'لعبة' : `${b.games} ألعاب`}</td>
-      <td>
-        {b.percent === null ? (
-          <span className="muted">—</span>
-        ) : b.paid_count ? (
-          `${b.paid_count} · ${Number(b.paid_amount).toFixed(3)} د.ك`
-        ) : (
-          '0'
-        )}
-      </td>
-      <td>
-        {b.expires_at ? day(b.expires_at) : '—'}
-        {(stopped || dead) && (
-          <>
-            {' '}
-            <span className="tag abandoned">{stopped ? 'موقوفة' : 'منتهية'}</span>
-          </>
-        )}
-      </td>
-      <td className="num">{day(b.created_at)}</td>
-      <td className="a-actions">
-        <button className="a-btn" onClick={onDownload}>
-          تنزيل الأكواد
+    <>
+      <tr>
+        <td>
+          <b>{b.owner}</b>
+        </td>
+        <td>
+          {b.redeemed} من {b.total}
+        </td>
+        <td>{b.percent !== null ? `خصم ${b.percent}٪` : b.games === 1 ? 'لعبة' : `${b.games} ألعاب`}</td>
+        <td>
+          {b.percent === null ? (
+            <span className="muted">—</span>
+          ) : b.paid_count ? (
+            `${b.paid_count} · ${Number(b.paid_amount).toFixed(3)} د.ك`
+          ) : (
+            '0'
+          )}
+        </td>
+        <td>
+          {b.expires_at ? day(b.expires_at) : '—'}
+          {(stopped || dead) && (
+            <>
+              {' '}
+              <span className="tag abandoned">{stopped ? 'موقوفة' : 'منتهية'}</span>
+            </>
+          )}
+        </td>
+        <td className="num">{day(b.created_at)}</td>
+        <td className="a-actions">
+          <button className="a-btn" aria-expanded={open} onClick={onOpen}>
+            {open ? 'إغلاق' : 'الصفحة والكوبون'}
+          </button>
+          <button className="a-btn" onClick={onDownload}>
+            تنزيل الأكواد
+          </button>
+          <button
+            className={stopped ? 'a-btn' : 'a-btn danger'}
+            onClick={() => {
+              if (stopped || armed) {
+                setArmed(false)
+                onToggle()
+              } else setArmed(true)
+            }}
+          >
+            {stopped ? 'تشغيل' : armed ? 'تأكيد الإيقاف' : 'إيقاف'}
+          </button>
+        </td>
+      </tr>
+      {open && (
+        <tr>
+          <td colSpan={7}>
+            <BatchCoupon batch={b} dead={stopped || dead} onSaved={onSaved} />
+          </td>
+        </tr>
+      )}
+    </>
+  )
+}
+
+/** صفحة الدفعة وكوبونها: معاينةٌ، وتغيير الشعار، وملفّ المطبعة. */
+function BatchCoupon({ batch: b, dead, onSaved }: { batch: AdminBatch; dead: boolean; onSaved: () => void }) {
+  const [busy, setBusy] = useState<'logo' | 'pdf' | null>(null)
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const face = {
+    name: b.owner,
+    logo: b.logo,
+    gift: giftLabel(b),
+    expires: b.expires_at ? giftDay(b.expires_at) : null,
+  }
+
+  async function run(what: 'logo' | 'pdf', job: () => Promise<string>) {
+    setBusy(what)
+    setMsg(null)
+    try {
+      setMsg({ ok: true, text: await job() })
+    } catch (e) {
+      setMsg({ ok: false, text: errText(e, 'تعذّر التنفيذ') })
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const changeLogo = (file: File) =>
+    run('logo', async () => {
+      await setGiftPartner(b.prefix, b.owner, await uploadArt(file, 'partners'))
+      onSaved()
+      return 'تغيّر الشعار في الصفحة وفي كل دفعات الشركة'
+    })
+
+  const coupons = () =>
+    run('pdf', async () => {
+      if (dead) throw new Error('الدفعة موقوفة أو منتهية — كوبوناتها لا تعمل')
+      /* الجديد وحده: لا يُطبع كودٌ استُخدم. */
+      const codes = (await listBatchCodes(b.id)).filter((c) => !c.used).map((c) => c.code)
+      if (!codes.length) throw new Error('كل أكواد الدفعة مستخدمة')
+      /* دفعةٌ أُنشئت قبل صفحات الشركات: تُسجَّل شركتها قبل أن يُطبع رابطها. */
+      await setGiftPartner(b.prefix, b.owner, null)
+      const { image, box } = await printFace(face)
+      const pdf = couponPdf(
+        image,
+        box,
+        codes.map((c) => giftUrl(c, b.tag)),
+      )
+      saveFile(pdf as BlobPart, 'application/pdf', `كوبونات-فطين-${b.owner}.pdf`)
+      return `${codes.length} كوبون، كل كوبون في صفحة (150×70 مم مع 3 مم للقص)`
+    })
+
+  return (
+    <>
+      <div className="gift-tools">
+        <button className="a-btn go" disabled={busy !== null} onClick={coupons}>
+          {busy === 'pdf' ? 'جارٍ التجهيز…' : 'تنزيل الكوبونات للمطبعة'}
         </button>
-        <button
-          className={stopped ? 'a-btn' : 'a-btn danger'}
-          onClick={() => {
-            if (stopped || armed) {
-              setArmed(false)
-              onToggle()
-            } else setArmed(true)
-          }}
-        >
-          {stopped ? 'تشغيل' : armed ? 'تأكيد الإيقاف' : 'إيقاف'}
-        </button>
-      </td>
-    </tr>
+        <LogoPicker
+          label={b.logo ? 'تغيير الشعار' : 'إضافة الشعار'}
+          busy={busy === 'logo'}
+          onPick={changeLogo}
+        />
+        {msg && <span className={msg.ok ? 'a-ok' : 'a-err'}>{msg.text}</span>}
+      </div>
+      <GiftPreview face={face} code={`${b.prefix}-4K7`} tag={b.tag} />
+    </>
   )
 }
