@@ -17,6 +17,7 @@ import { verifyAppleJws } from './appleJws.mjs'
 import { verifyPlayPurchase } from './googlePlay.mjs'
 import { appleClientSecret, pemFromEnv, revokeWithCode } from './appleSiwa.mjs'
 import { alertPayload, apnsJwt, sendToAll } from './apns.mjs'
+import { appLinkReply } from './appLink.mjs'
 
 const ROOT = resolve(import.meta.dirname, 'dist')
 const PORT = Number(process.env.PORT) || 4173
@@ -458,6 +459,15 @@ async function handle(req, res) {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' }).end()
+    return
+  }
+  const link = appLinkReply({
+    host: req.headers.host,
+    url: req.url,
+    userAgent: req.headers['user-agent'],
+  })
+  if (link) {
+    res.writeHead(link.status, { ...SECURITY_HEADERS, ...link.headers }).end(link.body)
     return
   }
   const urlPath = (req.url ?? '/').split('?')[0]
