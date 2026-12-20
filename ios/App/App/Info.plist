@@ -24,19 +24,9 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- قياسُ إعلانات Meta (طلب علي ١٧ ديسمبر ٢٠٢٦): التثبيت وفتح التطبيق لا غير.
-	     الرقمان من developers.facebook.com وهما علنيّان لا سرّ فيهما. وفارغَين
-	     لا يقوم الـSDK أصلاً (AppDelegate). ومعرّف الإعلانات (IDFA) لا يُقرأ. -->
-	<key>FacebookAppID</key>
-	<string>2240600186871814</string>
-	<key>FacebookClientToken</key>
-	<string>87f230a01036c209d51510ff9ad7bd34</string>
-	<key>FacebookDisplayName</key>
-	<string>فطين</string>
-	<key>FacebookAutoLogAppEventsEnabled</key>
-	<true/>
-	<key>FacebookAdvertiserIDCollectionEnabled</key>
-	<false/>
+	<!-- لا رقم Facebook هنا عمداً (قرار علي ٢٠ ديسمبر ٢٠٢٦): بلا FacebookAppID لا يقوم
+	     الـSDK المشحون مع إضافة الدخول، فلا قياس على الآيفون. إعادتُه تلزمها نافذة ATT
+	     وجواب «نعم» عن التتبّع في App Privacy. وأندرويد يبقى يقيس. -->
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
