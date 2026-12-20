@@ -6,7 +6,7 @@ import { displayName } from '../game/bank'
 import { ScoreBar } from '../components/ScoreBar'
 import { QuestionView } from '../components/QuestionView'
 import { RoundBar } from '../components/RoundBar'
-import { AnswerFace } from '../components/AnswerFace'
+import { AnswerFace, revealedQuestion } from '../components/AnswerFace'
 import { FitAnswer } from '../components/FitAnswer'
 import tiebreakCss from './Tiebreak.css?inline'
 
@@ -38,11 +38,11 @@ export function Tiebreak({ state, dispatch }: { state: GameState; dispatch: (a: 
 
       <div className="q-box grow center-all">
         <div className="s3-inner">
-          <QuestionView q={q} />
+          <QuestionView q={state.s3Revealed ? revealedQuestion(q) : q} />
           {/* كبقيّة الكشوف: الوجه إن كان للجواب صورة، والنصّ يُقاس — مخزون
               الديربي فيه «مشاهير» بصورة الجواب وأمثالٌ طويلة. */}
           {state.s3Revealed && (
-            <AnswerFace q={q}>
+            <AnswerFace q={revealedQuestion(q)}>
               <FitAnswer as="p" className="s3-answer" fitKey={q.answer}>
                 <span className="a-label">الإجابة:</span> {q.answer}
               </FitAnswer>

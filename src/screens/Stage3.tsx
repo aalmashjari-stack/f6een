@@ -5,7 +5,7 @@ import { ScoreBar } from '../components/ScoreBar'
 import { Timer } from '../components/Timer'
 import { useCountdown } from '../components/useCountdown'
 import { QuestionView } from '../components/QuestionView'
-import { AnswerFace } from '../components/AnswerFace'
+import { AnswerFace, revealedQuestion } from '../components/AnswerFace'
 import { FitAnswer } from '../components/FitAnswer'
 import stage3Css from './Stage3.css?inline'
 
@@ -76,9 +76,9 @@ function Stage3Turn({ state, dispatch }: { state: GameState; dispatch: (a: Actio
       <div className="s3-q grow center-all">
         {q ? (
           <div className="s3-inner">
-            <QuestionView q={q} />
+            <QuestionView q={state.s3Revealed ? revealedQuestion(q) : q} />
             {state.s3Revealed && (
-              <AnswerFace q={q}>
+              <AnswerFace q={revealedQuestion(q)}>
                 <FitAnswer as="p" className="s3-answer" fitKey={q.answer}>
                   <span className="a-label">الإجابة:</span> {q.answer}
                 </FitAnswer>
