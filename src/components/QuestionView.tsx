@@ -1,9 +1,7 @@
 import type { Question } from '../game/types'
-import { celebSrc } from '../game/celebs'
 import { firstLetter, isLettersCategory } from '../game/letters'
 import { isEmojiCategory, splitEmojiQuestion } from '../game/emoji'
 import { QuestionText } from './QuestionText'
-import { ZoomablePhoto } from './ZoomablePhoto'
 
 /**
  * مواضيع «أمثال وألغاز» التي تُعرض صدرَ المثل وحده — «من جد وجد…» — فالمطلوب
@@ -25,8 +23,7 @@ const isProverb = (q: Question) => PROVERB_TOPICS.has(q.topic) && /(…|\.\.\.)$
 const PHOTO_PROMPT = 'من صاحب الصورة؟'
 
 /**
- * جسم السؤال — نصٌّ أو صورة. سؤال الصورة يعرضها كبيرةً وفوقها سطرُه السائل،
- * فالصورة هي السؤال.
+ * نصّ السؤال. وصورتُه إن كان مصوَّراً يعرضها `PicLayout` بجانبه.
  *
  * **والسطرُ نصُّ السؤال لا ثابتاً في الشيفرة.** كان مكتوباً «من صاحب الصورة؟»
  * ويُهمل `q.question` كلَّه — فحبس الصورَ في سؤالٍ واحد: لا «من أي مسلسل هذا
@@ -39,12 +36,7 @@ const PHOTO_PROMPT = 'من صاحب الصورة؟'
  */
 export function QuestionView({ q }: { q: Question }) {
   if (q.image) {
-    return (
-      <div className="q-photo-wrap">
-        <div className="q-prompt">{q.question.trim() || PHOTO_PROMPT}</div>
-        <ZoomablePhoto className="q-photo" src={celebSrc(q.image)} />
-      </div>
-    )
+    return <QuestionText>{q.question.trim() || PHOTO_PROMPT}</QuestionText>
   }
   /* فئة «حروف»: الحرف الذي وقفت عليه البلاطة يبقى مع السؤال في التلميح
      نفسه — بلاطةً صغيرة — فلا يُنسى بعد انتقال الشاشة. */

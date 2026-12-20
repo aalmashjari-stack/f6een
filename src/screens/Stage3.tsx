@@ -5,7 +5,9 @@ import { ScoreBar } from '../components/ScoreBar'
 import { Timer } from '../components/Timer'
 import { useCountdown } from '../components/useCountdown'
 import { QuestionView } from '../components/QuestionView'
-import { AnswerFace, revealedQuestion } from '../components/AnswerFace'
+import { revealPic } from '../components/AnswerFace'
+import { PicLayout } from '../components/PicLayout'
+import { celebSrc } from '../game/celebs'
 import { FitAnswer } from '../components/FitAnswer'
 import stage3Css from './Stage3.css?inline'
 
@@ -60,6 +62,8 @@ function Stage3Turn({ state, dispatch }: { state: GameState; dispatch: (a: Actio
     )
   }
 
+  const pic = !q ? null : state.s3Revealed ? revealPic(q) : q.image ? celebSrc(q.image) : null
+
   return (
     <div className="screen">
       {/* صاحبُ الدور يضيء كبسولتَه بدل أن يُكتب اسمه في قرص الوسط: القرصُ صار
@@ -71,41 +75,41 @@ function Stage3Turn({ state, dispatch }: { state: GameState; dispatch: (a: Actio
         turnTeam={state.s3Team}
       />
 
-      <Timer remainingMs={left} totalMs={STAGE3_TIMER_MS} coral />
+      <PicLayout pic={pic}>
+        <Timer remainingMs={left} totalMs={STAGE3_TIMER_MS} coral />
 
-      <div className="s3-q grow center-all">
-        {q ? (
-          <div className="s3-inner">
-            <QuestionView q={state.s3Revealed ? revealedQuestion(q) : q} />
-            {state.s3Revealed && (
-              <AnswerFace q={revealedQuestion(q)}>
+        <div className="s3-q grow center-all">
+          {q ? (
+            <div className="s3-inner">
+              <QuestionView q={q} />
+              {state.s3Revealed && (
                 <FitAnswer as="p" className="s3-answer" fitKey={q.answer}>
                   <span className="a-label">الإجابة:</span> {q.answer}
                 </FitAnswer>
-              </AnswerFace>
-            )}
-          </div>
-        ) : (
-          <p className="q-text fade">نفد الطابور</p>
-        )}
-      </div>
-
-      {!state.s3Revealed ? (
-        <button className="action compact" onClick={() => dispatch({ t: 'S3_REVEAL' })} disabled={!q}>
-          اكشف الإجابة
-        </button>
-      ) : (
-        /* حُذف زر «تمرير»: أثره وأثر ✗ واحد — يحرق السؤال ويتقدّم بلا نقطة.
-           زر ثالث بلا نتيجة مختلفة يسرق وقتاً من ساعة لا تتوقف. */
-        <div className="s3-verdicts">
-          <button className="v correct" onClick={() => dispatch({ t: 'S3_JUDGE', verdict: 'correct' })}>
-            ✓<span className="v-pts tabular">{`+${STAGE3_POINTS}`}</span>
-          </button>
-          <button className="v wrong" onClick={() => dispatch({ t: 'S3_JUDGE', verdict: 'wrong' })}>
-            ✗
-          </button>
+              )}
+            </div>
+          ) : (
+            <p className="q-text fade">نفد الطابور</p>
+          )}
         </div>
-      )}
+
+        {!state.s3Revealed ? (
+          <button className="action compact" onClick={() => dispatch({ t: 'S3_REVEAL' })} disabled={!q}>
+            اكشف الإجابة
+          </button>
+        ) : (
+          /* حُذف زر «تمرير»: أثره وأثر ✗ واحد — يحرق السؤال ويتقدّم بلا نقطة.
+           زر ثالث بلا نتيجة مختلفة يسرق وقتاً من ساعة لا تتوقف. */
+          <div className="s3-verdicts">
+            <button className="v correct" onClick={() => dispatch({ t: 'S3_JUDGE', verdict: 'correct' })}>
+              ✓<span className="v-pts tabular">{`+${STAGE3_POINTS}`}</span>
+            </button>
+            <button className="v wrong" onClick={() => dispatch({ t: 'S3_JUDGE', verdict: 'wrong' })}>
+              ✗
+            </button>
+          </div>
+        )}
+      </PicLayout>
 
       <Stage3Styles />
     </div>
