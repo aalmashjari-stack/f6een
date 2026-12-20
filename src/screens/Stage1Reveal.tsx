@@ -5,11 +5,9 @@ import type { Action } from '../game/reducer'
 import { ScoreBar } from '../components/ScoreBar'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
-import { answerFaceSrc, isBigAnswerPic } from '../components/AnswerFace'
-import { celebSrc } from '../game/celebs'
+import { revealPic } from '../components/AnswerFace'
+import { PicLayout } from '../components/PicLayout'
 import { isCharadeKind, isCharadesCategory } from '../game/charades'
-import { shippedImage } from '../game/shippedImage'
-import { isImageUrl } from '../game/celebs'
 import stage1RevealCss from './Stage1Reveal.css?inline'
 
 /**
@@ -52,73 +50,21 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
      لا شيء لأحد. والفعلُ نفسه (`S1_SCORE`) بفريق صاحب الدور أو بلا فريق. */
   const charade = isCharadesCategory(q.category)
   const ownerPick = picks[owner]
-  /* بوستر العمل مع الكشف (طلب علي ٢٠ سبتمبر ٢٠٢٦: «مع الجواب أظهر بوستر
-     العمل»). ليس وجهاً في دائرة — `AnswerFace` تقصّ مربّعاً من الوسط ولا
-     يصلح لملصقٍ طوليّ — بل صورةٌ كاملة بمقاس `.rv-photo` نفسه الذي تعرض به
-     البطاقة صورةَ السؤال، والعنوان تحتها. والمفتاح المجهول يُتجاهَل كما في
-     `AnswerFace`: لا ملصقَ خيرٌ من إطارٍ فارغ. */
-  const posterKey = charade ? q.answerImage : undefined
-  const poster = posterKey ? (isImageUrl(posterKey) ? posterKey : shippedImage(posterKey)) : null
-  /* وجهُ الإجابة هنا بارتفاع البطاقة كلّها في طرفها (طلب علي ١٨ أكتوبر ٢٠٢٦،
-     دائرةٌ رسمها على لقطة): بجانب الاسم وحده كان بقطر سطرٍ واحد. وسؤالُ
-     الصورة والتمثيل لهما صورتهما فلا وجه. */
-  const face = !q.image && !charade ? answerFaceSrc(q) : null
-  const big = face !== null && isBigAnswerPic(face)
+  /* ومعها بوستر العمل في «ولا كلمة» (طلب علي ٢٠ سبتمبر ٢٠٢٦) — في الإطار نفسه. */
+  const pic = revealPic(q)
 
   return (
-    <div className={'screen' + (big ? ' screen--big' : '')}>
+    <div className="screen">
       <ScoreBar
         onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })}
         teams={state.teams}
         turnTeam={owner}
       />
 
-      {big && (
-        <div className="rv-big">
-          <img
-            src={face}
-            alt=""
-            onError={(e) => {
-              e.currentTarget.style.display = 'none'
-            }}
-          />
-        </div>
-      )}
-
-      <div className={'rv-card' + (face && !big ? ' rv-card--face' : '')}>
-        {face && !big && (
-          <img
-            className="rv-face rv-face-side"
-            src={face}
-            alt=""
-            onError={(e) => {
-              e.currentTarget.style.display = 'none'
-            }}
-          />
-        )}
-        <div className="rv-card-body">
-          {q.image ? (
-            <img
-              className="rv-photo"
-              src={celebSrc(q.image)}
-              alt=""
-              onError={(e) => {
-                e.currentTarget.style.display = 'none'
-              }}
-            />
-          ) : charade ? (
-            poster ? (
-              <img
-                className="rv-photo rv-poster"
-                src={poster}
-                alt=""
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none'
-                }}
-              />
-            ) : (
-              <div className="rv-q">الكلمة كانت</div>
-            )
+      <PicLayout pic={pic}>
+        <div className="rv-card">
+          {charade ? (
+            !pic && <div className="rv-q">الكلمة كانت</div>
           ) : (
             <div className={'rv-q' + questionSizeSuffix(q.question)}>{q.question}</div>
           )}
@@ -140,70 +86,70 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
             <FitAnswer className="rv-a">{q.answer}</FitAnswer>
           )}
         </div>
-      </div>
 
-      {/* حُذف شريط «قرار الحكم» في ٢٥ أغسطس ٢٠٢٦ بقرار علي: «مسوية زحمة
+        {/* حُذف شريط «قرار الحكم» في ٢٥ أغسطس ٢٠٢٦ بقرار علي: «مسوية زحمة
           عالفاضي». وهو كذلك — «من أصاب؟» فوقه يوجّه السؤال إلى الحكم،
           والبطاقتان تحته هما القرار نفسه. */}
-      {/* «نقطة» لا «نقاط» مع العشرين والثلاثين (تصحيح علي)، و«نقاط» مع العشر:
+        {/* «نقطة» لا «نقاط» مع العشرين والثلاثين (تصحيح علي)، و«نقاط» مع العشر:
           العربية تجمع من ثلاثة إلى عشرة وتُفرد بعدها. */}
-      <div className="eyebrow center rv-ask">
-        {charade ? `هل أصاب ${ownerPick.label}؟` : 'من أجاب؟'} — {points} {points > 10 ? 'نقطة' : 'نقاط'}
-      </div>
-
-      {charade ? (
-        <div className="pick-cards grow">
-          <button className="pick pick-yes" onClick={() => dispatch({ t: 'S1_SCORE', team: owner })}>
-            <span className="pk-name">أصاب</span>
-            <span className="pk-delta">
-              <span className="pk-from tabular">{ownerPick.from}</span>
-              <span className="pk-arrow" aria-hidden="true">
-                ←
-              </span>
-              <span className="pk-to tabular">{ownerPick.to}</span>
-            </span>
-          </button>
-          <button className="pick pick-no" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
-            <span className="pk-name">أخطأ</span>
-            <span className="pk-delta">
-              <span className="pk-from tabular">{ownerPick.from}</span>
-              <span className="pk-arrow" aria-hidden="true">
-                ←
-              </span>
-              <span className="pk-to tabular">{ownerPick.from}</span>
-            </span>
-          </button>
+        <div className="eyebrow center rv-ask">
+          {charade ? `هل أصاب ${ownerPick.label}؟` : 'من أجاب؟'} — {points} {points > 10 ? 'نقطة' : 'نقاط'}
         </div>
-      ) : (
-        <div className="pick-cards grow">
-          {picks.map(({ team, label, from, to }) => (
-            <button
-              key={team}
-              className={'pick pick-team team-' + team}
-              onClick={() => dispatch({ t: 'S1_SCORE', team })}
-            >
-              <span className="pk-name">{label}</span>
+
+        {charade ? (
+          <div className="pick-cards grow">
+            <button className="pick pick-yes" onClick={() => dispatch({ t: 'S1_SCORE', team: owner })}>
+              <span className="pk-name">أصاب</span>
               <span className="pk-delta">
-                <span className="pk-from tabular">{from}</span>
+                <span className="pk-from tabular">{ownerPick.from}</span>
                 <span className="pk-arrow" aria-hidden="true">
                   ←
                 </span>
-                <span className="pk-to tabular">{to}</span>
+                <span className="pk-to tabular">{ownerPick.to}</span>
               </span>
             </button>
-          ))}
-        </div>
-      )}
+            <button className="pick pick-no" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
+              <span className="pk-name">أخطأ</span>
+              <span className="pk-delta">
+                <span className="pk-from tabular">{ownerPick.from}</span>
+                <span className="pk-arrow" aria-hidden="true">
+                  ←
+                </span>
+                <span className="pk-to tabular">{ownerPick.from}</span>
+              </span>
+            </button>
+          </div>
+        ) : (
+          <div className="pick-cards grow">
+            {picks.map(({ team, label, from, to }) => (
+              <button
+                key={team}
+                className={'pick pick-team team-' + team}
+                onClick={() => dispatch({ t: 'S1_SCORE', team })}
+              >
+                <span className="pk-name">{label}</span>
+                <span className="pk-delta">
+                  <span className="pk-from tabular">{from}</span>
+                  <span className="pk-arrow" aria-hidden="true">
+                    ←
+                  </span>
+                  <span className="pk-to tabular">{to}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
-      {/* «لم يجب أحد» (صياغة علي، بعد «لا أحد أصاب» ثمّ «لا أحد أجاب»): بابُ
+        {/* «لم يجب أحد» (صياغة علي، بعد «لا أحد أصاب» ثمّ «لا أحد أجاب»): بابُ
           الخروج من جنسه. عاد بعد أن ذهب في ٣ سبتمبر: بالخيارين السابقين كان «أخطأ» يكفي، وبثلاثة
           نتائج لا بدّ من بابٍ لِمن لم يُصب أحدٌ عنده. وهو أصغر لأنّه الأندر.
           وفي «ولا كلمة» يغني عنه «أخطأ». */}
-      {!charade && (
-        <button className="pick-none" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
-          لم يجب أحد
-        </button>
-      )}
+        {!charade && (
+          <button className="pick-none" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
+            لم يجب أحد
+          </button>
+        )}
+      </PicLayout>
 
       <style>{stage1RevealCss}</style>
     </div>

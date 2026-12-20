@@ -352,22 +352,6 @@ body::after {
 }
 
 .action-note { text-align: center; color: var(--text-3); font-size: clamp(12px, 1.6vw, 15px); margin-top: -4px; }
-
-/* ===================== سؤال الصورة (من صاحب الصورة؟) ===================== */
-/* الصورة هي السؤال — تُعرض داخل إطارها بلا قصّ (contain) لأنّ صور المشاهير
-   عمودية غالباً، والوجه لا يُقصّ. الارتفاع محدودٌ بـ vh فيبقى للمؤقّت والزر مكان. */
-.q-photo-wrap {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: clamp(6px, 1.4dvh, 14px); width: 100%; height: 100%;
-  flex: 1 1 auto; min-height: 0;
-}
-/* التوسيط يظهر أثرُه حين يلتفّ السطر سطرين — والسطرُ صار نصَّ السؤال، فقد
-   يطول: «من أي مسلسل خليجي هذا المشهد؟». سطرٌ واحد لا يتغيّر (الحاوية
-   تنكمش على محتواها بـalign-items: center). */
-.q-prompt {
-  flex: none; text-align: center;
-  font-weight: 800; font-size: clamp(18px, 2.6vw, 28px); color: var(--cream);
-}
 /* بطاقة السؤال صفٌّ أفقي في كل الشاشات، فلو تُرك التلميح على حاله لحاذى المثل
    بجواره: «أكمل المثل من جد وجد…» سطراً واحداً. :has يقلبها عموداً حين يوجد
    التلميح وحده — وهو أخفّ من غلافٍ جديد يلفّهما، إذ الغلاف يصير أبَ .q-text
@@ -398,47 +382,6 @@ body::after {
   .q-hint { font-size: clamp(9px, 2dvh, 13px); margin-bottom: 2px; }
   .q-letter { font-size: clamp(14px, 4dvh, 20px); }
 }
-/* الصورة تتقلّص داخل حاويتها (flex-shrink) فلا تفيض مهما ضاق الارتفاع، وسقفٌ
-   بـ vh يمنعها أن تتضخّم على شاشةٍ طويلة. contain لأنّ الوجوه لا تُقصّ. */
-.q-photo {
-  flex: 0 1 auto; min-height: 0;
-  /* السقف من الحاوية أولاً (100%) ثم من الصورة نفسها (٤٨٠px هو مقاسها الأصلي،
-     وما فوقه تمدّدٌ ضبابي). لا سقف بـvh: الشاشة العريضة القصيرة كانت تعطيها
-     ٤٦vh فتفيض على البطاقة والزرّ تحتها، والطويلة تحبسها دون ما تسعه. */
-  max-height: min(100%, 480px); max-width: 100%; width: auto; height: auto;
-  object-fit: contain; border-radius: 16px; box-shadow: var(--lift); background: var(--surface-2);
-}
-/* صورةٌ أصغر في شاشتَي الكشف — تحلّ محلّ نصّ السؤال فوق الإجابة.
-   تنكمش مع الشاشة (flex:0 1 auto) لا تصمد بمقاسها: بـ٢٢٠px ثابتة كانت تدفع
-   بطاقتَي التنقيط تحت حافة الشاشة على شاشة عريضة قصيرة. */
-.rv-photo, .reveal-photo {
-  display: block; margin-inline: auto; max-width: 100%; width: auto; height: auto;
-  flex: 0 1 auto; min-height: 0;
-  max-height: min(30dvh, 220px); border-radius: 14px; box-shadow: var(--lift);
-  object-fit: contain;
-}
-
-/* صفُّ الإجابة المصوَّرة (`answerImage`) — الوجه إلى **جانب** الاسم لا محلَّ
-   السؤال. البطاقة تحمل السؤال فوقهما، فالرصُّ الرأسيّ كان يدفع «من أجاب؟»
-   خارج الشاشة القصيرة. والاسم يبقى الأكبر: الصورة تُسنده ولا تزاحمه.
-   وهنا لا في الشاشتين: `.rv-photo` نفسُها هاجرت إلى هنا لأنّ كشفَ الجماعيّ
-   وكشفَ الديربي يعرضان الصورة نفسها بقاعدتين لا واحدة. */
-.rv-answer-row {
-  display: flex; align-items: center; justify-content: center;
-  gap: clamp(10px, 2vw, 28px); min-width: 0; max-width: 100%;
-}
-/* قطر الوجه لا يتجاوز سطر الاسم على الشاشة القصيرة: الاسم نحو 9dvh
-   (سطره ~11dvh)، فوجهٌ بـ16dvh كان يرفع الصفّ فوق الاسم بثلث، والبطاقة
-   تنكمش (flex 0 1 auto) وتقصّ من طرفيها المتوسَّطين — فيختفي أعلى السؤال
-   وأسفل الوجه (بلاغ علي ١٩ سبتمبر ٢٠٢٦، قيس على 844×390). وعلى الشاشة
-   الطويلة يحكم 11vw والسقف كما كانا. */
-.rv-face {
-  flex: 0 0 auto;
-  width: clamp(40px, min(11vw, 10dvh), 132px); aspect-ratio: 1;
-  object-fit: cover; border-radius: 50%;
-  border: 2px solid var(--gold); box-shadow: var(--lift);
-}
-.rv-answer-row .rv-a, .rv-answer-row .a-text { min-width: 0; }
 
 /* ===================== عناصر عامة ===================== */
 .eyebrow {

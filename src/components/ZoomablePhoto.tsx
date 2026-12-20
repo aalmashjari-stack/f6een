@@ -6,18 +6,11 @@ import zoomablePhotoCss from './ZoomablePhoto.css?inline'
 /**
  * صورة السؤال — تكبر بضغطة.
  *
- * سؤال «من صاحب الصورة؟» الصورةُ فيه هي السؤال نفسه لا زينةً عليه، وسقفُها
- * ٤٨٠px يضيق على مجلسٍ يجلس بعضه بعيداً عن الشاشة. فيضغطها الحكم فتملأ
+ * سؤال «من صاحب الصورة؟» الصورةُ فيه هي السؤال نفسه لا زينةً عليه، وإطارُها
+ * يضيق على مجلسٍ يجلس بعضه بعيداً عن الشاشة. فيضغطها الحكم فتملأ
  * الشاشة، وضغطةٌ أخرى تُرجعها.
  *
- * الوسم `img` يبقى ابناً مباشراً لحاويته ولا يُلَفّ بزرّ: مقاسه محكومٌ
- * بـflex وسقفٍ محسوبين في theme.css (`flex:0 1 auto; max-height:min(100%,480px)`)،
- * وأيُّ غلافٍ بينهما يبطل الحساب فتفيض الصورة على الزرّ تحتها. ولهذا الغلاف
- * `display:contents` والدلالةُ تُعطى بـrole وtabIndex.
- *
- * والدلالة سطرٌ تحت الصورة لا شارةٌ فوقها: الصورة تتوسّط حاويتها بعرضٍ
- * متغيّر (object-fit:contain)، فشارةٌ معلّقة على زاوية الحاوية تطفو بعيداً
- * عن الصورة في الصور الضيّقة. والسطر يخاطب المجلس كما يخاطب الحكم.
+ * ومقاسُها من إطار `PicLayout`، وفي التكبير تظهر كاملةً بلا قصّ.
  *
  * المؤقّت لا يتوقّف خلف الطبقة — مقصود: ساعة «الحق ما تلحق» لا تتوقّف أبداً
  * (SPEC §٦)، والتكبير ضغطةٌ تكلّف وقتاً كأيّ ضغطةٍ سواها.
@@ -35,7 +28,15 @@ function retrySrc(src: string, attempt: number): string {
   return src + (src.includes('?') ? '&' : '?') + 'r=' + attempt
 }
 
-export function ZoomablePhoto({ src, className }: { src: string; className: string }) {
+export function ZoomablePhoto({
+  src,
+  className,
+  onLoad,
+}: {
+  src: string
+  className: string
+  onLoad: (width: number, height: number) => void
+}) {
   const [zoomed, setZoomed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -83,6 +84,7 @@ export function ZoomablePhoto({ src, className }: { src: string; className: stri
         className={className + ' photo-tap'}
         src={retrySrc(src, attempt)}
         onError={onError}
+        onLoad={(e) => onLoad(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
         alt=""
         role="button"
         tabIndex={0}

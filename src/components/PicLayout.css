@@ -1,0 +1,66 @@
+/*
+  أنماط PicLayout — تُحمَّل نصّاً (`?inline`) وتُحقن في <style> داخل المكوّن نفسه:
+  لا تُطبَّق إلّا وهو معروض، وموضعُها بعد ملفّات السمات يحسم التعادل لصالحها.
+*/
+.pic-layout {
+  flex:1 1 0; min-height:0; min-width:0;
+  display:flex; align-items:stretch;
+  row-gap:inherit; column-gap:clamp(14px, 2.4vw, 36px);
+}
+/* 58dvh عرضاً = نسبة صورة كيرت أنغل على شاشة الجوال الأفقيّ (لقطة علي)؛ والارتفاع
+   منها بـ0.72، ولا يتجاوز ما تحت شريط النتيجة. وسقفُ 36vw للآيباد. */
+.pic-frame {
+  --pic-w:min(36vw, 58dvh);
+  position:relative; isolation:isolate; overflow:hidden; box-sizing:border-box;
+  flex:none; align-self:center;
+  width:var(--pic-w); height:min(100%, calc(var(--pic-w) / .72));
+  border:3px solid var(--festival-ink); border-radius:clamp(14px, 3dvh, 28px);
+  background:var(--surface-2); box-shadow:var(--lift);
+  animation:pop-in .5s var(--ease-spring) .1s both;
+}
+html[data-skin] .pic-frame .pic-img {
+  position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  border:0; border-radius:0; box-shadow:none; background:none;
+}
+/* أعلى قليلاً من الوسط: الطوليّة تُقصّ من أسفلها لا من الرأس. */
+.pic-frame.crop .pic-img { object-fit:cover; object-position:50% 20%; }
+.pic-frame:is(.whole, .plain) .pic-img { object-fit:contain; }
+.pic-frame.plain { background:#fff; }
+.pic-frame.loading img { opacity:0; }
+.pic-back {
+  position:absolute; inset:-8%; width:116%; height:116%; z-index:-1;
+  object-fit:cover; filter:blur(22px) brightness(.97);
+}
+/* سطر «اضغط الصورة لتكبيرها» داخل الإطار: تحته كان يأخذ من ارتفاعها. */
+.pic-frame .photo-tap-hint {
+  position:absolute; bottom:8px; left:50%; transform:translateX(-50%); white-space:nowrap;
+  padding:2px 12px; border-radius:999px; background:rgba(20,20,20,.6); color:#fff;
+}
+
+.pic-side {
+  flex:1 1 0; min-width:0; min-height:0; gap:inherit;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+/* العمود أضيق من الشاشة، فشعار الراعي كان يركب على الزرّ: الزرّ يبدأ من جهة الصورة. */
+html[data-skin] body .screen .pic-side .s1-action-row:has(.sponsor-mark) > .action { align-self:flex-start; margin-inline:0; }
+html[data-skin] .pic-side .sponsor-mark img { height:clamp(60px, min(24dvh, 12vw), 200px); }
+/* كشف الجولة الجماعية: البطاقة والزرّان يتقاسمان العمود. */
+html[data-skin] body .screen .pic-side > .rv-card { flex:1.3 1 0; max-height:none; }
+html[data-skin] body .screen .pic-side > .pick-cards { flex:1 1 0; }
+html[data-skin] body .screen .pic-side > .rv-ask { margin-block-start:0; }
+@media (max-height:480px) {
+  .pic-side { row-gap:7px; }
+  .pic-frame .photo-tap-hint { display:none; }
+  html[data-skin] body .screen .pic-side > .rv-card { gap:4px; }
+  html[data-skin] body .screen .pic-side > .pick-cards { flex:0 0 70px; min-height:0; }
+}
+/* الشاشة الطوليّة (الموقع على الجوال والآيباد): لا عرضَ لعمودين، فالصورة فوق بالنسبة نفسها. */
+@media (orientation:portrait) {
+  .pic-layout { flex-direction:column; row-gap:clamp(10px, 1.8dvh, 22px); }
+  .pic-frame { --pic-w:min(50vw, 18dvh); height:calc(var(--pic-w) / .72); }
+  .pic-side { row-gap:clamp(6px, 1.4dvh, 18px); }
+  html[data-skin] body .screen .pic-side > .rv-card { flex:0 0 auto; }
+  html[data-skin] body .screen .pic-side > :is(.mark-cards, .pick-cards) { min-height:0; }
+  html[data-skin] body .screen .pic-side > .pick-none { margin-top:0; }
+}
+@media (prefers-reduced-motion:reduce) { .pic-frame { animation:none; } }

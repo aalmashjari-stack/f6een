@@ -1,10 +1,5 @@
 /* في صفّ زرّ «اكشف الإجابة»: أسفلُ الشعار على أسفل الزرّ، وحافّتُه اليسرى
    على حافّة بطاقة السؤال، والسطرُ فوقه يرتفع بجانب المؤقّت. لا يلتقط اللمس. */
-.s1-action-row {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
 .sponsor-mark {
   position: absolute;
   left: 0;

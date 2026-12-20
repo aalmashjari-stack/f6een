@@ -11,8 +11,8 @@ import { ScoreBar } from '../components/ScoreBar'
 import { play } from '../audio/sfx'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
-import { AnswerFace } from '../components/AnswerFace'
-import { celebSrc } from '../game/celebs'
+import { revealPic } from '../components/AnswerFace'
+import { PicLayout } from '../components/PicLayout'
 import stage2RevealCss from './Stage2Reveal.css?inline'
 
 /**
@@ -45,67 +45,54 @@ export function Stage2Reveal({ state, dispatch }: { state: GameState; dispatch: 
     <div className="screen s2-reveal-screen">
       <ScoreBar onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })} teams={state.teams} />
 
-      {q.image ? (
-        <img
-          className="reveal-photo"
-          src={celebSrc(q.image)}
-          alt=""
-          onError={(e) => {
-            e.currentTarget.style.display = 'none'
-          }}
-        />
-      ) : (
+      <PicLayout pic={revealPic(q)}>
         <div className={'reveal-q center fade' + questionSizeSuffix(q.question)}>{q.question}</div>
-      )}
-      <div className="reveal-a">
-        <span className="a-label">الإجابة</span>
-        {/* الوجه يجاور الاسم — السؤال نصٌّ قائمٌ فوقهما، بخلاف `q.image`
-            التي تحلّ محلّ النصّ. */}
-        <AnswerFace q={q}>
+        <div className="reveal-a">
+          <span className="a-label">الإجابة</span>
           <FitAnswer as="span" className="a-text">
             {q.answer}
           </FitAnswer>
-        </AnswerFace>
-      </div>
+        </div>
 
-      <div className="mark-cards grow">
-        {[0, 1].map((ti) => {
-          const team = ti as TeamId
-          const mark = state.s2Marks[team]
-          return (
-            <div key={ti} className={'mcard team-' + team + ' ' + mark}>
-              <span className="mc-team">{state.teams[team].name}</span>
-              <span className="mc-name">{nameOf(team)}</span>
+        <div className="mark-cards grow">
+          {[0, 1].map((ti) => {
+            const team = ti as TeamId
+            const mark = state.s2Marks[team]
+            return (
+              <div key={ti} className={'mcard team-' + team + ' ' + mark}>
+                <span className="mc-team">{state.teams[team].name}</span>
+                <span className="mc-name">{nameOf(team)}</span>
 
-              <div className="mc-choices">
-                {(['صح', 'غلط'] as const).map((m) => {
-                  const on = mark === m
-                  return (
-                    <button
-                      key={m}
-                      className={'choice ' + (m === 'صح' ? 'ok' : 'no') + (on ? ' on' : '')}
-                      aria-pressed={on}
-                      // الضغط على المضيء يُلغيه: التراجع بضغطة واحدة بلا دورة كاملة
-                      onClick={() => {
-                        // التراجع لا صوت له — الصوت إعلانُ نتيجة، وإلغاؤها ليس نتيجة
-                        if (!on) play(m === 'صح' ? 'correct' : 'wrong')
-                        dispatch({ t: 'S2_SET_MARK', who: team, mark: on ? 'صمت' : m })
-                      }}
-                    >
-                      <span className="c-label">{LABEL[m]}</span>
-                      <span className="c-pts tabular">{PTS[m]}</span>
-                    </button>
-                  )
-                })}
+                <div className="mc-choices">
+                  {(['صح', 'غلط'] as const).map((m) => {
+                    const on = mark === m
+                    return (
+                      <button
+                        key={m}
+                        className={'choice ' + (m === 'صح' ? 'ok' : 'no') + (on ? ' on' : '')}
+                        aria-pressed={on}
+                        // الضغط على المضيء يُلغيه: التراجع بضغطة واحدة بلا دورة كاملة
+                        onClick={() => {
+                          // التراجع لا صوت له — الصوت إعلانُ نتيجة، وإلغاؤها ليس نتيجة
+                          if (!on) play(m === 'صح' ? 'correct' : 'wrong')
+                          dispatch({ t: 'S2_SET_MARK', who: team, mark: on ? 'صمت' : m })
+                        }}
+                      >
+                        <span className="c-label">{LABEL[m]}</span>
+                        <span className="c-pts tabular">{PTS[m]}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
 
-      <button className="action compact" onClick={() => dispatch({ t: 'S2_NEXT_ROUND' })}>
-        الجولة التالية
-      </button>
+        <button className="action compact" onClick={() => dispatch({ t: 'S2_NEXT_ROUND' })}>
+          الجولة التالية
+        </button>
+      </PicLayout>
 
       <style>{stage2RevealCss}</style>
     </div>
