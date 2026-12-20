@@ -7,7 +7,14 @@ describe('الصورة داخل الإطار الثابت', () => {
     expect(picFit('/assets/celeb-x-Ab12.jpg', 480, 480)).toBe('crop')
   })
   it('العلم والشعار والسلعة كاملة على أبيض، والخريطة والسيّارة كاملتان', () => {
-    for (const k of ['pic-flag-kw', 'pic-club-x', 'product-x', 'big-product-x'])
+    for (const k of [
+      'pic-flag-kw',
+      'pic-club-x',
+      'product-x',
+      'big-product-x',
+      'big-kw-logo-arabi',
+      'big-kw-zain',
+    ])
       expect(picFit(`/assets/${k}.jpg`, 800, 800)).toBe('plain')
     for (const k of ['pic-loc-x', 'pic-car-x']) expect(picFit(`/assets/${k}.jpg`, 800, 800)).toBe('whole')
   })

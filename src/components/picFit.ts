@@ -8,7 +8,8 @@ export const PIC_RATIO = 0.72
 /* الأشخاص: الوجه في الوسط، فالقصّ لا يُضيع الجواب مهما عرضت الصورة. */
 const PEOPLE = /^(celeb|pic-face|pic-got|big-wwe)-/
 /* ما يضيع جوابُه بقصّ طرفه: علمٌ، شعار، سلعةٌ تُعرَف بشكلها، خريطةٌ، سيّارة. */
-const PLAIN = /^(pic-(flag|club|logo|beauty|fashion)|(big-)?product)-/
+const PLAIN =
+  /^(pic-(flag|club|logo|beauty|fashion)|(big-)?product|big-kw-(logo|viva|zain|malaga|lazio|karamah|esteghlal|kuwait-qadsia|qadsia-yarmouk|six-clubs|iraq-iran))\b/
 const WHOLE = /^pic-(loc|car)-/
 
 /** القصّ هو الأصل (طلب علي)؛ وتبقى كاملةً إن كان القصّ يأكل أكثر من ثلثها. */
