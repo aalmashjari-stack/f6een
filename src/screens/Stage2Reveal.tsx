@@ -11,7 +11,7 @@ import { ScoreBar } from '../components/ScoreBar'
 import { play } from '../audio/sfx'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
-import { AnswerFace } from '../components/AnswerFace'
+import { AnswerFace, revealedQuestion } from '../components/AnswerFace'
 import { celebSrc } from '../game/celebs'
 import stage2RevealCss from './Stage2Reveal.css?inline'
 
@@ -33,7 +33,7 @@ const LABEL: Record<Exclude<Mark, 'صمت'>, string> = {
 }
 
 export function Stage2Reveal({ state, dispatch }: { state: GameState; dispatch: (a: Action) => void }) {
-  const q = state.currentQuestion!
+  const q = revealedQuestion(state.currentQuestion!)
   const sel = state.s2Sel!
   const nameOf = (team: TeamId) => state.teams[team].players[sel[team]]?.name ?? ''
   /* النقاط من الثوابت لا مكتوبةً باليد — و«بطل الديربي» مضاعفة. */

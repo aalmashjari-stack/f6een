@@ -54,3 +54,12 @@ export function answerFaceSrc(q: Question): string | null {
 export function isBigAnswerPic(src: string): boolean {
   return /(^|\/)big-[^/]*$/.test(src)
 }
+
+/** سؤالُ صورةٍ له صورةُ إجابةٍ كبيرة: بعد الكشف تحلّ الكاملةُ محلَّ المظلّلة (طلب
+    علي ٢٠ ديسمبر ٢٠٢٦: «في الجواب حط الصورة كاملة من غير التظليل»). وتُرفع
+    `answerImage` معها وإلّا ظهرت الصورةُ نفسها ثانيةً وجهاً بجانب الاسم. وما
+    سوى ذلك يعود كما هو. */
+export function revealedQuestion(q: Question): Question {
+  const full = q.image ? answerFaceSrc(q) : null
+  return full && isBigAnswerPic(full) ? { ...q, image: full, answerImage: undefined } : q
+}

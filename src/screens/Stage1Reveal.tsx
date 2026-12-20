@@ -61,9 +61,11 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
   const poster = posterKey ? (isImageUrl(posterKey) ? posterKey : shippedImage(posterKey)) : null
   /* وجهُ الإجابة هنا بارتفاع البطاقة كلّها في طرفها (طلب علي ١٨ أكتوبر ٢٠٢٦،
      دائرةٌ رسمها على لقطة): بجانب الاسم وحده كان بقطر سطرٍ واحد. وسؤالُ
-     الصورة والتمثيل لهما صورتهما فلا وجه. */
-  const face = !q.image && !charade ? answerFaceSrc(q) : null
-  const big = face !== null && isBigAnswerPic(face)
+     الصورة والتمثيل لهما صورتهما فلا وجه — إلّا الكبيرة مع سؤال الصورة: تحلّ
+     محلَّ صورته المظلّلة (طلب علي ٢٠ ديسمبر ٢٠٢٦، فئة «منتجات»). */
+  const answerPic = charade ? null : answerFaceSrc(q)
+  const big = answerPic !== null && isBigAnswerPic(answerPic)
+  const face = big || !q.image ? answerPic : null
 
   return (
     <div className={'screen' + (big ? ' screen--big' : '')}>
@@ -73,7 +75,7 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
         turnTeam={owner}
       />
 
-      {big && (
+      {face && big && (
         <div className="rv-big">
           <img
             src={face}
@@ -97,7 +99,7 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
           />
         )}
         <div className="rv-card-body">
-          {q.image ? (
+          {q.image && !big ? (
             <img
               className="rv-photo"
               src={celebSrc(q.image)}
