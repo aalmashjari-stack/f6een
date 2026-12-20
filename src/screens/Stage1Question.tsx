@@ -4,7 +4,9 @@ import type { Action } from '../game/reducer'
 import { ScoreBar } from '../components/ScoreBar'
 import { Timer } from '../components/Timer'
 import { useCountdown } from '../components/useCountdown'
+import { PicLayout } from '../components/PicLayout'
 import { QuestionView } from '../components/QuestionView'
+import { celebSrc } from '../game/celebs'
 import { SponsorMark } from '../components/SponsorMark'
 import { STAGE1_CHARADE_MS, isCharadesCategory } from '../game/charades'
 import stage1QuestionCharadeCss from './Stage1Question.charade.css?inline'
@@ -76,33 +78,31 @@ export function Stage1Question({ state, dispatch }: { state: GameState; dispatch
         turnTeam={owner}
       />
 
-      <div className={'s1-question-body' + (q.image ? ' photo' : '')}>
-        {/* في سؤال الصورة يتجاور السؤال والمؤقّت أفقياً حتى يبقى الوجه كبيراً
-            من غير أن يهبط المؤقّت فوق زر الحكم. سؤال النص يحتفظ بترتيبه الرأسي. */}
-        <div className={'q-box s1q' + (q.image ? ' s1q-photo' : '')}>
+      <PicLayout pic={q.image ? celebSrc(q.image) : null}>
+        <div className="q-box s1q">
           <QuestionView q={q} />
         </div>
 
-        <div className={'timer-stage' + (q.image ? '' : ' grow')}>
-          <Timer remainingMs={consultLeft} totalMs={total} size={q.image ? 'md' : 'lg'} />
+        <div className="timer-stage grow">
+          <Timer remainingMs={consultLeft} totalMs={total} size="lg" />
         </div>
-      </div>
 
-      {/* زرّ واحد يسمّي الخطوة التالية (القسم ١٠): الحكم يكشف بعد أن تُقال
+        {/* زرّ واحد يسمّي الخطوة التالية (القسم ١٠): الحكم يكشف بعد أن تُقال
           الإجابة شفهياً — انتهاء المؤقّت لا يكشف شيئاً بنفسه.
           ولا يسمّي الزرُّ فريقاً بعد اليوم (٥ سبتمبر ٢٠٢٦): «من أجاب؟» سؤالُ
           الشاشة التالية، فتسميةُ صاحب الدور هنا تُجيب عنه قبل أن يُطرح. */}
-      <div className="stack gap-s">
-        {/* الشعار في صفّ الزرّ نفسه: أسفلُه على أسفل الزرّ وحافّتُه على حافّة
+        <div className="stack gap-s">
+          {/* الشعار في صفّ الزرّ نفسه: أسفلُه على أسفل الزرّ وحافّتُه على حافّة
             بطاقة السؤال — لا في زاوية الشاشة (علي ١٤ ديسمبر). */}
-        <div className="s1-action-row">
-          <button className="action compact" onClick={() => dispatch({ t: 'S1_TO_REVEAL' })}>
-            اكشف الإجابة
-          </button>
-          <SponsorMark category={q.category} />
+          <div className="s1-action-row">
+            <button className="action compact" onClick={() => dispatch({ t: 'S1_TO_REVEAL' })}>
+              اكشف الإجابة
+            </button>
+            <SponsorMark category={q.category} />
+          </div>
+          <div className="action-note">اضغط بعد أن يجيب أحد الفريقين</div>
         </div>
-        <div className="action-note">اضغط بعد أن يجيب أحد الفريقين</div>
-      </div>
+      </PicLayout>
 
       <style>{stage1QuestionCss}</style>
     </div>

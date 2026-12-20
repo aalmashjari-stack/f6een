@@ -353,7 +353,7 @@ html[data-skin] .s3-q::after { content: none; display: none; }
    وانسحقت الصورة إلى أربعين بكسلاً. فيبقى الغلافُ على حاله، ويُصحَّح
    الميلُ عند صاحبه: صندوقُ السؤال هو من ينمو، والمؤقّت يأخذ مقاسَ محتواه.
    وسؤال الصورة لا يُمَسّ — له حسابُه في Stage1Question.tsx. */
-html[data-skin] .q-box.s1q:not(.s1q-photo) {
+html[data-skin] .q-box.s1q {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
@@ -384,17 +384,7 @@ html[data-skin] .q-text {
 }
 html[data-skin] .q-text.long { font-size: clamp(15px, min(2.6vw, 4.5dvh), 29px); }
 html[data-skin] .q-text.xlong { font-size: clamp(14px, min(2.2vw, 3.9dvh), 25px); }
-html[data-skin] body .screen .q-prompt {
-  color: var(--n-ink-2);
-  font-size: clamp(13px, min(1.8vw, 2.6dvh), 20px);
-  font-weight: 700;
-}
 html[data-skin] .q-hint { color: var(--n-ink-3); }
-html[data-skin] .q-photo {
-  border: 0;
-  border-radius: var(--n-r3);
-  box-shadow: var(--n-e1);
-}
 
 /* ─── ٧. المؤقّت ─────────────────────────────────────────────────────── */
 /* رقمٌ عارٍ وشريطٌ رفيع تحته — لا بطاقة ولا إطار. المؤقّت يقول الوقت ولا

@@ -133,7 +133,7 @@ body .screen .action.sub{border:0;background:transparent;color:var(--festival-pu
 body .screen .q-box,body .screen .s3-q{position:relative;overflow:visible;border:4px solid var(--festival-ink);border-radius:42px 14px 42px 14px;background:var(--festival-white);box-shadow:10px 11px 0 var(--festival-mint);clip-path:none}
 body .screen .q-box::before,body .screen .s3-q::before{content:'';position:absolute;top:-13px;inset-inline-start:8%;width:86px;height:24px;background:rgba(255,212,71,.78);transform:rotate(-4deg);z-index:2}
 body .screen .q-box::after,body .screen .s3-q::after{content:'؟';position:absolute;inset-inline-end:18px;bottom:-28px;color:var(--festival-pink);font-size:clamp(72px,11vw,150px);font-weight:800;line-height:1;opacity:.28;pointer-events:none}
-body .screen .q-text,body .screen .q-photo-wrap{position:relative;z-index:1;color:var(--festival-ink)} body .screen .q-hint{position:relative;z-index:1} body .screen .q-photo{border:4px solid var(--festival-ink);border-radius:26px;box-shadow:7px 8px 0 var(--festival-yellow)}
+body .screen .q-text{position:relative;z-index:1;color:var(--festival-ink)} body .screen .q-hint{position:relative;z-index:1}
 body .screen .ring-timer{width:clamp(150px,19vw,230px);height:clamp(112px,15dvh,155px);aspect-ratio:auto;display:grid;grid-template-rows:1fr auto;place-items:center;padding:13px 18px 16px;border:4px solid var(--festival-ink);border-radius:28px 8px 28px 8px;background:var(--festival-yellow);box-shadow:8px 9px 0 var(--festival-purple);transform:rotate(-1deg)}
 body .screen .ring-timer::before{display:none} body .screen .ring-timer svg{display:none}
 body .screen .ring-timer .secs{position:static;grid-row:1;color:var(--festival-purple)!important;font-size:clamp(42px,8dvh,82px);transform:none}
@@ -310,82 +310,18 @@ body .screen .s3-verdicts { gap:clamp(18px,2.6vw,32px); }
 body .screen .timer-stage,
 body .screen .s3-inner { gap:clamp(18px,2.8dvh,30px); }
 body .screen .timer-stage { padding-block:clamp(8px,1.5dvh,16px); }
-
-/* سؤال الصورة — قاعدة واحدة لكل بطاقاته (الجولة الجماعية، الديربي، الحق ما
-   تلحق). كانت البطاقة flex:none بأرضية ٥٢vh والصورة بسقف ٤٦vh: أرقامٌ من
-   الشاشة لا من البطاقة، فمجموع الشاشة يتجاوز ارتفاعها ولا تمرير يُنقذه —
-   البطاقة تُقصّ في الديربي، وتركب على الإجابة في الحق ما تلحق.
-   الآن البطاقة تقتسم ما تبقّى (flex:1 1 0) والصورة تنكمش داخلها، فالفائض
-   مستحيلٌ هندسياً لا مضبوطٌ بمقاسٍ مخمَّن. */
-body .screen :is(.q-box,.s3-q):has(.q-photo-wrap) {
-  flex:1 1 0;
-  min-height:0;
-  max-height:none;
-  display:flex;
-  /* stretch لا center: ابن البطاقة يرث ارتفاعها المحسوم فينتقل الضيق إلى
-     الصورة داخله. بـcenter يبقى ارتفاعه ارتفاعَ محتواه، فلا تنكمش الصورة
-     أبداً وتفيض على ما تحتها — وهذا بالضبط ما كان يحدث في الحق ما تلحق. */
-  align-items:stretch;
-  justify-content:center;
-}
-body .screen :is(.q-box,.s3-q):has(.q-photo-wrap) .q-photo-wrap {
-  flex:1 1 auto;
-  height:100%;
-  min-height:0;
-}
-
-
-/* شاشة سؤال الصورة تتنازل عن هوائها قبل أن تتنازل عن الوجه: الصورة هي السؤال،
-   وإن نزلت تحت المئة بكسل لم يعد يُقرأ من آخر المجلس. الحشوة والفجوة هنا أضيق
-   من بقية الشاشات، وحشوة البطاقة أضيق ما تكون لأن للصورة إطارها الخاص أصلاً. */
-body .screen:not(.setup):not(.end):has(.q-photo-wrap) {
-  padding:clamp(14px,2.2vw,30px);
-  gap:clamp(10px,1.6dvh,20px);
-}
-body .screen :is(.q-box,.s3-q):has(.q-photo-wrap) {
-  padding:clamp(10px,1.6dvh,22px) clamp(14px,2.4vw,28px);
-}
 /* الأسطر التي تُقرأ مرّة واحدة (شرح الزرّ، وقاعدة المبادرة في
    الديربي) تذهب كاملةً على الشاشة القصيرة متى كان في الشاشة وجهٌ يُعرَّف —
    حذفٌ لا تصغير، فالوجه هو ما لا يُقرأ إن صغر. «من أصاب؟» تبقى: هي السؤال
    الموجَّه إلى الحكم لا شرحاً له. */
-@media (max-height:820px) {
-  body .screen:has(.q-photo-wrap) .action-note,
-  body .screen:has(.reveal-photo) .eyebrow { display:none; }
-}
 /* صورة الكشف تُحذف كلها على الشاشة القصيرة. ما دون ستمئة وعشرين بكسلاً لا
    يبقى لها بعد الإجابة وبطاقات التنقيط إلا عشرات البكسلات — وجهٌ بهذا الحجم
    لا يُعرَّف، وقد رآه المجلس كبيراً في شاشة السؤال قبل ثوانٍ. الإجابة
    والتنقيط هما ما يلزم هنا، وما تحرّر من مكانها يذهب إليهما. */
-@media (max-height:620px) {
-  body .screen .rv-photo,
-  body .screen .reveal-photo { display:none; }
-  /* والحق ما تلحق مثلها لحظة الكشف: الصورة والإجابة في بطاقة واحدة، فإن
-     ضاقت البطاقة ذهبت الصورة وبقيت الإجابة — والساعة لا تتوقف. */
-  body .screen .s3-q:has(.s3-answer) .q-photo { display:none; }
-}
 
 /* جوال أفقي في سؤال الصورة: رقائق السياق (التصنيف · المستوى · لا تشاور)
    معلوماتٌ تُقرأ مرّة، والوجه لا يُقرأ أصلاً إن نزل تحت الخمسين. الرقائق تذهب
    وأسماء المتبارزين تصغر — والباقي كله للوجه. */
-@media (max-height:480px) {
-  body .screen:has(.q-photo-wrap) .rd { display:none; }
-  body .screen:has(.q-photo-wrap) .s2-versus .p { font-size:clamp(15px,2.2vw,22px); }
-  body .screen:has(.q-photo-wrap) .s2-versus .vs { font-size:clamp(12px,1.6vw,16px); }
-}
-
-/* في الجولة الجماعية وحدها يتجاور سؤال الصورة والمؤقّت. يلغي هذا الغلافُ
-   الأرضية العامة للبطاقة المصوّرة، لأن ارتفاع الصف نفسه صار هو الحدّ الآمن. */
-body .screen .s1-question-body.photo .q-box.s1q-photo {
-  /* تحتضن الصورة ولا تتمدّد على المسار: بـflex:1 1 0 كانت البطاقة ١٠٠٨ بكسلاً
-     لصورة عرضها ٤٤٨ — صندوقٌ أبيض ثلثاه فراغ، والمؤقّت منفيٌّ عند الحافة
-     اليسرى. الصورة لا تكبر بذلك (ارتفاعُ الصفّ هو ما يحدّها) لكن الاثنين
-     يُقرآن كتلةً واحدةً في وسط الشاشة. نظيرتها في Stage2Question.tsx. */
-  flex:0 1 auto;
-  min-height:0;
-  max-height:none;
-}
-body .screen .s1-question-body.photo .q-photo-wrap { height:100%; width:auto; min-width:0; }
 body .screen .rv-card,
 body .screen .reveal-a,
 body .screen .interval-card,
