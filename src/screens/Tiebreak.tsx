@@ -6,7 +6,9 @@ import { displayName } from '../game/bank'
 import { ScoreBar } from '../components/ScoreBar'
 import { QuestionView } from '../components/QuestionView'
 import { RoundBar } from '../components/RoundBar'
-import { AnswerFace, revealedQuestion } from '../components/AnswerFace'
+import { revealPic } from '../components/AnswerFace'
+import { PicLayout } from '../components/PicLayout'
+import { celebSrc } from '../game/celebs'
 import { FitAnswer } from '../components/FitAnswer'
 import tiebreakCss from './Tiebreak.css?inline'
 
@@ -31,48 +33,46 @@ export function Tiebreak({ state, dispatch }: { state: GameState; dispatch: (a: 
   return (
     <div className="screen">
       <ScoreBar onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })} teams={state.teams} />
-      <RoundBar
-        title="سؤال حاسم"
-        chips={[state.currentCategory && displayName(state.currentCategory), q.level]}
-      />
+      <PicLayout pic={state.s3Revealed ? revealPic(q) : q.image ? celebSrc(q.image) : null}>
+        <RoundBar
+          title="سؤال حاسم"
+          chips={[state.currentCategory && displayName(state.currentCategory), q.level]}
+        />
 
-      <div className="q-box grow center-all">
-        <div className="s3-inner">
-          <QuestionView q={state.s3Revealed ? revealedQuestion(q) : q} />
-          {/* كبقيّة الكشوف: الوجه إن كان للجواب صورة، والنصّ يُقاس — مخزون
-              الديربي فيه «مشاهير» بصورة الجواب وأمثالٌ طويلة. */}
-          {state.s3Revealed && (
-            <AnswerFace q={revealedQuestion(q)}>
+        <div className="q-box grow center-all">
+          <div className="s3-inner">
+            <QuestionView q={q} />
+            {state.s3Revealed && (
               <FitAnswer as="p" className="s3-answer" fitKey={q.answer}>
                 <span className="a-label">الإجابة:</span> {q.answer}
               </FitAnswer>
-            </AnswerFace>
-          )}
-        </div>
-      </div>
-
-      {!state.s3Revealed ? (
-        <button className="action compact" onClick={() => dispatch({ t: 'S3_REVEAL' })}>
-          اكشف الإجابة
-        </button>
-      ) : (
-        <div className="stack gap-s">
-          <div className="tb-picks">
-            {[0, 1].map((ti) => (
-              <button
-                key={ti}
-                className="tb"
-                onClick={() => dispatch({ t: 'TIEBREAK_PICK', team: ti as TeamId })}
-              >
-                أصاب {state.teams[ti].name}
-              </button>
-            ))}
+            )}
           </div>
-          <button className="action sub" onClick={() => dispatch({ t: 'TIEBREAK_PICK', team: 'none' })}>
-            لا أحد أصاب — سؤال آخر
-          </button>
         </div>
-      )}
+
+        {!state.s3Revealed ? (
+          <button className="action compact" onClick={() => dispatch({ t: 'S3_REVEAL' })}>
+            اكشف الإجابة
+          </button>
+        ) : (
+          <div className="stack gap-s">
+            <div className="tb-picks">
+              {[0, 1].map((ti) => (
+                <button
+                  key={ti}
+                  className="tb"
+                  onClick={() => dispatch({ t: 'TIEBREAK_PICK', team: ti as TeamId })}
+                >
+                  أصاب {state.teams[ti].name}
+                </button>
+              ))}
+            </div>
+            <button className="action sub" onClick={() => dispatch({ t: 'TIEBREAK_PICK', team: 'none' })}>
+              لا أحد أصاب — سؤال آخر
+            </button>
+          </div>
+        )}
+      </PicLayout>
 
       <style>{tiebreakCss}</style>
     </div>
