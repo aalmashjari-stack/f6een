@@ -49,3 +49,6 @@
   display: flex;
   flex-direction: column;
 }
+
+/* قبل أن يُسمع المقطع. */
+.timer-stage.waiting .ring-timer { opacity:.35; }

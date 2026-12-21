@@ -219,6 +219,7 @@ export function Audit() {
       answer: cur.answer,
       image: cur.image,
       answerImage: cur.answer_image,
+      clip: cur.clip,
     })
   }
 
@@ -421,6 +422,7 @@ export function Audit() {
                         answer: a,
                         image,
                         answerImage,
+                        clip: cur.clip,
                       })
                       setEditing(null)
                     },

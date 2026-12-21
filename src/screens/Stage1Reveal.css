@@ -189,3 +189,7 @@
   .pick { transition:none; }
   .pick:hover { transform:none; }
 }
+
+/* صوتُ السؤال و«لم يجب أحد» في صفٍّ واحد. */
+.rv-foot { display:flex; align-items:center; justify-content:center; gap:clamp(12px, 2.4vw, 32px); flex:none; }
+html[data-skin] body .screen .rv-foot > .pick-none { margin:0; }

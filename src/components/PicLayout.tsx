@@ -11,11 +11,20 @@ import picLayoutCss from './PicLayout.css?inline'
  * نصفَ صورةٍ 720×1000 في الفئة نفسها. وبلا صورة يعود الأبناء كما هم، فلا يتغيّر
  * شيءٌ في سؤال النصّ.
  */
-export function PicLayout({ pic, children }: { pic: string | null; children: ReactNode }) {
-  if (!pic) return <>{children}</>
+export function PicLayout({
+  pic,
+  media,
+  children,
+}: {
+  pic: string | null
+  /** بطاقة مقطع السؤال (`ClipPlayer`): تأخذ مكان الصورة. */
+  media?: ReactNode
+  children: ReactNode
+}) {
+  if (!pic && !media) return <>{children}</>
   return (
     <div className="pic-layout">
-      <PicFrame src={pic} />
+      {media ?? <PicFrame src={pic!} />}
       <div className="pic-side">{children}</div>
       <style>{picLayoutCss}</style>
     </div>

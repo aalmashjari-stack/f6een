@@ -465,6 +465,8 @@ export interface AdminQuestionEdit {
   image: string | null
   /** صورةُ الإجابة — تظهر في الكشف لا في السؤال. */
   answer_image: string | null
+  /** رابط مقطع السؤال — قد يغيب: قاعدةٌ لم تُرقَّ بعد. */
+  clip?: string | null
   family: string | null
   origin: 'bank' | 'override' | 'new'
   updated_at: string
@@ -492,6 +494,7 @@ export interface QuestionInput {
   answer: string
   image?: string | null
   answerImage?: string | null
+  clip?: string | null
 }
 
 /** معرّف فارغ = سؤال جديد يُولَّد له `ADM####`. يُرجع المعرّف. */
@@ -505,6 +508,8 @@ export async function saveQuestion(q: QuestionInput): Promise<string> {
     p_answer: q.answer,
     p_image: q.image ?? null,
     p_answer_image: q.answerImage ?? null,
+    /* بلا مقطع لا يُذكر الوسيط: فالحفظ يعمل على قاعدةٍ لم تُرقَّ بعد. */
+    ...(q.clip ? { p_clip: q.clip } : {}),
   })
   if (error) throw new Error(translate(error.message))
   return data as string

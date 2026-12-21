@@ -1,3 +1,4 @@
+import { CLIP_IMAGE_KEY, isVideoClip } from '../../game/clips'
 import { useEffect, useMemo, useState } from 'react'
 import {
   type AdminQuestionEdit,
@@ -406,6 +407,7 @@ export function Questions() {
                   ) : (
                     r.q.question
                   )}
+                  {r.q.clip && <span className="muted"> · {isVideoClip(r.q.clip) ? 'فيديو' : 'صوت'}</span>}
                 </td>
                 {/* وجهُ الإجابة يجاور الإجابة لا السؤال — هناك يظهر في اللعب. */}
                 <td>
@@ -452,7 +454,7 @@ export function Questions() {
           existing={rows.map((r) => ({
             id: r.q.id,
             question: r.q.question,
-            image: r.q.image,
+            image: r.q.image ?? (r.q.clip ? CLIP_IMAGE_KEY : undefined),
             answerImage: r.q.answerImage,
           }))}
           onClose={() => setImporting(false)}
