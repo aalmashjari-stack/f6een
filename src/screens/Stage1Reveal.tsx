@@ -72,7 +72,11 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
         turnTeam={owner}
       />
 
-      <PicLayout pic={pic} media={q.clip && !pic ? <ClipPlayer key={q.id} src={q.clip} /> : undefined}>
+      <PicLayout
+        pic={pic}
+        media={q.clip && !pic ? <ClipPlayer key={q.id} src={q.clip} /> : undefined}
+        clip={!!q.clip}
+      >
         <div className="rv-card">
           {charade ? (
             !pic && <div className="rv-q">الكلمة كانت</div>

@@ -85,7 +85,7 @@ export function Stage1Question({ state, dispatch }: { state: GameState; dispatch
         turnTeam={owner}
       />
 
-      <PicLayout pic={q.image ? celebSrc(q.image) : null} media={player}>
+      <PicLayout pic={q.image ? celebSrc(q.image) : null} media={player} clip={!!q.clip}>
         <div className="q-box s1q">
           <QuestionView q={q} />
         </div>

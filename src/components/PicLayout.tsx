@@ -14,16 +14,19 @@ import picLayoutCss from './PicLayout.css?inline'
 export function PicLayout({
   pic,
   media,
+  clip,
   children,
 }: {
   pic: string | null
   /** بطاقة مقطع السؤال (`ClipPlayer`): تأخذ مكان الصورة. */
   media?: ReactNode
+  /** سؤالٌ بمقطع: حدٌّ وزاويةٌ واحدة ومحاذاةٌ مع البطاقة (`.clip-q`). */
+  clip?: boolean
   children: ReactNode
 }) {
   if (!pic && !media) return <>{children}</>
   return (
-    <div className="pic-layout">
+    <div className={'pic-layout' + (clip ? ' clip-q' : '')}>
       {media ?? <PicFrame src={pic!} />}
       <div className="pic-side">{children}</div>
       <style>{picLayoutCss}</style>
