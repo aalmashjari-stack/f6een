@@ -139,6 +139,18 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 }
 
+/** إطار «معاينة السؤال» في اللوحة: وحده يُعرض في إطار، ومن الموقع نفسه لا غيره.
+    لا جلسة فيه ولا زرّ يكتب شيئاً، فلا نقرةَ تُسرق منه. */
+const FRAMED_PAGE = join(ROOT, 'question-preview.html')
+const FRAMED_HEADERS = {
+  ...SECURITY_HEADERS,
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': SECURITY_HEADERS['Content-Security-Policy'].replace(
+    "frame-ancestors 'none'",
+    "frame-ancestors 'self'",
+  ),
+}
+
 function safeJoin(urlPath) {
   let decoded
   try {
@@ -511,7 +523,7 @@ async function handle(req, res) {
   }
 
   const headers = {
-    ...SECURITY_HEADERS,
+    ...(path === FRAMED_PAGE ? FRAMED_HEADERS : SECURITY_HEADERS),
     'Content-Type': TYPES[extname(path).toLowerCase()] ?? 'application/octet-stream',
     'Cache-Control': cacheFor(urlPath),
     'Accept-Ranges': 'bytes',

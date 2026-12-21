@@ -1,0 +1,5 @@
+/* حوافّ الآيفون الأفقيّ (الأذن وشريط المنزل): `env()` أصفارٌ داخل الإطار، فتُكتب
+   هنا بمقاسها لأنّها تضيّق السؤال فعلاً في التطبيق. */
+html[data-device="phone"] #root { padding: 0 59px 21px; }
+html[data-device="phone"] body .quit-corner { margin-inline-start: 59px; margin-block-end: 21px; }
+html[data-device="phone"]:has(.pic-layout) body .quit-corner { margin-inline: auto; margin-block-end: 0; }

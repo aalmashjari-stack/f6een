@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ZoomablePhoto } from './ZoomablePhoto'
 import { picFit, type PicFit } from './picFit'
 import picLayoutCss from './PicLayout.css?inline'
@@ -27,7 +27,9 @@ export function PicLayout({
   if (!pic && !media) return <>{children}</>
   return (
     <div className={'pic-layout' + (clip ? ' clip-q' : '')}>
-      {media ?? <PicFrame src={pic!} />}
+      {/* `key`: صورةٌ جديدة إطارٌ جديد. كانت الحالة تُصفَّر في `useEffect`، وصورةٌ
+          محفوظة في المتصفّح تصل قبله فيمحو خبرَ وصولها وتبقى مخفيّة. */}
+      {media ?? <PicFrame key={pic} src={pic!} />}
       <div className="pic-side">{children}</div>
       <style>{picLayoutCss}</style>
     </div>
@@ -36,7 +38,6 @@ export function PicLayout({
 
 function PicFrame({ src }: { src: string }) {
   const [fit, setFit] = useState<PicFit | null>(null)
-  useEffect(() => setFit(null), [src])
   return (
     <div className={'pic-frame ' + (fit ?? 'loading')}>
       {fit === 'whole' && <img className="pic-back" src={src} alt="" aria-hidden="true" />}

@@ -1,5 +1,5 @@
 import { CLIP_IMAGE_KEY, isVideoClip } from '../../game/clips'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   type AdminQuestionEdit,
   bankMode,
@@ -13,9 +13,11 @@ import {
 import { questionsToCsv } from '../../lib/importQuestions'
 import { type Row, type Source, merge } from '../questionRows'
 import { LEVELS } from '../../game/levels'
+import type { Question } from '../../game/types'
 import { useBank, useLoad } from '../shared'
 import { QThumb, QuestionForm } from '../QuestionForm'
 import { ImportDialog } from '../ImportDialog'
+import { QuestionPreview } from '../QuestionPreview'
 
 const PAGE = 60
 
@@ -35,6 +37,8 @@ export function Questions() {
   const [source, setSource] = useState<Source | ''>('')
   const [limit, setLimit] = useState(PAGE)
   const [editing, setEditing] = useState<Row | 'new' | null>(null)
+  const [previewing, setPreviewing] = useState<Question | null>(null)
+  const closePreview = useCallback(() => setPreviewing(null), [])
   const [importing, setImporting] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
   /* المحدَّد بمعرّفاته لا بمواضعه: الصفوف تتبدّل مع التصفية والترقيم. */
@@ -353,7 +357,7 @@ export function Questions() {
             <col style={{ width: 220 }} />
             <col style={{ width: 140 }} />
             <col style={{ width: 82 }} />
-            <col style={{ width: 158 }} />
+            <col className="q-acts-col" />
           </colgroup>
           <thead>
             <tr>
@@ -424,6 +428,9 @@ export function Questions() {
                 <td>{r.q.level}</td>
                 <td className="mid">
                   <span className="a-acts">
+                    <button className="a-btn" onClick={() => setPreviewing(r.q)}>
+                      معاينة
+                    </button>
                     <button className="a-btn" onClick={() => setEditing(r)}>
                       تعديل
                     </button>
@@ -465,6 +472,8 @@ export function Questions() {
           }}
         />
       )}
+
+      {previewing && <QuestionPreview q={previewing} onClose={closePreview} />}
 
       {editing && (
         <QuestionForm
