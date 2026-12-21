@@ -56,6 +56,8 @@ export default defineConfig({
         k: resolve(import.meta.dirname, 'k.html'),
         // صفحة كوبون المشروع المتعاون: `/gift#الكود` — مستقلّة كـ`k.html`.
         gift: resolve(import.meta.dirname, 'gift.html'),
+        // إطار «معاينة» في لسان الأسئلة: شاشتا السؤال والكشف بسمات اللعبة.
+        questionPreview: resolve(import.meta.dirname, 'question-preview.html'),
       },
     },
   },
