@@ -7,6 +7,7 @@ import { useCountdown } from '../components/useCountdown'
 import { PicLayout } from '../components/PicLayout'
 import { QuestionView } from '../components/QuestionView'
 import { celebSrc } from '../game/celebs'
+import { ClipPlayer } from '../components/ClipPlayer'
 import { SponsorMark } from '../components/SponsorMark'
 import { STAGE1_CHARADE_MS, isCharadesCategory } from '../game/charades'
 import stage1QuestionCharadeCss from './Stage1Question.charade.css?inline'
@@ -30,7 +31,13 @@ export function Stage1Question({ state, dispatch }: { state: GameState; dispatch
 
   // ينتهي الوقت فينتظر التطبيق بلا مؤقّت (الخطوة ٤ في القسم ٤): المتحدّث يجيب
   // شفهياً، والحكم يكشف حين يفرغ.
-  const consultLeft = useCountdown(total, true, undefined, state.timerEndsAt)
+  // وسؤالُ المقطع لا يبدأ وقتُه قبل أن يُسمع مرّةً كاملة.
+  const waiting = !!q.clip && state.timerEndsAt === null
+  const consultLeft = useCountdown(total, !waiting, undefined, state.timerEndsAt)
+
+  const player = q.clip ? (
+    <ClipPlayer key={q.id} src={q.clip} onDone={() => dispatch({ t: 'S1_CLIP_DONE', at: Date.now() })} />
+  ) : undefined
 
   if (charade) {
     return (
@@ -78,12 +85,14 @@ export function Stage1Question({ state, dispatch }: { state: GameState; dispatch
         turnTeam={owner}
       />
 
-      <PicLayout pic={q.image ? celebSrc(q.image) : null}>
+      <PicLayout pic={q.image ? celebSrc(q.image) : null} media={player} clip={!!q.clip}>
         <div className="q-box s1q">
           <QuestionView q={q} />
         </div>
 
-        <div className="timer-stage grow">
+        {/* سؤال المقطع: المؤقّت واقفٌ باهتاً على 45 حتى ينتهي المقطع — فلا تقفز
+            الشاشة حين يبدأ، ويُعرف أنّ الوقت لم يُحسب. */}
+        <div className={'timer-stage grow' + (waiting ? ' waiting' : '')}>
           <Timer remainingMs={consultLeft} totalMs={total} size="lg" />
         </div>
 

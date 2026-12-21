@@ -4,6 +4,7 @@ import { setCategoryArt } from '../components/categoryArt'
 import { setCategoryInfo } from '../components/categoryInfo'
 import { setCategoryGroups, setCategoryOrder } from '../components/categoryGroups'
 import { LEVELS } from '../game/levels'
+import { rowImage } from '../game/clips'
 import type { Level, Question } from '../game/types'
 
 /**
@@ -28,6 +29,8 @@ interface Row {
   image: string | null
   /** صورةٌ تظهر مع الإجابة لا مع السؤال. قد تغيب — قاعدةٌ لم تُرقَّ بعد. */
   answer_image?: string | null
+  /** رابط مقطع السؤال. قد يغيب — قاعدةٌ لم تُرقَّ بعد. */
+  clip?: string | null
   /** الموضوع المصرَّح به — يمنع سؤالين جوابهما واحد في جلسة. قد يغيب. */
   family?: string | null
 }
@@ -47,6 +50,7 @@ interface BankPayload {
 function toQuestion(r: Row): Question | null {
   if (!r?.question_id || !r.question || !r.answer) return null
   if (!LEVELS.includes(r.level as Level)) return null
+  const image = rowImage(r)
   return {
     id: r.question_id,
     category: r.category,
@@ -54,8 +58,9 @@ function toQuestion(r: Row): Question | null {
     topic: r.topic ?? '',
     question: r.question,
     answer: r.answer,
-    ...(r.image ? { image: r.image } : {}),
+    ...(image ? { image } : {}),
     ...(r.answer_image ? { answerImage: r.answer_image } : {}),
+    ...(r.clip ? { clip: r.clip } : {}),
     ...(r.family ? { family: r.family } : {}),
   }
 }

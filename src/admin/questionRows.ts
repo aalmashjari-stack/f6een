@@ -1,4 +1,5 @@
 import type { AdminQuestionEdit } from '../lib/admin'
+import { rowImage } from '../game/clips'
 import { isImageUrl } from '../game/celebs'
 import { shippedImage } from '../game/shippedImage'
 import type { Question } from '../game/types'
@@ -79,6 +80,7 @@ export function resolveImage(image: string): string | null {
 }
 
 function toQuestion(e: AdminQuestionEdit): Question {
+  const image = rowImage(e)
   return {
     id: e.question_id,
     category: e.category,
@@ -86,8 +88,9 @@ function toQuestion(e: AdminQuestionEdit): Question {
     topic: e.topic ?? '',
     question: e.question,
     answer: e.answer,
-    ...(e.image ? { image: e.image } : {}),
+    ...(image ? { image } : {}),
     ...(e.answer_image ? { answerImage: e.answer_image } : {}),
+    ...(e.clip ? { clip: e.clip } : {}),
     ...(e.family ? { family: e.family } : {}),
   }
 }

@@ -6,6 +6,8 @@ import { ScoreBar } from '../components/ScoreBar'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
 import { revealPic } from '../components/AnswerFace'
+import { ClipPlayer } from '../components/ClipPlayer'
+import { isVideoClip } from '../game/clips'
 import { PicLayout } from '../components/PicLayout'
 import { isCharadeKind, isCharadesCategory } from '../game/charades'
 import stage1RevealCss from './Stage1Reveal.css?inline'
@@ -52,6 +54,15 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
   const ownerPick = picks[owner]
   /* ومعها بوستر العمل في «ولا كلمة» (طلب علي ٢٠ سبتمبر ٢٠٢٦) — في الإطار نفسه. */
   const pic = revealPic(q)
+  /* المقطع يأخذ مكان الصورة في الكشف، وصورةُ الإجابة إن وُجدت أولى به: فيبقى
+     للصوت زرٌّ صغير، والفيديو لا يُعاد. */
+  const miniClip = !!pic && !!q.clip && !isVideoClip(q.clip)
+
+  const nobody = (
+    <button className="pick-none" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
+      لم يجب أحد
+    </button>
+  )
 
   return (
     <div className="screen">
@@ -61,7 +72,11 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
         turnTeam={owner}
       />
 
-      <PicLayout pic={pic}>
+      <PicLayout
+        pic={pic}
+        media={q.clip && !pic ? <ClipPlayer key={q.id} src={q.clip} /> : undefined}
+        clip={!!q.clip}
+      >
         <div className="rv-card">
           {charade ? (
             !pic && <div className="rv-q">الكلمة كانت</div>
@@ -144,11 +159,16 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
           الخروج من جنسه. عاد بعد أن ذهب في ٣ سبتمبر: بالخيارين السابقين كان «أخطأ» يكفي، وبثلاثة
           نتائج لا بدّ من بابٍ لِمن لم يُصب أحدٌ عنده. وهو أصغر لأنّه الأندر.
           وفي «ولا كلمة» يغني عنه «أخطأ». */}
-        {!charade && (
-          <button className="pick-none" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
-            لم يجب أحد
-          </button>
-        )}
+        {/* وزرُّ إعادة الصوت بجانبه لا فوقه: صفٌّ زائد كان يأكل من مقاس الإجابة. */}
+        {!charade &&
+          (miniClip ? (
+            <div className="rv-foot">
+              <ClipPlayer key={q.id} src={q.clip!} compact />
+              {nobody}
+            </div>
+          ) : (
+            nobody
+          ))}
       </PicLayout>
 
       <style>{stage1RevealCss}</style>

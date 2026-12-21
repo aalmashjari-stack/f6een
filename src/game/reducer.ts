@@ -42,6 +42,8 @@ export type Action =
      المؤقّت. ضغطةُ الحكم لا مؤقّت: اختيارُ الممثّل والمسحُ لا يُحاسَب عليهما
      الفريق (SPEC §٤ «ولا كلمة»). */
   | { t: 'S1_CHARADE_START'; at?: number }
+  /* انتهى المقطع أوّل مرّة (أو تعذّر تشغيله) ← يبدأ التشاور. */
+  | { t: 'S1_CLIP_DONE'; at: number }
   | { t: 'S1_TO_REVEAL' } // انتهى التشاور وأجاب صاحب الدور ← كشف
   | { t: 'S1_SCORE'; team: TeamId | null }
   | { t: 'S2_TO_REVEAL' } // انتهى مؤقت الديربي ← كشف
@@ -83,7 +85,9 @@ const scriptIds = (s: GameState): string[] =>
 const scripted = (s: GameState, id: string | undefined, category?: string): Question | null => {
   if (!id || s.askedQuestionIds.includes(id)) return null
   const q = playableById(id)
-  return q && (category === undefined || q.category === category) ? q : null
+  /* بلا فئة = الديربي أو الحسم: سؤالٌ صار بمقطعٍ منذ اللعبة الأولى لا يصلح لهما. */
+  if (!q || (category === undefined && q.clip)) return null
+  return category === undefined || q.category === category ? q : null
 }
 
 /** قوالب ممنوعة الآن: ما ظهر في الجلسة + ما ينتظر دوره في طابور الحق ما تلحق. */
@@ -158,6 +162,10 @@ const addScore = (s: GameState, team: TeamId, delta: number, stage: StageKey): G
   return { ...s, teams, stagePoints: { ...s.stagePoints, [stage]: bucket } }
 }
 
+/** موعدُ انتهاء التشاور — وسؤالُ المقطع يبدأ وقتُه بعد أن يُسمع (`S1_CLIP_DONE`). */
+const consultEndsAt = (q: Question | null, at: number | undefined): number | null =>
+  at === undefined || q?.clip ? null : at + STAGE1_CONSULT_MS
+
 export function reducer(state: GameState | null, action: Action): GameState | null {
   switch (action.t) {
     case 'START':
@@ -202,7 +210,7 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
       if (isCharadesCategory(action.category)) return { ...next, timerEndsAt: null, phase: 'stage1-charade' }
       return {
         ...next,
-        timerEndsAt: action.at === undefined ? null : action.at + STAGE1_CONSULT_MS,
+        timerEndsAt: consultEndsAt(q, action.at),
         phase: 'stage1-question',
       }
     }
@@ -211,7 +219,7 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
       if (!state || state.phase !== 'stage1-letter') return state
       return {
         ...state,
-        timerEndsAt: action.at === undefined ? null : action.at + STAGE1_CONSULT_MS,
+        timerEndsAt: consultEndsAt(state.currentQuestion, action.at),
         phase: 'stage1-question',
       }
     }
@@ -223,6 +231,13 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
         timerEndsAt: action.at === undefined ? null : action.at + STAGE1_CHARADE_MS,
         phase: 'stage1-question',
       }
+    }
+
+    case 'S1_CLIP_DONE': {
+      /* «أعد المقطع» لا يعيد الوقت: الموعد يُكتب مرّةً واحدة. */
+      if (!state || state.phase !== 'stage1-question' || !state.currentQuestion?.clip) return state
+      if (state.timerEndsAt !== null) return state
+      return { ...state, timerEndsAt: action.at + STAGE1_CONSULT_MS }
     }
 
     case 'S1_TO_REVEAL': {
