@@ -5,8 +5,8 @@
  *
  * ١) يستدعي `backup.snapshot()` بمستخدم `backup_reader` (لا يملك غيرها)، ويكتب
  *    ملفَّ JSON لكلّ جدول في `$OUT_DIR` — الصيغةُ نفسها التي ينتجها db:backup.
- * ٢) يقارن صور دلو art بما في R2 (`$R2_ART_LISTING`، قائمةٌ من `aws s3api`)،
- *    وينزّل إلى `$ART_DIR` الجديدَ والمتغيّرَ حجمُه وحده — فلا يُستهلك حدُّ
+ * ٢) يقارن صور دلو art ومقاطع دلو clips بما في R2 (`$R2_ART_LISTING`
+ *    و`$R2_CLIPS_LISTING`، من `aws s3api`)، وينزّل إلى `$ART_DIR` و`$CLIPS_DIR` الجديدَ والمتغيّرَ حجمُه وحده — فلا يُستهلك حدُّ
  *    الخروج المجّانيّ في Supabase (5 غ.ب) بإعادة تنزيل 200 م.ب كلّ ليلة.
  *
  * التشفيرُ والرفع في سير العمل نفسه (age وaws). وهذا السكربت لا يطبع إلّا
@@ -18,8 +18,18 @@ import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import pg from 'pg'
 
-const { BACKUP_DB_URL, SUPABASE_URL, OUT_DIR, ART_DIR, R2_ART_LISTING, REPORT, RUN_JSON } = process.env
-for (const [k, v] of Object.entries({ BACKUP_DB_URL, SUPABASE_URL, OUT_DIR, ART_DIR, R2_ART_LISTING })) {
+const { BACKUP_DB_URL, SUPABASE_URL, OUT_DIR, REPORT, RUN_JSON } = process.env
+const { ART_DIR, R2_ART_LISTING, CLIPS_DIR, R2_CLIPS_LISTING } = process.env
+const required = {
+  BACKUP_DB_URL,
+  SUPABASE_URL,
+  OUT_DIR,
+  ART_DIR,
+  R2_ART_LISTING,
+  CLIPS_DIR,
+  R2_CLIPS_LISTING,
+}
+for (const [k, v] of Object.entries(required)) {
   if (!v) {
     console.error(`ينقص ${k}`)
     process.exit(1)
@@ -54,33 +64,44 @@ writeFileSync(
   JSON.stringify({ at: new Date().toISOString(), tables: summary }, null, 2),
 )
 
-/* الصور: ما ليس في R2 بالحجم نفسه. */
-const listing = JSON.parse(readFileSync(R2_ART_LISTING, 'utf8') || '[]') ?? []
-const inR2 = new Map(listing.map(([key, size]) => [key.replace(/^art\//, ''), Number(size)]))
 const base = SUPABASE_URL.replace(/\/$/, '')
-const artDir = resolve(ART_DIR)
-mkdirSync(artDir, { recursive: true })
 
-let fetched = 0
-let failed = 0
-for (const { name, size } of snap['storage.objects'] ?? []) {
-  if (inR2.get(name) === Number(size)) continue
-  const dest = resolve(artDir, name)
-  if (!dest.startsWith(artDir + '/')) continue
-  const res = await fetch(
-    `${base}/storage/v1/object/public/art/${name.split('/').map(encodeURIComponent).join('/')}`,
-  )
-  if (!res.ok || !res.body) {
-    failed++
-    console.error(`  ✗ صورة (${res.status})`)
-    continue
+/** ينزّل من الدلو ما ليس في R2 بالحجم نفسه، ويعيد الأعداد. */
+async function pull(bucket, objects, listingFile, outDir) {
+  const listing = JSON.parse(readFileSync(listingFile, 'utf8') || '[]') ?? []
+  const inR2 = new Map(listing.map(([key, size]) => [key.slice(bucket.length + 1), Number(size)]))
+  const root = resolve(outDir)
+  mkdirSync(root, { recursive: true })
+
+  let fetched = 0
+  let failed = 0
+  for (const { name, size } of objects) {
+    if (inR2.get(name) === Number(size)) continue
+    const dest = resolve(root, name)
+    if (!dest.startsWith(root + '/')) continue
+    const res = await fetch(
+      `${base}/storage/v1/object/public/${bucket}/${name.split('/').map(encodeURIComponent).join('/')}`,
+    )
+    if (!res.ok || !res.body) {
+      failed++
+      console.error(`  ✗ ملفّ من ${bucket} (${res.status})`)
+      continue
+    }
+    mkdirSync(dirname(dest), { recursive: true })
+    await pipeline(Readable.fromWeb(res.body), createWriteStream(dest))
+    fetched++
   }
-  mkdirSync(dirname(dest), { recursive: true })
-  await pipeline(Readable.fromWeb(res.body), createWriteStream(dest))
-  fetched++
+  return { total: objects.length, fetched, failed }
 }
-const imagesLine = `الصور: ${(snap['storage.objects'] ?? []).length} في الدلو، ${fetched} جديدة${failed ? `، وفشل ${failed}` : ''}`
+
+const line = (label, r) =>
+  `${label}: ${r.total} في الدلو، ${r.fetched} جديدة${r.failed ? `، وفشل ${r.failed}` : ''}`
+const images = await pull('art', snap['storage.objects'] ?? [], R2_ART_LISTING, ART_DIR)
+const clips = await pull('clips', snap['storage.clips'] ?? [], R2_CLIPS_LISTING, CLIPS_DIR)
+const imagesLine = line('الصور', images)
+const clipsLine = line('المقاطع', clips)
 console.log(imagesLine)
+console.log(clipsLine)
 
 /* ما يكتبه `backup-record.mjs` في سجلّ اللوحة. */
 if (RUN_JSON) {
@@ -88,8 +109,8 @@ if (RUN_JSON) {
     RUN_JSON,
     JSON.stringify({
       tables: summary,
-      images_total: (snap['storage.objects'] ?? []).length,
-      images_new: fetched,
+      images_total: images.total,
+      images_new: images.fetched,
     }),
   )
 }
@@ -105,8 +126,9 @@ if (REPORT) {
       `المسوّدات: ${n('public.question_drafts')}`,
       `الجلسات: ${n('public.sessions')}`,
       imagesLine,
+      clipsLine,
       '',
     ].join('\n'),
   )
 }
-if (failed) process.exitCode = 1
+if (images.failed || clips.failed) process.exitCode = 1

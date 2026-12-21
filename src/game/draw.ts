@@ -94,8 +94,9 @@ function fallback(category: string | null, level: Level, g: DrawGuards): Questio
       )
     : null
   /* الدرجتان الأخيرتان تعبران التصنيفات، فلا تجلبان ما لا يُجاب عنه نطقاً
-     («ولا كلمة» تمثيلٌ بـQR — SPEC §٤) ولا فئةً استُبعدت من اللوح. */
-  const sayable = (q: Question) => !isCharadesCategory(q.category) && !hiddenCategories().has(q.category)
+     («ولا كلمة» تمثيلٌ بـQR — SPEC §٤) ولا مقطعاً يُشغَّل ولا فئةً استُبعدت من اللوح. */
+  const sayable = (q: Question) =>
+    !q.clip && !isCharadesCategory(q.category) && !hiddenCategories().has(q.category)
   const q =
     inCategory ??
     pickFrom(poolByLevels([level]).filter(sayable), g) ??

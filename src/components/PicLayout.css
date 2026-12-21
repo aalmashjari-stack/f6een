@@ -84,4 +84,28 @@ html[data-skin] body .screen .pic-side > .rv-ask { margin-block-start:0; }
   /* حجزُ زاوية «إنهاء» (QuitGame.css) مشروطٌ بابنٍ مباشر للشاشة، وهذه داخل العمود. */
   html[data-skin] body .screen .pic-side > .s3-verdicts { margin-inline:calc(env(safe-area-inset-right) + clamp(80px, 11vw, 118px)); }
 }
+/* **أسئلة المقاطع** (علي ٢١ ديسمبر ٢٠٢٦: «وحّد الحدود والمحاذاة بس»): الأحجام كما هي؛
+   والحدُّ والزاوية واحدة للكلّ، والعمود يبدأ وينتهي مع البطاقة. شبكةُ المربّعات
+   المتساوية رُفضت. */
+html[data-skin] body .screen .pic-layout.clip-q :is(.pic-frame, .clip-card, .q-box, .rv-card, .ring-timer, .action, .pick, .pick-none, .clip-mini-btn) {
+  border:0; border-radius:var(--n-r3); box-shadow:var(--n-e2);
+}
+html[data-skin] body .screen .pic-layout.clip-q .action { box-shadow:0 0 0 2.5px var(--n-edge), 5px 6px 0 rgba(34,32,28,.3); }
+html[data-skin] body .screen .pic-layout.clip-q .ring-timer { transform:none; }
+html[data-skin] body .screen .pic-layout.clip-q .rv-foot { align-items:stretch; }
+html[data-skin] body .screen .pic-layout.clip-q :is(.clip-mini, .clip-mini-btn) { height:100%; box-sizing:border-box; }
+@media (orientation:landscape) {
+  .pic-layout.clip-q {
+    container-type:size; margin-block-start:clamp(8px, 2.4dvh, 20px);
+    display:grid; grid-template-columns:auto minmax(0, 1fr); align-content:center;
+  }
+  html[data-skin] body .screen .pic-layout.clip-q .pic-frame { height:min(calc(var(--pic-w) / .72), 100cqh); }
+  html[data-skin] body .screen .pic-layout.clip-q .clip-card.video { width:min(52cqw, calc(100cqh * var(--ar))); }
+  /* ارتفاع العمود من البطاقة لا من محتواه. */
+  html[data-skin] body .screen .pic-layout.clip-q .pic-side { height:0; min-height:max(100%, min(250px, 100cqh)); }
+  html[data-skin] body .screen .pic-layout.clip-q .pic-side > :first-child { margin-block-start:0; }
+}
+@media (orientation:portrait) {
+  html[data-skin] body .screen .pic-layout.clip-q :is(.pic-frame.audio, .clip-card.video) { width:100%; }
+}
 @media (prefers-reduced-motion:reduce) { .pic-frame { animation:none; } }

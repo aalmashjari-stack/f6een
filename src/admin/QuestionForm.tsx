@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { uploadArt } from '../lib/uploads'
+import { uploadClip } from '../lib/uploadClip'
+import { isVideoClip } from '../game/clips'
 import type { Question } from '../game/types'
 import { saveQuestion } from '../lib/admin'
 import { type Row, resolveImage } from './questionRows'
@@ -80,6 +82,7 @@ export function QuestionForm({
   const [answer, setAnswer] = useState(base?.answer ?? '')
   const [image, setImage] = useState<string | null>(base?.image ?? null)
   const [answerImage, setAnswerImage] = useState<string | null>(base?.answerImage ?? null)
+  const [clip, setClip] = useState<string | null>(base?.clip ?? null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
 
@@ -97,6 +100,7 @@ export function QuestionForm({
         answer,
         image,
         answerImage,
+        clip,
       })
       onSaved()
     } catch (e2) {
@@ -170,6 +174,15 @@ export function QuestionForm({
         <div className="a-field">
           <label htmlFor="q-ans">الإجابة</label>
           <input id="q-ans" className="a-in" value={answer} onChange={(e) => setAnswer(e.target.value)} />
+        </div>
+
+        <div className="a-field">
+          <label>المقطع</label>
+          <ClipCell clip={clip} onChange={setClip} onError={setErr} />
+          <p className="a-note" style={{ padding: 0 }}>
+            صوت MP3 أو M4A، أو فيديو MP4 — حتى 60 ثانية. يُشغَّل مع السؤال في الجولة الجماعية وحدها، والوقت
+            يبدأ بعده. وصورة السؤال لا تظهر معه؛ صورة الإجابة تظهر.
+          </p>
         </div>
 
         <div className="a-field">
@@ -275,6 +288,54 @@ export function ArtCell({
         </button>
       )}
       <style>{questionFormArtCellCss}</style>
+    </span>
+  )
+}
+
+/** خانة المقطع: استماعٌ أو مشاهدة، واختيار ملفّ، وإزالة. */
+function ClipCell({
+  clip,
+  onChange,
+  onError,
+}: {
+  clip: string | null
+  onChange: (url: string | null) => void
+  onError: (msg: string | null) => void
+}) {
+  const [busy, setBusy] = useState(false)
+
+  async function pick(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0]
+    e.target.value = ''
+    if (!f) return
+    setBusy(true)
+    onError(null)
+    try {
+      onChange(await uploadClip(f))
+    } catch (e2) {
+      onError(e2 instanceof Error ? e2.message : 'تعذّر رفع المقطع')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <span className="art-cell" style={{ flexWrap: 'wrap' }}>
+      {clip &&
+        (isVideoClip(clip) ? (
+          <video src={clip} controls playsInline style={{ maxHeight: 140, maxWidth: '100%' }} />
+        ) : (
+          <audio src={clip} controls />
+        ))}
+      <label className="a-btn art-pick">
+        {busy ? '…' : clip ? 'تبديل' : 'رفع'}
+        <input type="file" accept=".mp3,.m4a,.mp4" onChange={pick} disabled={busy} hidden />
+      </label>
+      {clip && (
+        <button type="button" className="a-btn danger" onClick={() => onChange(null)}>
+          إزالة
+        </button>
+      )}
     </span>
   )
 }

@@ -414,10 +414,11 @@ export function poolDerby(fallbackLevels: Level[] = ['متوسط']): Question[] 
      سبتمبر ٢٠٢٦: «الفئات اللي أستبعدها ما راح تكون من فئات الديربي والحق
      ما تلحق» — يستبعد فئةً حتى تكتمل). الملاذ الأخير في `drawDerby` يبقى
      على البنك كلّه: سؤالٌ من فئةٍ مستبعَدة أهون من شاشةٍ بيضاء. */
-  if (derby_.size === 0) return poolShippedByLevels(fallbackLevels).filter((q) => !hidden_.has(q.category))
+  if (derby_.size === 0)
+    return poolShippedByLevels(fallbackLevels).filter((q) => !hidden_.has(q.category) && !q.clip)
   return allowed(
     DERBY_LEVELS.flatMap((l) =>
-      (byLevel.get(l) ?? []).filter((q) => derby_.has(q.category) && !hidden_.has(q.category)),
+      (byLevel.get(l) ?? []).filter((q) => derby_.has(q.category) && !hidden_.has(q.category) && !q.clip),
     ),
   )
 }
@@ -459,7 +460,7 @@ function rebuildFamilies() {
   // أسئلة الصور («من صاحب الصورة؟») نصّها واحد فتتجمّع كلّها في عائلة واحدة
   // فيُسمح بواحدة في الجلسة — وهو خطأ: العبرة بالصورة لا بالنصّ. تُستثنى فلا
   // عائلة لها، وتمييزها بالصورة يحرسه المحرك (لا صورة تتكرّر عبر عدم التكرار).
-  const textual = effective.filter((q) => !q.image)
+  const textual = effective.filter((q) => !q.image && !q.clip)
   for (const q of textual) {
     const k = prefixKey(q)
     counts.set(k, (counts.get(k) ?? 0) + 1)
