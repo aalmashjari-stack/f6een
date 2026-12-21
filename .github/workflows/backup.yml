@@ -6,6 +6,7 @@
 #   القاعدة  → backup.snapshot() → JSON لكلّ جدول → tar.gz → age → R2  db/daily/
 #   أوّلُ نسخةٍ في كلّ شهر تُنسخ أيضاً إلى                                db/monthly/
 #   صور art  → الجديدُ والمتغيّر وحده →                                   R2  art/
+#   مقاطع clips → كذلك →                                                R2  clips/
 #
 # في R2: قفلٌ يمنع حذف db/ أو استبداله 30 يوماً، وقواعدُ تحذف ما في daily/ بعد 35 (خمسُ نسخٍ أسبوعيّة)
 # والشهريّ بعد 400. والتشفير بمفتاح علي العامّ (AGE_RECIPIENT)؛ السرّيّ عنده
@@ -67,18 +68,22 @@ jobs:
           age --version
           aws --version
 
-      - name: قائمة الصور في R2
+      - name: قائمة الصور والمقاطع في R2
         run: |
           aws s3api list-objects-v2 --bucket "$BUCKET" --prefix art/ \
             --query 'Contents[].[Key,Size]' --output json > "$RUNNER_TEMP/r2-art.json"
+          aws s3api list-objects-v2 --bucket "$BUCKET" --prefix clips/ \
+            --query 'Contents[].[Key,Size]' --output json > "$RUNNER_TEMP/r2-clips.json"
 
-      - name: اللقطة والصور الجديدة
+      - name: اللقطة والصور والمقاطع الجديدة
         env:
           BACKUP_DB_URL: ${{ secrets.BACKUP_DB_URL }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           OUT_DIR: ${{ runner.temp }}/db
           ART_DIR: ${{ runner.temp }}/art
           R2_ART_LISTING: ${{ runner.temp }}/r2-art.json
+          CLIPS_DIR: ${{ runner.temp }}/clips
+          R2_CLIPS_LISTING: ${{ runner.temp }}/r2-clips.json
           REPORT: ${{ runner.temp }}/report.txt
           RUN_JSON: ${{ runner.temp }}/run.json
         run: node "$RUNNER_TEMP/deps/backup-nightly.mjs"
@@ -102,9 +107,11 @@ jobs:
           echo "الحجم: $(du -h "$file" | cut -f1)" >> "$RUNNER_TEMP/report.txt"
           printf '{"file":"db/daily/f6een-%s.tar.gz.age","size_bytes":%s}' "$stamp" "$(stat -c %s "$file")" > "$RUNNER_TEMP/upload.json"
 
-          if [ -d "$RUNNER_TEMP/art" ] && [ -n "$(ls -A "$RUNNER_TEMP/art")" ]; then
-            aws s3 cp "$RUNNER_TEMP/art" "s3://$BUCKET/art/" --recursive --only-show-errors
-          fi
+          for b in art clips; do
+            if [ -d "$RUNNER_TEMP/$b" ] && [ -n "$(ls -A "$RUNNER_TEMP/$b")" ]; then
+              aws s3 cp "$RUNNER_TEMP/$b" "s3://$BUCKET/$b/" --recursive --only-show-errors
+            fi
+          done
 
       - name: سجلّ اللوحة
         if: always()
