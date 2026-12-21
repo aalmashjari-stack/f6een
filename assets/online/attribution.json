@@ -3225,5 +3225,95 @@
     "key": "big-product-magicmouse",
     "licence": "صورة منتج من الويب بقرار علي",
     "source": "https://www.laptopsdirect.co.uk/Images/MK2E3ZA_3_Supersize.jpg?v=10"
+  },
+  {
+    "key": "big-general-banana",
+    "licence": "CC BY-SA 3.0",
+    "page": "File:Cavendish_Banana_DS.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cavendish_Banana_DS.jpg"
+  },
+  {
+    "key": "big-general-camel",
+    "licence": "CC BY-SA 3.0",
+    "page": "File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg"
+  },
+  {
+    "key": "big-general-cocoa",
+    "licence": null,
+    "page": "File:Cocoa_Pods.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG"
+  },
+  {
+    "key": "big-general-cuba",
+    "licence": "CC BY-SA 3.0",
+    "page": "File:El_Capitolio_Havana_Cuba.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Capitolio_Havana_Cuba.jpg"
+  },
+  {
+    "key": "big-general-france",
+    "licence": "Public domain",
+    "page": "File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
+  },
+  {
+    "key": "big-general-geisha",
+    "licence": "CC BY-SA 3.0",
+    "page": "File:Geiko_Kimiha.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Geiko_Kimiha.jpg"
+  },
+  {
+    "key": "big-general-heart",
+    "licence": "CC BY 2.5",
+    "page": "File:Heart_anterior_exterior_view.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Heart_anterior_exterior_view.png"
+  },
+  {
+    "key": "big-general-hitler",
+    "licence": "Public domain",
+    "page": "File:Adolf_Hitler_-_Wien_Oper.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Adolf_Hitler_-_Wien_Oper.jpg"
+  },
+  {
+    "key": "big-general-konya",
+    "licence": "CC BY-SA 4.0",
+    "page": "File:Maulana_Jelaledin_Muhammad_Rumi_in_konya.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maulana_Jelaledin_Muhammad_Rumi_in_konya.jpg"
+  },
+  {
+    "key": "big-general-london",
+    "licence": "CC BY-SA 4.0",
+    "page": "File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg"
+  },
+  {
+    "key": "big-general-qadhafi",
+    "licence": "CC BY-SA 3.0",
+    "page": "File:Moamer_el_Gadafi_(cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moamer_el_Gadafi_(cropped).jpg"
+  },
+  {
+    "key": "big-general-shahryar",
+    "licence": "Public domain",
+    "page": "File:Ferdinand Keller - Scheherazade und Sultan Schariar (1880).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferdinand_Keller_-_Scheherazade_und_Sultan_Schariar_(1880).jpg"
+  },
+  {
+    "key": "big-general-singapore",
+    "licence": "CC BY-SA 4.0",
+    "page": "File:Singapore_Skyline_2019-10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Singapore_Skyline_2019-10.jpg"
+  },
+  {
+    "key": "big-general-spain",
+    "licence": "CC BY-SA 3.0",
+    "page": "File:Sanfermines_Vaquillas_Pamplona_08.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanfermines_Vaquillas_Pamplona_08.jpg"
+  },
+  {
+    "key": "big-general-tulip",
+    "licence": "CC0",
+    "page": "File:צבעונים.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG"
   }
 ]
