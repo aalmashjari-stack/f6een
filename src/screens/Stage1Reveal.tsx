@@ -6,6 +6,7 @@ import { ScoreBar } from '../components/ScoreBar'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
 import { revealPic } from '../components/AnswerFace'
+import { answerVideo } from '../components/answerVideo'
 import { ClipPlayer } from '../components/ClipPlayer'
 import { isVideoClip } from '../game/clips'
 import { PicLayout } from '../components/PicLayout'
@@ -54,9 +55,10 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
   const ownerPick = picks[owner]
   /* ومعها بوستر العمل في «ولا كلمة» (طلب علي ٢٠ سبتمبر ٢٠٢٦) — في الإطار نفسه. */
   const pic = revealPic(q)
-  /* المقطع يأخذ مكان الصورة في الكشف، وصورةُ الإجابة إن وُجدت أولى به: فيبقى
+  /* المقطع يأخذ مكان الصورة في الكشف، وصورةُ الإجابة أو فيديوها أولى به: فيبقى
      للصوت زرٌّ صغير، والفيديو لا يُعاد. */
-  const miniClip = !!pic && !!q.clip && !isVideoClip(q.clip)
+  const video = answerVideo(q)
+  const miniClip = !!(pic || video) && !!q.clip && !isVideoClip(q.clip)
 
   const nobody = (
     <button className="pick-none" onClick={() => dispatch({ t: 'S1_SCORE', team: null })}>
@@ -74,12 +76,12 @@ export function Stage1Reveal({ state, dispatch }: { state: GameState; dispatch: 
 
       <PicLayout
         pic={pic}
-        media={q.clip && !pic ? <ClipPlayer key={q.id} src={q.clip} /> : undefined}
-        clip={!!q.clip}
+        media={video ?? (q.clip && !pic ? <ClipPlayer key={q.id} src={q.clip} /> : undefined)}
+        clip={!!q.clip || !!video}
       >
         <div className="rv-card">
           {charade ? (
-            !pic && <div className="rv-q">الكلمة كانت</div>
+            !pic && !video && <div className="rv-q">الكلمة كانت</div>
           ) : (
             <div className={'rv-q' + questionSizeSuffix(q.question)}>{q.question}</div>
           )}

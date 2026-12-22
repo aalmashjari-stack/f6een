@@ -103,6 +103,8 @@ html[data-skin] body .screen .pic-layout.clip-q :is(.clip-mini, .clip-mini-btn) 
   html[data-skin] body .screen .pic-layout.clip-q .clip-card.video { width:min(52cqw, calc(100cqh * var(--ar))); }
   /* ارتفاع العمود من البطاقة لا من محتواه. */
   html[data-skin] body .screen .pic-layout.clip-q .pic-side { height:0; min-height:max(100%, min(250px, 100cqh)); }
+  /* والكشف أطول من فيديو عريض على شاشة الكمبيوتر: كانت بطاقة الإجابة تنضغط حتى تختفي. */
+  html[data-skin] body .screen .pic-layout.clip-q .pic-side:has(> .rv-card) { min-height:max(100%, min(max(250px, 68dvh), 100cqh)); }
   html[data-skin] body .screen .pic-layout.clip-q .pic-side > :first-child { margin-block-start:0; }
 }
 @media (orientation:portrait) {

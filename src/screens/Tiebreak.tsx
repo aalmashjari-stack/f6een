@@ -7,6 +7,7 @@ import { ScoreBar } from '../components/ScoreBar'
 import { QuestionView } from '../components/QuestionView'
 import { RoundBar } from '../components/RoundBar'
 import { revealPic } from '../components/AnswerFace'
+import { answerVideo } from '../components/answerVideo'
 import { PicLayout } from '../components/PicLayout'
 import { celebSrc } from '../game/celebs'
 import { FitAnswer } from '../components/FitAnswer'
@@ -33,7 +34,10 @@ export function Tiebreak({ state, dispatch }: { state: GameState; dispatch: (a: 
   return (
     <div className="screen">
       <ScoreBar onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })} teams={state.teams} />
-      <PicLayout pic={state.s3Revealed ? revealPic(q) : q.image ? celebSrc(q.image) : null}>
+      <PicLayout
+        pic={state.s3Revealed ? revealPic(q) : q.image ? celebSrc(q.image) : null}
+        media={state.s3Revealed ? answerVideo(q) : undefined}
+      >
         <RoundBar
           title="سؤال حاسم"
           chips={[state.currentCategory && displayName(state.currentCategory), q.level]}
