@@ -21,14 +21,20 @@ export function ClipPlayer({
   src,
   compact = false,
   onDone,
+  replay = !onDone,
+  poster,
 }: {
   src: string
   compact?: boolean
   onDone?: () => void
+  /** سُمع من قبل، فأوّلُ ما يُكتب «أعد المقطع». */
+  replay?: boolean
+  /** غلاف الفيديو قبل تشغيله. */
+  poster?: string
 }) {
   const ref = useRef<HTMLVideoElement & HTMLAudioElement>(null)
   const [status, setStatus] = useState<Status>('idle')
-  const [played, setPlayed] = useState(!onDone)
+  const [played, setPlayed] = useState(replay)
   const [progress, setProgress] = useState(0)
   const [ratio, setRatio] = useState(16 / 9)
   const video = isVideoClip(src)
@@ -133,6 +139,7 @@ export function ClipPlayer({
         <video
           {...media}
           className="clip-video"
+          poster={poster}
           playsInline
           disableRemotePlayback
           onLoadedMetadata={(e) => {

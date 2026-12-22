@@ -12,6 +12,7 @@ import { play } from '../audio/sfx'
 import { questionSizeSuffix } from '../components/QuestionText'
 import { FitAnswer } from '../components/FitAnswer'
 import { revealPic } from '../components/AnswerFace'
+import { answerVideo } from '../components/answerVideo'
 import { PicLayout } from '../components/PicLayout'
 import stage2RevealCss from './Stage2Reveal.css?inline'
 
@@ -45,7 +46,7 @@ export function Stage2Reveal({ state, dispatch }: { state: GameState; dispatch: 
     <div className="screen s2-reveal-screen">
       <ScoreBar onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })} teams={state.teams} />
 
-      <PicLayout pic={revealPic(q)}>
+      <PicLayout pic={revealPic(q)} media={answerVideo(q)}>
         <div className={'reveal-q center fade' + questionSizeSuffix(q.question)}>{q.question}</div>
         <div className="reveal-a">
           <span className="a-label">الإجابة</span>

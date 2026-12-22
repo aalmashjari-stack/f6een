@@ -260,6 +260,9 @@ label.a-btn { cursor: pointer; display: inline-flex; align-items: center; }
    يحترمها فلم يظهر العطب على الحاسب. */
 /* بوسم `table` كما في `table.a-tbl` أعلاه، وإلّا غلبها عرضُها 100%. */
 table.a-tbl-q { table-layout: fixed; width: max(100%, 860px); }
+/* لسان الأسئلة: ثلاثة أزرار في الصفّ (معاينة، تعديل، حذف). */
+table.a-tbl-q:has(.q-acts-col) { width: max(100%, 928px); }
+.q-acts-col { width: 226px; }
 .a-tbl-q th, .a-tbl-q td {
   white-space: normal;
   /* كلمةٌ أطول من عمودها تفيض ولا تكسر التخطيط — الروابط والمعرّفات. */
@@ -321,6 +324,10 @@ table.a-tbl-q { table-layout: fixed; width: max(100%, 860px); }
    لا تُكسر كلماتها («العودة للرئيسية» كان ينزل سطرين). والجداول تبقى على
    تمريرها الأفقيّ — عمودُ الأزرار مثبَّتٌ فلا يضيع. */
 @media (max-width: 640px) {
+  /* العمود مثبَّتٌ فوق السؤال: ثلاثة أزرارٍ في صفٍّ تغطّي الشاشة، فتُرصّ عموداً. */
+  table.a-tbl-q:has(.q-acts-col) { width: max(100%, 800px); }
+  .q-acts-col { width: 92px; }
+  table.a-tbl-q:has(.q-acts-col) .a-acts { flex-direction: column; align-items: stretch; }
   .a-wrap { padding-block-start: 12px; }
   .a-wrap > .a-top { flex-direction: column; align-items: stretch; gap: 8px; }
   /* البريد والشارة في سطر، والزرّان تحتهما — شبكةٌ لا التفافٌ يوزّعها
