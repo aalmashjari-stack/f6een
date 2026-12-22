@@ -83,6 +83,7 @@ export function QuestionForm({
   const [image, setImage] = useState<string | null>(base?.image ?? null)
   const [answerImage, setAnswerImage] = useState<string | null>(base?.answerImage ?? null)
   const [clip, setClip] = useState<string | null>(base?.clip ?? null)
+  const [answerClip, setAnswerClip] = useState<string | null>(base?.answerClip ?? null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
 
@@ -101,6 +102,7 @@ export function QuestionForm({
         image,
         answerImage,
         clip,
+        answerClip,
       })
       onSaved()
     } catch (e2) {
@@ -230,6 +232,15 @@ export function QuestionForm({
           </p>
         </div>
 
+        <div className="a-field">
+          <label>فيديو الإجابة</label>
+          <ClipCell clip={answerClip} onChange={setAnswerClip} onError={setErr} videoOnly />
+          <p className="a-note" style={{ padding: 0 }}>
+            فيديو MP4 حتى 60 ثانية، يظهر مع الإجابة مكان الصورة ويشتغل بضغطة. في «الحق ما تلحق» لا يظهر لأنّ
+            الوقت يمشي. وإن وضعتَ معه صورة إجابة صارت غلافه قبل التشغيل، وتظهر وحدها في التطبيق القديم.
+          </p>
+        </div>
+
         {err && <p className="a-err">{err}</p>}
 
         <div className="a-bar" style={{ marginBlockEnd: 0 }}>
@@ -297,10 +308,12 @@ function ClipCell({
   clip,
   onChange,
   onError,
+  videoOnly = false,
 }: {
   clip: string | null
   onChange: (url: string | null) => void
   onError: (msg: string | null) => void
+  videoOnly?: boolean
 }) {
   const [busy, setBusy] = useState(false)
 
@@ -311,7 +324,7 @@ function ClipCell({
     setBusy(true)
     onError(null)
     try {
-      onChange(await uploadClip(f))
+      onChange(await uploadClip(f, videoOnly))
     } catch (e2) {
       onError(e2 instanceof Error ? e2.message : 'تعذّر رفع المقطع')
     } finally {
@@ -329,7 +342,13 @@ function ClipCell({
         ))}
       <label className="a-btn art-pick">
         {busy ? '…' : clip ? 'تبديل' : 'رفع'}
-        <input type="file" accept=".mp3,.m4a,.mp4" onChange={pick} disabled={busy} hidden />
+        <input
+          type="file"
+          accept={videoOnly ? '.mp4' : '.mp3,.m4a,.mp4'}
+          onChange={pick}
+          disabled={busy}
+          hidden
+        />
       </label>
       {clip && (
         <button type="button" className="a-btn danger" onClick={() => onChange(null)}>

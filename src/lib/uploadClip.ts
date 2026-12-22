@@ -24,9 +24,10 @@ function clipSeconds(file: File, video: boolean): Promise<number> {
   })
 }
 
-export async function uploadClip(file: File): Promise<string> {
+export async function uploadClip(file: File, videoOnly = false): Promise<string> {
   const ext = file.name.split('.').pop()?.toLowerCase() ?? ''
   const contentType = TYPES[ext]
+  if (videoOnly && ext !== 'mp4') throw new Error('فيديو الإجابة ملفّ MP4')
   if (!contentType) throw new Error('المقطع MP3 أو M4A أو MP4')
   if (file.size > MAX_BYTES) throw new Error('حجم المقطع فوق عشرين ميغابايت')
   if ((await clipSeconds(file, ext === 'mp4')) > MAX_CLIP_SECONDS + 0.5)

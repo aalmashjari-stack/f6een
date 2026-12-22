@@ -136,3 +136,15 @@ describe('طبقة الأسئلة من القاعدة', () => {
     expect(playableCategories()).toContain(CAT)
   })
 })
+
+describe('فيديو الإجابة', () => {
+  it('يصل من القاعدة إلى السؤال، وغيابُه لا يضيف حقلاً', async () => {
+    const url = 'https://x/clips/a.mp4'
+    rows.push(...fullRows())
+    rows[0].answer_clip = url
+    await syncOverlay()
+    const by = new Map(allQuestions().map((q) => [q.id, q]))
+    expect(by.get('DB00')?.answerClip).toBe(url)
+    expect(by.get('DB01')).not.toHaveProperty('answerClip')
+  })
+})

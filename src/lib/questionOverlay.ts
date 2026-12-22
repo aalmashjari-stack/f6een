@@ -31,6 +31,8 @@ interface Row {
   answer_image?: string | null
   /** رابط مقطع السؤال. قد يغيب — قاعدةٌ لم تُرقَّ بعد. */
   clip?: string | null
+  /** رابط فيديو الإجابة. قد يغيب كذلك. */
+  answer_clip?: string | null
   /** الموضوع المصرَّح به — يمنع سؤالين جوابهما واحد في جلسة. قد يغيب. */
   family?: string | null
 }
@@ -61,6 +63,7 @@ function toQuestion(r: Row): Question | null {
     ...(image ? { image } : {}),
     ...(r.answer_image ? { answerImage: r.answer_image } : {}),
     ...(r.clip ? { clip: r.clip } : {}),
+    ...(r.answer_clip ? { answerClip: r.answer_clip } : {}),
     ...(r.family ? { family: r.family } : {}),
   }
 }

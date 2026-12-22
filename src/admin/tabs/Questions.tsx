@@ -423,6 +423,7 @@ export function Questions() {
                   ) : (
                     r.q.answer
                   )}
+                  {r.q.answerClip && <span className="muted"> · فيديو</span>}
                 </td>
                 <td>{r.q.category}</td>
                 <td>{r.q.level}</td>

@@ -91,6 +91,7 @@ function toQuestion(e: AdminQuestionEdit): Question {
     ...(image ? { image } : {}),
     ...(e.answer_image ? { answerImage: e.answer_image } : {}),
     ...(e.clip ? { clip: e.clip } : {}),
+    ...(e.answer_clip ? { answerClip: e.answer_clip } : {}),
     ...(e.family ? { family: e.family } : {}),
   }
 }
