@@ -1,12 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import roomArt from '../../assets/backgrounds/setup-room.jpg'
-import { BrandLogo } from '../components/BrandLogo'
+import { LogoIntro } from '../components/LogoIntro'
 import splashBootHoldCss from './Splash.BootHold.css?inline'
 import splashCss from './Splash.css?inline'
 
-/* مدّة الشعار. ثانيةٌ وسبعمئة: تكفي لتكتمل حركة الدخول ويستقرّ الشعار لحظةً
-   قبل الانتقال، ولا تطول فتصير ضريبةً يدفعها الحكم في كل تشغيل. */
-const SPLASH_MS = 1700
+/* بعد أن تتركّب الكلمة: لحظةٌ تُقرأ فيها، ولا تطول فتصير ضريبةً يدفعها الحكم في كل تشغيل. */
+const HOLD_MS = 900
+/* ولا يعلق التشغيل على حركةٍ لم تنتهِ لأيّ سبب. */
+const SPLASH_MAX_MS = 9000
 
 /**
  * سطحٌ صامت بلون الهويّة — بديل الشعار في المتصفّح.
@@ -35,23 +36,26 @@ export function BootHold() {
  * الموقع أصلاً: هناك تبدأ `splashDone` منتهيةً — انظر `isNativeApp` في `App`،
  * ومن ينتظر في المتصفّح يرى [BootHold] أعلاه بدلها.
  *
- * تصميمٌ عاديّ: الشعار وحده على أرضيّة التطبيق (علي ١٨ نوفمبر ٢٠٢٦: «تصميم
- * عادي فيها الشعار و بس»، بعد أن صار التطبيق بالعرض فقُصّ كولاج الفئات الطوليّ).
+ * كلمة «فطين» تتركّب على أرضيّة التطبيق ولا شيء معها (علي ٢٤ ديسمبر ٢٠٢٦؛ وكان الشعار
+ * ثابتاً منذ ١٨ نوفمبر). وصورة الإقلاع الأصليّة قبلها **بلا شعار** لهذا السبب: لو حملته
+ * لظهر كاملاً ثمّ اختفى ليتركّب.
  *
- * تنتقل وحدها بعد `SPLASH_MS`، وتنتقل فوراً بأي نقرة: من رآها مرّة لا يُجبَر
+ * تنتقل وحدها بعد استقرار الكلمة بـ`HOLD_MS`، وتنتقل فوراً بأي نقرة: من رآها مرّة لا يُجبَر
  * على انتظارها مرّة أخرى. والمؤقّت يُلغى عند التفكيك حتى لا ينادي `onDone`
  * بعد أن تكون الشاشة قد بُدِّلت أصلاً بالنقر.
  */
 export function Splash({ onDone }: { onDone: () => void }) {
+  const [settled, setSettled] = useState(false)
+  const [settle] = useState(() => () => setSettled(true))
   useEffect(() => {
-    const t = setTimeout(onDone, SPLASH_MS)
+    const t = setTimeout(onDone, settled ? HOLD_MS : SPLASH_MAX_MS)
     return () => clearTimeout(t)
-  }, [onDone])
+  }, [settled, onDone])
 
   return (
     <div className="screen splash" onClick={onDone} role="presentation">
       <img className="splash-room" src={roomArt} alt="" aria-hidden="true" />
-      <BrandLogo className="splash-logo" />
+      <LogoIntro onSettled={settle} />
 
       <style>{splashCss}</style>
     </div>

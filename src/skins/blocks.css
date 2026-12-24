@@ -899,3 +899,9 @@ html[data-skin='blocks'] .screen.end .w-champ-name {
 @media (max-width: 620px) {
   html[data-skin='blocks'] .screen.end .w-champ { padding-inline-start: 0; border-inline-start: 0; }
 }
+
+/* التطبيق المثبَّت قبل أن يركب React، وما دامت شاشة الشعار معروضة: رمليّ شاشة الإقلاع لا قشديّ
+   الصفحات، وإلّا ومض بينهما. و‎body::before‎ هو الذي يُرى فعلاً — يغطّي الجسم كلّه. */
+html[data-native]:has(#root:empty, .splash),
+html[data-native]:has(#root:empty, .splash) body,
+html[data-native]:has(#root:empty, .splash) body::before { background:#F9F0E2 !important; }
