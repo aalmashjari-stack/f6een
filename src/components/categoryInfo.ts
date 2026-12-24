@@ -14,6 +14,9 @@ export interface CategoryInfo {
   question: string | null
   /** `null` في فئات الصور: لا جواب يُكشف لسؤالٍ بلا صورته. */
   answer: string | null
+  /** صورة المثال، وصورة جوابه التي تحلّ محلّها عند الكشف (٢٥ ديسمبر ٢٠٢٦). */
+  image?: string | null
+  answerImage?: string | null
 }
 
 let info: Record<string, CategoryInfo> = {}

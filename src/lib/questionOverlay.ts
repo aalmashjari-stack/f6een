@@ -182,6 +182,8 @@ interface CatRow {
   info_brief?: string | null
   info_q?: string | null
   info_a?: string | null
+  info_image?: string | null
+  info_answer_image?: string | null
 }
 
 function loadCats(): CatRow[] {
@@ -224,7 +226,13 @@ function applyCats(rows: CatRow[]) {
         .filter((r) => r.info_brief)
         .map((r) => [
           r.name,
-          { brief: r.info_brief as string, question: r.info_q ?? null, answer: r.info_a ?? null },
+          {
+            brief: r.info_brief as string,
+            question: r.info_q ?? null,
+            answer: r.info_a ?? null,
+            image: r.info_image ?? null,
+            answerImage: r.info_answer_image ?? null,
+          },
         ]),
     ),
   )
