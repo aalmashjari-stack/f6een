@@ -16,6 +16,8 @@ export type SfxName =
   | 'timeUp' // انتهاء الوقت
   | 'pickStep' // قفزة الضوء بين التصنيفات
   | 'pickLand' // استقرار السحبة على تصنيف
+  | 'clash' // تصادم الكتلتين في مواجهة الديربي
+  | 'beat' // نبضة بطاقة VS
   | 'correct' // إجابة صحيحة في الديربي
   | 'wrong' // إجابة خاطئة في الديربي
   | 'win' // نهاية اللعبة
@@ -137,6 +139,17 @@ export function play(name: SfxName) {
     case 'pickLand':
       tone({ freq: 659.25, to: 987.77, dur: 0.15, type: 'triangle', gain: 0.45 })
       tone({ freq: 987.77, dur: 0.55, type: 'sine', gain: 0.3, at: 0.13 })
+      break
+
+    // ضربةٌ غليظة، ومعها طقّةٌ مثلّثيّة تُسمع من سمّاعة جوالٍ لا تُخرج الغليظ
+    case 'clash':
+      tone({ freq: 190, to: 52, dur: 0.42, type: 'sine', gain: 0.95 })
+      tone({ freq: 420, to: 130, dur: 0.12, type: 'triangle', gain: 0.5 })
+      break
+
+    // نبضةٌ أخفّ منها — ثلاثٌ قبل السؤال، وطبقتُها غير طبقة نبضة المؤقّت (tick)
+    case 'beat':
+      tone({ freq: 240, to: 120, dur: 0.16, type: 'triangle', gain: 0.5 })
       break
 
     // ثالثة صاعدة مشرقة
