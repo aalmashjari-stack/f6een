@@ -104,13 +104,17 @@ export function CategoryInfoPanel({
   onClose: () => void
 }) {
   const [shown, setShown] = useState(false)
+  const image = shown ? (info.answerImage ?? info.image) : info.image
+  /* الوصف بين القوسين بديلُ الصورة لتطبيقٍ أقدم لا يعرضها — ومعها حشوٌ يكشف. */
+  const question = info.image ? info.question?.replace(/\s*\([^()]*\)\s*$/, '') : info.question
   return (
     <Veil onClose={onClose} label={name}>
       <p className="cip-brief">{info.brief}</p>
       {info.question && (
         <div className="cip-sample">
           <span className="cip-tag">مثال</span>
-          <p className="cip-q">{info.question}</p>
+          {image && <img className="cip-pic" src={image} alt="" />}
+          <p className="cip-q">{question}</p>
           {info.answer &&
             (shown ? (
               <p className="cip-a">{info.answer}</p>
