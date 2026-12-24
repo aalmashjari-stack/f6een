@@ -197,6 +197,8 @@ export default function App() {
      يُقرأ قبل أن يكتب التطبيق شيئاً في المخزن. */
   const [onboard, setOnboard] = useState(() => isNativeApp && needsOnboard())
   const [introDone, setIntroDone] = useState(false)
+  /* وصلت ذاكرة الأسئلة من الخادم: شارات «باقي كم لعبة» في الإعداد تُعاد قراءتها. */
+  const [usedRev, setUsedRev] = useState(0)
   /* «فئة جديدة» فوق الإعداد — مرّةً واحدة في الجهاز، والمحتوى من القاعدة (NewCategoryNews.tsx). */
   const [news, setNews] = useState<News | null>(null)
   useEffect(() => {
@@ -262,7 +264,9 @@ export default function App() {
     let alive = true
     syncUsedIds(uid)
       .then(({ merged }) => {
-        if (alive) uploaded.current = merged
+        if (!alive) return
+        uploaded.current = merged
+        setUsedRev((v) => v + 1)
       })
       .catch(() => {
         /* بلا إنترنت أو بخطأ خادم: اللعبة تكمل بذاكرتها المحلّية،
@@ -728,6 +732,7 @@ export default function App() {
           balance={balance}
           onNav={setNavPage}
           onRefresh={isNativeApp ? refreshAll : undefined}
+          usedRev={usedRev}
         />
         {news && <NewCategoryNews news={news} onClose={() => setNews(null)} />}
         {/* خارج اللعب فقط — لا إدارة حساب فوق سؤال مؤقّت. والفتح بيد

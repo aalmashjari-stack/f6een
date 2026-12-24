@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SetupInput } from '../game/session'
-import { STAGE1_CATEGORIES, readScoped, writeScoped } from '../game/session'
+import { STAGE1_CATEGORIES, loadUsedIds, readScoped, writeScoped } from '../game/session'
 import type { TeamId } from '../game/types'
 import { PullToRefresh } from '../components/PullToRefresh'
 import { displayName, playableCategories, subscribeBank } from '../game/bank'
+import { gamesLeft, gamesLeftLabel } from '../game/gamesLeft'
 import { artStyle } from '../components/categoryArt'
 import { categoryInfo } from '../components/categoryInfo'
 import { CategoryInfoPanel } from '../components/SitePanels'
@@ -88,6 +89,7 @@ export function Setup({
   balance,
   onNav,
   onRefresh,
+  usedRev = 0,
 }: {
   onStart: (input: SetupInput) => Promise<void> | void
   balance?: number | null
@@ -95,6 +97,8 @@ export function Setup({
   onNav?: (page: 'buy' | 'account' | 'rules' | 'games' | 'contact') => void
   /** السحب للتحديث — يُمرَّر في التطبيق وحده؛ المتصفّح له تحديثه. */
   onRefresh?: () => Promise<void>
+  /** يزيد حين تصل ذاكرة الأسئلة من الخادم — فتُعاد قراءة «باقي كم لعبة». */
+  usedRev?: number
 }) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [last] = useState(loadLastTeams)
@@ -164,6 +168,12 @@ export function Setup({
   const [bankRev, setBankRev] = useState(0)
   useEffect(() => subscribeBank(() => setBankRev((v) => v + 1)), [])
   const allCats = useMemo<string[]>(playableCategories, [bankRev])
+  /* «باقي كم لعبة» لكلّ فئة — من ذاكرة هذا الحساب (علي ٢٤ ديسمبر ٢٠٢٦). */
+  const left = useMemo(() => {
+    const used = loadUsedIds()
+    return new Map(allCats.map((c) => [c, gamesLeft(c, used)]))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allCats, bankRev, usedRev])
   /* فئةٌ اختيرت ثمّ استبعدها المدير ووصل ذلك بالسحب للتحديث: بطاقتُها تختفي،
      فلو بقيت في الاختيار لأكلت خانةً لا سبيل إلى سحبها. */
   useEffect(() => {
@@ -659,6 +669,9 @@ export function Setup({
                             <span className="cc-name">{displayName(cat)}</span>
                           </span>
                         </button>
+                        <span className={'cc-left' + (left.get(cat) ? '' : ' none')}>
+                          {gamesLeftLabel(left.get(cat) ?? 0)}
+                        </span>
                         {/* علامة (i) في الزاوية اليسرى العليا — والصحّ في اليمنى
                         (طلب علي ٢٤ سبتمبر ٢٠٢٦). لا تظهر لفئةٍ بلا نبذة. */}
                         {info && (

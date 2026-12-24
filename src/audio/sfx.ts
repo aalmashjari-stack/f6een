@@ -16,6 +16,8 @@ export type SfxName =
   | 'timeUp' // انتهاء الوقت
   | 'pickStep' // قفزة الضوء بين التصنيفات
   | 'pickLand' // استقرار السحبة على تصنيف
+  | 'clash' // تصادم الكتلتين في مواجهة الديربي
+  | 'beat' // نبضة بطاقة VS
   | 'correct' // إجابة صحيحة في الديربي
   | 'wrong' // إجابة خاطئة في الديربي
   | 'win' // نهاية اللعبة
@@ -49,6 +51,11 @@ export function setMuted(value: boolean) {
     /* تجاهل */
   }
   if (master) master.gain.value = value ? 0 : MASTER_GAIN
+}
+
+interface Out {
+  ctx: BaseAudioContext
+  master: GainNode
 }
 
 function audio(): { ctx: AudioContext; master: GainNode } | null {
@@ -88,8 +95,7 @@ interface ToneOpts {
  * الهجوم السريع يُسمع في مجلس صاخب، والخفوت الأُسّي يمنع تراكم الذيول
  * حين تتلاحق النغمات (نقرات السحبة تصل ثلاثين في اللفّة الواحدة).
  */
-function tone(o: ToneOpts) {
-  const a = audio()
+function tone(o: ToneOpts, a: Out | null = audio()) {
   if (!a) return
   const t0 = a.ctx.currentTime + (o.at ?? 0)
   const dur = o.dur
@@ -139,6 +145,17 @@ export function play(name: SfxName) {
       tone({ freq: 987.77, dur: 0.55, type: 'sine', gain: 0.3, at: 0.13 })
       break
 
+    // ضربةٌ غليظة، ومعها طقّةٌ مثلّثيّة تُسمع من سمّاعة جوالٍ لا تُخرج الغليظ
+    case 'clash':
+      tone({ freq: 190, to: 52, dur: 0.42, type: 'sine', gain: 0.95 })
+      tone({ freq: 420, to: 130, dur: 0.12, type: 'triangle', gain: 0.5 })
+      break
+
+    // نبضةٌ أخفّ منها — ثلاثٌ قبل السؤال، وطبقتُها غير طبقة نبضة المؤقّت (tick)
+    case 'beat':
+      tone({ freq: 240, to: 120, dur: 0.16, type: 'triangle', gain: 0.5 })
+      break
+
     // ثالثة صاعدة مشرقة
     case 'correct':
       tone({ freq: 783.99, dur: 0.1, type: 'sine', gain: 0.45 })
@@ -164,5 +181,43 @@ export function play(name: SfxName) {
       )
       break
     }
+  }
+}
+
+/** يوقظ السياق قبل أوّل صوتٍ بلا لمسة — التطبيق المثبَّت يسمح بذلك، والمتصفّح لا. */
+export function warmAudio() {
+  if (!muted) audio()
+}
+
+/**
+ * صوتُ تركّب الشعار في شاشة التشغيل، على مهل LogoIntro.css: الطاء تطلع ثمّ تنزل، والحرفان
+ * ينزلقان، وأربع نقراتٍ صاعدة للنقاط، ثمّ تآلفٌ مع الظلّ ولمعتان للمعيّنين.
+ */
+export function logoScore(out: Out) {
+  const t = (o: ToneOpts) => tone(o, out)
+  t({ freq: 230, to: 70, dur: 0.4, type: 'sine', gain: 0.8, at: 0.08 })
+  t({ freq: 330, to: 523.25, dur: 0.22, type: 'triangle', gain: 0.4, at: 0.08 })
+  t({ freq: 392, to: 587.33, dur: 0.3, type: 'sine', gain: 0.25, at: 0.76 })
+  t({ freq: 170, to: 60, dur: 0.35, type: 'sine', gain: 0.8, at: 0.99 })
+  t({ freq: 380, to: 150, dur: 0.12, type: 'triangle', gain: 0.35, at: 0.99 })
+  const dots = [523.25, 587.33, 659.25, 783.99]
+  dots.forEach((f, i) => t({ freq: f, dur: 0.18, type: 'triangle', gain: 0.4, at: 1.74 + i * 0.2 }))
+  const chord = [261.63, 392, 523.25, 659.25, 1046.5]
+  chord.forEach((f, i) => t({ freq: f, dur: 1.5, type: 'triangle', gain: 0.22, at: 2.6 + i * 0.06 }))
+  t({ freq: 1318.51, dur: 0.6, type: 'sine', gain: 0.16, at: 3.2 })
+  t({ freq: 1567.98, dur: 0.8, type: 'sine', gain: 0.16, at: 3.32 })
+}
+
+/** يشغّله ويعيد دالّة إيقافه. والسياقُ المعلَّق يُترك صامتاً: لا يُقال الصوت متأخّراً عند أوّل لمسة. */
+export function playLogo(): (() => void) | undefined {
+  if (muted) return
+  const a = audio()
+  if (!a || a.ctx.state !== 'running') return
+  const bus = a.ctx.createGain()
+  bus.connect(a.master)
+  logoScore({ ctx: a.ctx, master: bus })
+  return () => {
+    bus.gain.setTargetAtTime(0, a.ctx.currentTime, 0.04)
+    setTimeout(() => bus.disconnect(), 300)
   }
 }
