@@ -1,0 +1,80 @@
+/*
+  أنماط LogoIntro — تُحمَّل نصّاً (`?inline`) وتُحقن في <style> داخل المكوّن نفسه كبقيّة المكوّنات.
+  الوضع الساكن هو الشعار المكتمل، والحركةُ تصل إليه: فمع «تقليل الحركة» يظهر كاملاً لا فارغاً.
+  المهل هنا تقابلها مهلُ الصوت في ‎`logoScore`‎ (src/audio/sfx.ts) — من غيّر واحدةً غيّر الأخرى.
+  ‎--w‎ عرضُ الشعار، وكلُّ إزاحةٍ كسرٌ منه: فالحركة نفسها على كلّ مقاس.
+*/
+.li {
+  --w:min(54vw, 92dvh, 660px);
+  position:relative; display:block; width:var(--w); aspect-ratio:2656 / 1203;
+}
+.li img { position:absolute; display:block; height:auto; -webkit-user-drag:none; }
+/* لا تبدأ قبل فكّ الصور كلّها، وإلّا نزلت طاءٌ بلا فاء */
+.li:not(.ready) img { visibility:hidden; }
+/* مفصّلةً لا ‎`animation:.8s linear both`‎: مصغّر البناء يقرأ المختصر بلا اسمٍ ‎`none`‎ فيُسقط المدّة
+   والملء معاً — سليمٌ في التطوير ومكسورٌ في التطبيق (٢٤ ديسمبر ٢٠٢٦). */
+.li.ready img { animation-duration:1.5s; animation-timing-function:linear; animation-fill-mode:both; }
+
+.li .p-shadow     { left:10.09%; top:5.49%;  width:89.01%; }
+.li .p-fa         { left:74.32%; top:30.76%; width:22.82%; transform-origin:0 80%; }
+.li .p-yn         { left:8.13%;  top:31.09%; width:42.36%; transform-origin:100% 80%; }
+.li .p-dot-fa     { left:84.86%; top:13.80%; width:7.27%; }
+.li .p-dot-ya1    { left:40.06%; top:79.30%; width:7.04%; }
+.li .p-dot-ya2    { left:32.91%; top:79.30%; width:7.08%; }
+.li .p-dot-nun    { left:16.34%; top:17.29%; width:7.23%; }
+.li .p-ta         { left:40.89%; top:0;      width:39.31%; transform-origin:50% 100%; }
+.li .p-dia-green  { left:0;      top:20.12%; width:9.22%; }
+.li .p-dia-yellow { left:93.30%; top:79.22%; width:6.70%; }
+
+/* الطاء تنبثق كبيرةً في الوسط ثمّ تنزل إلى مكانها */
+.li.ready .p-ta { animation-name:li-ta; }
+@keyframes li-ta {
+  0%   { transform:translate(calc(var(--w) * -.095), calc(var(--w) * .044)) scale(0); animation-timing-function:ease-out; }
+  16%  { transform:translate(calc(var(--w) * -.095), calc(var(--w) * .044)) scale(1.48,1.62); animation-timing-function:ease-in-out; }
+  27%  { transform:translate(calc(var(--w) * -.095), calc(var(--w) * .044)) scale(1.5,1.33); animation-timing-function:ease-in-out; }
+  38%  { transform:translate(calc(var(--w) * -.095), calc(var(--w) * .044)) scale(1.42); animation-timing-function:cubic-bezier(.3,.6,.4,1); }
+  66%  { transform:none; animation-timing-function:ease-out; }
+  74%  { transform:scale(1.07,.89); animation-timing-function:ease-in-out; }
+  87%  { transform:scale(.98,1.04); animation-timing-function:ease-in-out; }
+  100% { transform:none; }
+}
+/* والفاء و«ين» تخرجان من خلفها. الارتدادُ ضيّق عمداً: طرفاهما مقصوصان تحت الطاء ويظهر القصّ إن ابتعدا */
+.li.ready .p-fa { --x:-.179; --y:.012; }
+.li.ready .p-yn { --x:.171; --y:-.028; }
+.li.ready .p-fa, .li.ready .p-yn { animation-name:li-side; animation-duration:.75s; animation-delay:.72s; }
+@keyframes li-side {
+  0%   { opacity:0; transform:translate(calc(var(--w) * var(--x)), calc(var(--w) * var(--y))) scale(.35); }
+  1%   { opacity:1; transform:translate(calc(var(--w) * var(--x)), calc(var(--w) * var(--y))) scale(.35); animation-timing-function:cubic-bezier(.2,.7,.3,1); }
+  60%  { opacity:1; transform:scale(1.02); animation-timing-function:ease-in-out; }
+  100% { opacity:1; transform:none; }
+}
+/* النقاط تقع واحدةً واحدة من اليمين */
+.li.ready [class*='p-dot'] { animation-name:li-dot; animation-duration:.5s; }
+.li.ready .p-dot-fa  { animation-delay:1.5s; }
+.li.ready .p-dot-ya1 { animation-delay:1.7s; }
+.li.ready .p-dot-ya2 { animation-delay:1.9s; }
+.li.ready .p-dot-nun { animation-delay:2.1s; }
+@keyframes li-dot {
+  0%   { transform:translateY(calc(var(--w) * -.087)) rotate(40deg) scale(0); animation-timing-function:ease-out; }
+  50%  { transform:rotate(6deg) scale(1.2); animation-timing-function:ease-in-out; }
+  78%  { transform:scale(.94); animation-timing-function:ease-in-out; }
+  100% { transform:none; }
+}
+/* الظلّ ينزلق من تحت الحروف */
+.li.ready .p-shadow { animation-name:li-shadow; animation-duration:.5s; animation-delay:2.55s; }
+@keyframes li-shadow {
+  0%   { opacity:0; transform:translate(calc(var(--w) * -.0195), calc(var(--w) * -.026)); }
+  1%   { opacity:1; transform:translate(calc(var(--w) * -.0195), calc(var(--w) * -.026)); animation-timing-function:ease-out; }
+  60%  { opacity:1; transform:translate(calc(var(--w) * .004), calc(var(--w) * .005)); animation-timing-function:ease-in-out; }
+  100% { opacity:1; transform:none; }
+}
+/* والمعيّنان يطيران من الوسط إلى طرفيهما */
+.li.ready .p-dia-green  { --x:.454;  --y:.075; --r:180deg; }
+.li.ready .p-dia-yellow { --x:-.466; --y:-.18; --r:-180deg; }
+.li.ready [class*='p-dia'] { animation-name:li-dia; animation-duration:.8s; animation-delay:2.7s; }
+@keyframes li-dia {
+  0%   { transform:translate(calc(var(--w) * var(--x)), calc(var(--w) * var(--y))) rotate(var(--r)) scale(0); animation-timing-function:cubic-bezier(.2,.7,.3,1); }
+  70%  { transform:rotate(0deg) scale(1.14); animation-timing-function:ease-in-out; }
+  100% { transform:none; }
+}
+@media (prefers-reduced-motion:reduce) { .li.ready img { animation:none; } }
