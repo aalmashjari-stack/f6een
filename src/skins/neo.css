@@ -820,54 +820,6 @@ html[data-skin] .s2-versus {
 /* «ضد» مرجانية بين الاسمين — نصّ SPEC §١٠ حرفياً. كانت رماديّةً خافتة
    فقُرئت فاصلاً مطبعياً لا إعلانَ مواجهة. */
 html[data-skin] .s2-versus .vs { color: var(--n-accent); font-weight: 800; }
-/* اللاعبان يأخذان لون فريقيهما — لا لوناً واحداً لكليهما كما كان */
-/* المسبار يحمل حجم نيو كي يقيس عليه، فيتقلّص الاسم الطويل كما ينبغي.
-   بدونه كان القياس يجري على مقاس القديم بينما يُرسم الاسم بمقاس نيو، فيفيض
-   الاسم الطويل عرضاً ولا يُقلَّص. */
-html[data-skin] .vs-wrap .vs-probe {
-  font-size: clamp(34px, min(7vw, 15dvh), 92px);
-}
-html[data-skin] .vs-wrap .vs-player {
-  color: var(--n-ink-3);
-  /* --vs-size هو ناتج القياس: يحترمه الاسم، ولا يسقط إلى صيغة نيو إلا قبل
-     أوّل قياس. */
-  font-size: var(--vs-size, clamp(34px, min(7vw, 15dvh), 92px));
-  font-weight: 800;
-  letter-spacing: -.03em;
-}
-html[data-skin] .vs-wrap.settled .vs-slot:first-child .vs-player,
-html[data-skin] .vs-wrap.settled .vs-player { text-shadow: none; }
-html[data-skin] .vs-wrap.settled .vs-slot:first-of-type .vs-player { color: var(--n-a); }
-html[data-skin] .vs-wrap.settled .vs-slot:last-of-type .vs-player { color: var(--n-b); }
-/* `.vs-word` أدناه بـ`em`، و`.vs` بلا حجم خطّ — فكانت النسبة تُحسب على خطّ
-   الجسم وتخرج «ضد» بسبع بكسلات. إعطاؤها حجم الاسم يُرجع النسبة إلى مرادها:
-   الشارة جزءٌ من الاسمين لا رقمٌ ثابت، فتكبر وتصغر معهما. */
-/* الخانة تقتصّ ما يخرج منها، والاسم هنا يأخذ صيغة نيو (أكبر من --vs-size
-   التي يحسبها القياس)، فلو بقي الحشو محسوباً على المتغيّر وحده لبقي ذيلُ
-   الحاء والجيم مبتوراً. يُحسب من الصيغة نفسها، وبنسبة تسع أعمق ذيل في
-   Cairo. والنسبتان مقيستان لا مقدّرتان: أعمق ذيل في أسماء اللاعبين هو ياء
-   «علي»، تنزل .46em تحت خطّ الأساس عند وزن ٨٠٠ — فالسفليّ .50 يتجاوزها.
-   وهما غير متساويتين عمداً: البكرة تهبط من أعلى، فالاقتصاص العلويّ هو
-   وظيفة الخانة ويبقى ضيّقاً، والسفليّ لا يخدم شيئاً سوى بتر الذيول. */
-html[data-skin] .vs-slot {
-  padding-block:
-    calc(var(--vs-size, clamp(34px, min(7vw, 15dvh), 92px)) * .12)
-    calc(var(--vs-size, clamp(34px, min(7vw, 15dvh), 92px)) * .50);
-}
-html[data-skin] .vs-wrap .vs {
-  font-size: var(--vs-size, clamp(34px, min(7vw, 15dvh), 92px));
-}
-html[data-skin] .vs-wrap .vs-word {
-  padding: 9px 17px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--n-accent);
-  color: #fff;
-  transform: none;
-  font-size: .42em;
-  font-weight: 800;
-  letter-spacing: .02em;
-}
 html[data-skin] .mc-team { color: var(--n-ink-3); }
 html[data-skin] .mc-name { color: var(--n-ink); font-weight: 800; }
 
