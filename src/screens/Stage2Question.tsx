@@ -8,12 +8,20 @@ import { useCountdown } from '../components/useCountdown'
 import { PicLayout } from '../components/PicLayout'
 import { QuestionView } from '../components/QuestionView'
 import { celebSrc } from '../game/celebs'
+import { ClipPlayer } from '../components/ClipPlayer'
 import stage2QuestionCss from './Stage2Question.css?inline'
 
 export function Stage2Question({ state, dispatch }: { state: GameState; dispatch: (a: Action) => void }) {
   const q = state.currentQuestion!
   const sel = state.s2Sel!
-  const left = useCountdown(STAGE2_TIMER_MS, true, () => dispatch({ t: 'S2_TO_REVEAL' }), state.timerEndsAt)
+  /* سؤال المقطع: المؤقّت واقفٌ باهتاً حتى يُسمع مرّةً كاملة، كالجولة الجماعية. */
+  const waiting = !!q.clip && state.timerEndsAt === null
+  const left = useCountdown(
+    STAGE2_TIMER_MS,
+    !waiting,
+    () => dispatch({ t: 'S2_TO_REVEAL' }),
+    state.timerEndsAt,
+  )
   const nameOf = (team: TeamId) => state.teams[team].players[sel[team]]?.name ?? ''
 
   return (
@@ -24,7 +32,19 @@ export function Stage2Question({ state, dispatch }: { state: GameState; dispatch
           المجلس «لاعب ٢ ضد لاعب ٢» ولا يعرف من يمثّل من: الاسم الافتراضي
           مبنيّ على ترتيب اللاعب داخل فريقه، فمتبارزان في نفس الترتيب يحملان
           نفس الاسم. ويقع الالتباس نفسه بأسماء حقيقية متشابهة. */}
-      <PicLayout pic={q.image ? celebSrc(q.image) : null}>
+      <PicLayout
+        pic={q.image ? celebSrc(q.image) : null}
+        media={
+          q.clip ? (
+            <ClipPlayer
+              key={q.id}
+              src={q.clip}
+              onDone={() => dispatch({ t: 'S2_CLIP_DONE', at: Date.now() })}
+            />
+          ) : undefined
+        }
+        clip={!!q.clip}
+      >
         <div className="s2-versus">
           <span className="p right">
             <i className="who">{state.teams[0].name}</i>
@@ -55,7 +75,7 @@ export function Stage2Question({ state, dispatch }: { state: GameState; dispatch
 
         {/* مؤقّت الديربي داخل مسار مستقل: لا يشارك بطاقة السؤال ارتفاعها ولا
             يُترك كعنصر حرّ بين أقسام الصفحة القابلة للتمرير. */}
-        <div className="s2-timer-stage">
+        <div className={'s2-timer-stage' + (waiting ? ' waiting' : '')}>
           <Timer remainingMs={left} totalMs={STAGE2_TIMER_MS} />
         </div>
 

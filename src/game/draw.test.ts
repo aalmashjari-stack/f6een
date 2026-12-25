@@ -9,6 +9,8 @@ import {
   poolDerby,
   poolShippedByLevels,
   setBlockedQuestionIds,
+  setDerbyCategories,
+  setQuestionOverlay,
 } from './bank'
 import type { Level } from './types'
 
@@ -204,6 +206,66 @@ describe('drawOne — الخليّة الفارغة لا تُسقط المحرّ
 })
 
 describe('drawStage3Queue', () => {
+  it('الألغاز لا تدخل الحق ما تلحق، والأمثال تدخلها، وكلاهما في الديربي', () => {
+    const R = 'أمثال وألغاز'
+    const texts = [
+      ['ADM8001', 'من جد وجد…', 'إكمال مثل'],
+      ['ADM8002', '«الجود...» — أكمل المثل', ''],
+      ['ADM8003', 'في أيّ صفةٍ يُضرب المثل بالطاووس؟', ''],
+      ['ADM8004', 'ما الشيء الذي له أسنان ولا يعضّ؟', 'إكمال مثل'],
+      ['ADM8005', 'شيء إذا ذبحته بكيت عليه؛ فما هو؟', 'الموسوعة ص519'],
+    ]
+    setQuestionOverlay(
+      texts.map(([id, question, topic]) => ({
+        id,
+        question,
+        topic,
+        category: R,
+        level: 'سهل' as const,
+        answer: id,
+      })),
+    )
+    setDerbyCategories([R])
+    try {
+      const mine = (qs: { id: string }[]) =>
+        qs
+          .map((q) => q.id)
+          .filter((id) => id.startsWith('ADM800'))
+          .sort()
+      expect(mine(poolDerby())).toHaveLength(5)
+      expect(mine(drawStage3Queue(1000, new Set()))).toEqual(['ADM8001', 'ADM8002', 'ADM8003'])
+      /* ولا من باب «أقدم ما سُمع» حين ينفد الجديد. */
+      const heard = new Set(poolDerby().map((q) => q.id))
+      expect(mine(drawStage3Queue(1000, heard))).toEqual(['ADM8001', 'ADM8002', 'ADM8003'])
+    } finally {
+      setDerbyCategories([])
+      setQuestionOverlay([])
+    }
+  })
+
+  it('«أغاني وطرب» في الديربي وحده لا في الحق ما تلحق', () => {
+    const SONGS = 'أغاني وطرب'
+    setQuestionOverlay([
+      {
+        id: 'ADM8001',
+        category: SONGS,
+        level: 'سهل',
+        topic: '',
+        question: 'من غنّى «الأماكن»؟',
+        answer: 'محمد عبده',
+      },
+    ])
+    setDerbyCategories([SONGS, CAT])
+    try {
+      expect(poolDerby().some((q) => q.category === SONGS)).toBe(true)
+      const queue = drawStage3Queue(1000, new Set())
+      expect(new Set(queue.map((q) => q.category))).toEqual(new Set([CAT]))
+    } finally {
+      setDerbyCategories([])
+      setQuestionOverlay([])
+    }
+  })
+
   it('يعطي العدد المطلوب بلا تكرار سؤال', () => {
     const q = drawStage3Queue(40, new Set())
     expect(q).toHaveLength(40)
