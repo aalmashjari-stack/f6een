@@ -408,8 +408,11 @@ export const DERBY_LEVELS: Level[] = ['سهل', 'متوسط']
  *
  * وبلا قائمة فئات (لم تُزامَن قطّ) يعود كلٌّ إلى قانونه القديم من المشحون:
  * الديربي متوسط، والحق ما تلحق سهل ومتوسط — `fallbackLevels` يقولها المنادي.
+ *
+ * `clips`: أسئلة المقاطع للديربي وحده (قرار علي ٢٥ ديسمبر ٢٠٢٦) — ساعةُ الحق
+ * ما تلحق لا تقف لمقطع، وشاشةُ الحسم بلا مشغّل.
  */
-export function poolDerby(fallbackLevels: Level[] = ['متوسط']): Question[] {
+export function poolDerby(fallbackLevels: Level[] = ['متوسط'], clips = false): Question[] {
   /* المستبعَدة مؤقّتاً تخرج من الديربي والحق ما تلحق أيضاً (قرار علي ٢٠
      سبتمبر ٢٠٢٦: «الفئات اللي أستبعدها ما راح تكون من فئات الديربي والحق
      ما تلحق» — يستبعد فئةً حتى تكتمل). الملاذ الأخير في `drawDerby` يبقى
@@ -418,7 +421,9 @@ export function poolDerby(fallbackLevels: Level[] = ['متوسط']): Question[] 
     return poolShippedByLevels(fallbackLevels).filter((q) => !hidden_.has(q.category) && !q.clip)
   return allowed(
     DERBY_LEVELS.flatMap((l) =>
-      (byLevel.get(l) ?? []).filter((q) => derby_.has(q.category) && !hidden_.has(q.category) && !q.clip),
+      (byLevel.get(l) ?? []).filter(
+        (q) => derby_.has(q.category) && !hidden_.has(q.category) && (clips || !q.clip),
+      ),
     ),
   )
 }

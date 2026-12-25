@@ -152,9 +152,10 @@ export function drawDerby(
   used: Set<string>,
   excluded: Set<string> = EMPTY,
   spentFamilies: Set<string> = EMPTY,
+  clips = false,
 ): Question {
   const g = guards(used, excluded, spentFamilies)
-  return pickFrom(poolDerby(), g) ?? fallback(null, 'متوسط', g)
+  return pickFrom(poolDerby(undefined, clips), g) ?? fallback(null, 'متوسط', g)
 }
 
 /**
