@@ -243,6 +243,29 @@ describe('drawStage3Queue', () => {
     }
   })
 
+  it('«أغاني وطرب» في الديربي وحده لا في الحق ما تلحق', () => {
+    const SONGS = 'أغاني وطرب'
+    setQuestionOverlay([
+      {
+        id: 'ADM8001',
+        category: SONGS,
+        level: 'سهل',
+        topic: '',
+        question: 'من غنّى «الأماكن»؟',
+        answer: 'محمد عبده',
+      },
+    ])
+    setDerbyCategories([SONGS, CAT])
+    try {
+      expect(poolDerby().some((q) => q.category === SONGS)).toBe(true)
+      const queue = drawStage3Queue(1000, new Set())
+      expect(new Set(queue.map((q) => q.category))).toEqual(new Set([CAT]))
+    } finally {
+      setDerbyCategories([])
+      setQuestionOverlay([])
+    }
+  })
+
   it('يعطي العدد المطلوب بلا تكرار سؤال', () => {
     const q = drawStage3Queue(40, new Set())
     expect(q).toHaveLength(40)
