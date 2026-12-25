@@ -387,6 +387,26 @@ export async function fetchInsights(excludeAdmins: boolean): Promise<Insights> {
   return data as Insights
 }
 
+/** قسم «اللاعبون والشراء» — `admin_players`، والتعريفات في هجرته `20261225230000`. */
+export interface PlayersInsights {
+  /** كلُّ رقمٍ عددُ حسابات. */
+  funnel: { accounts: number; played: number; finished: number; again: number; tried: number; paid: number }
+  /** ماي فاتورة وحدها؛ ‏kwd ما دُفع فعلاً. */
+  packs: { games: number; tries: number; paid: number; kwd: number }[]
+  stuck_total: number
+  /** حاولوا ولم يدفعوا بعدها، الأحدث أوّلاً (50 على الأكثر)؛ الباقة والمبلغ لآخر محاولة. */
+  stuck: { email: string | null; tries: number; games: number; amount: number; last: string }[]
+  balance: { out_unpaid: number; never_played: number; idle: number; active: number }
+  /** آخر ثمانية أسابيع تسجيل، الأحدث أوّلاً. */
+  weeks: { week: string; accounts: number; played: number; back: number; paid: number }[]
+}
+
+export async function fetchPlayersInsights(excludeAdmins: boolean): Promise<PlayersInsights> {
+  const { data, error } = await supabase.rpc('admin_players', { p_exclude_admins: excludeAdmins })
+  if (error) throw new Error(translate(error.message))
+  return data as PlayersInsights
+}
+
 /** سطرٌ من `backup.runs` — تكتبه المهمّة الليليّة بعد كلّ تشغيل. */
 export interface BackupRun {
   id: number
