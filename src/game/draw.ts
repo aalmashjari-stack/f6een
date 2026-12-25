@@ -184,6 +184,13 @@ export function drawDerby(
  */
 const STAGE3_MAX_Q_LEN = 80
 
+/**
+ * فئاتٌ من الديربي لا تدخل الحق ما تلحق (قرار علي ٢٥ ديسمبر ٢٠٢٦): اللغز
+ * يحتاج تفكيراً، والساعةُ خمسٌ وأربعون ثانية. وتبقى في الديربي واللوح.
+ * بالاسم: من أعاد تسمية الفئة من اللوحة يبدّله هنا.
+ */
+const STAGE3_EXCLUDED: ReadonlySet<string> = new Set(['أمثال وألغاز'])
+
 export function drawStage3Queue(
   count: number,
   used: Set<string>,
@@ -193,7 +200,7 @@ export function drawStage3Queue(
   /* من فئات الديربي نفسها (قرار علي ١٥ سبتمبر ٢٠٢٦؛ كان من المشحون كلّه
      بلا فئة) — وبلا قائمة يعود إلى سهل ومتوسط المشحون. */
   const pool = poolDerby(['سهل', 'متوسط']).filter(
-    (q) => !excluded.has(q.id) && q.question.length <= STAGE3_MAX_Q_LEN,
+    (q) => !excluded.has(q.id) && !STAGE3_EXCLUDED.has(q.category) && q.question.length <= STAGE3_MAX_Q_LEN,
   )
   const fresh = pool.filter((q) => !used.has(q.id))
   const queue: Question[] = []

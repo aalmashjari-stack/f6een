@@ -9,6 +9,7 @@ import {
   poolDerby,
   poolShippedByLevels,
   setBlockedQuestionIds,
+  setDerbyCategories,
 } from './bank'
 import type { Level } from './types'
 
@@ -204,6 +205,21 @@ describe('drawOne — الخليّة الفارغة لا تُسقط المحرّ
 })
 
 describe('drawStage3Queue', () => {
+  it('«أمثال وألغاز» لا تدخل الحق ما تلحق وتبقى في الديربي', () => {
+    setDerbyCategories(['أمثال وألغاز', CAT])
+    try {
+      expect(poolDerby().some((q) => q.category === 'أمثال وألغاز')).toBe(true)
+      const queue = drawStage3Queue(1000, new Set())
+      expect(queue.length).toBeGreaterThan(0)
+      expect(new Set(queue.map((q) => q.category))).toEqual(new Set([CAT]))
+      /* ولا من باب «أقدم ما سُمع» حين ينفد الجديد. */
+      const heard = new Set(poolDerby().map((q) => q.id))
+      expect(drawStage3Queue(1000, heard).some((q) => q.category === 'أمثال وألغاز')).toBe(false)
+    } finally {
+      setDerbyCategories([])
+    }
+  })
+
   it('يعطي العدد المطلوب بلا تكرار سؤال', () => {
     const q = drawStage3Queue(40, new Set())
     expect(q).toHaveLength(40)
