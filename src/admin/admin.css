@@ -362,6 +362,7 @@ table.a-tbl-q:has(.q-acts-col) { width: max(100%, 928px); }
 .ins.busy { opacity: .6; transition: opacity .15s; }
 .ins-toggle { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
 .ins-sec { padding: 14px 16px; overflow: visible; }
+.ins-h2 { margin: 6px 0 10px; font-family: var(--n-display); font-size: 20px; font-weight: 900; }
 .ins-h3 { margin: 0 0 4px; font-family: var(--n-display); font-size: 17px; font-weight: 800; }
 .ins-h4 { margin: 12px 0 6px; font-size: 13px; font-weight: 800; color: var(--n-ink-2); }
 .ins-sub { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--n-ink-3); }
@@ -397,6 +398,13 @@ table.a-tbl-q:has(.q-acts-col) { width: max(100%, 928px); }
 .ins-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; font-size: 13px; }
 .ins-mail { direction: ltr; text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ins-row small { color: var(--n-ink-3); }
+.ins-row.ins-stuck { grid-template-columns: minmax(0, 1fr) 11em 6em 6em; font-weight: 700; }
+.ins-tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-weight: 700; }
+/* ‎right لا start: ‎.num‎ اتّجاهها ltr فتنزاح أرقامها عن رؤوسها */
+.ins-tbl :is(th, td) { text-align: right; padding: 6px 4px; }
+.ins-tbl th { font-size: 12px; font-weight: 800; color: var(--n-ink-3); }
+.ins-tbl tbody tr { border-top: 1px solid var(--n-line); }
+.ins-tbl small { color: var(--n-ink-3); font-weight: 600; }
 
 .ins-qs { display: grid; gap: 8px; }
 .ins-q { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--n-surface-2); }
@@ -409,6 +417,9 @@ table.a-tbl-q:has(.q-acts-col) { width: max(100%, 928px); }
   .ins-grid { grid-template-columns: minmax(0, 1fr); }
   .ins-bar { grid-template-columns: minmax(80px, 38%) 1fr auto; }
   .ins-cols-plot { height: 100px; }
+  /* البريد سطرٌ وحده، وتفاصيله تحته */
+  .ins-row.ins-stuck { grid-template-columns: 1fr auto auto; gap: 2px 10px; }
+  .ins-stuck .ins-mail { grid-column: 1 / -1; }
 }
 
 /* ─── نبذة (i) للفئة — لوحٌ تحت صفّها (٢٤ سبتمبر ٢٠٢٦) ─── */
