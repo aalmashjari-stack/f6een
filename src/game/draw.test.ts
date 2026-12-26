@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { drawDerby, drawOne, drawStage3Queue, shuffle } from './draw'
+import { drawDerby, drawOne, drawStage3Queue, poolStage3, shuffle } from './draw'
 import {
   ALL_QUESTIONS,
   familiesOf,
@@ -313,8 +313,10 @@ describe('drawStage3Queue', () => {
     expect(queue).toHaveLength(40)
     expect(new Set(queue.map((q) => q.id)).size).toBe(40)
     for (const q of queue) expect(asked.has(q.id), q.id).toBe(false)
-    /* الأولى هي أقدم ما يصلح: أوّل ما في الذاكرة بعد المعروض. */
-    const oldest = order.find((q) => !asked.has(q.id))!
+    /* الأولى هي أقدم ما يصلح: أوّل ما في الذاكرة بعد المعروض. والذاكرة فيها
+       ألغازٌ سُمعت في الديربي ولا تدخل هنا — فإن وقع أحدها أوّلاً تُخطّي. */
+    const allowed = new Set(poolStage3().map((q) => q.id))
+    const oldest = order.find((q) => !asked.has(q.id) && allowed.has(q.id))!
     expect(queue[0].id).toBe(oldest.id)
     /* ولا قالبان — الطابور يقصر ولا يكسر. */
     const fams = queue.flatMap(familiesOf)
