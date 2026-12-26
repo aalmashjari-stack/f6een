@@ -199,21 +199,25 @@ const isRiddle = (q: Question) => q.category === 'أمثال وألغاز' && !/
 /** فئاتٌ للديربي وحده من المرحلتين (قرار علي ٢٥ ديسمبر ٢٠٢٦) — بالاسم كأختها أعلاه. */
 const DERBY_ONLY: ReadonlySet<string> = new Set(['أغاني وطرب'])
 
+/**
+ * ما يصلح للحق ما تلحق من البنك كلّه، قبل الذاكرة والعائلات.
+ *
+ * من فئات الديربي نفسها (قرار علي ١٥ سبتمبر ٢٠٢٦؛ كان من المشحون كلّه
+ * بلا فئة) — وبلا قائمة يعود إلى سهل ومتوسط المشحون.
+ */
+export function poolStage3(): Question[] {
+  return poolDerby(['سهل', 'متوسط']).filter(
+    (q) => !DERBY_ONLY.has(q.category) && !isRiddle(q) && q.question.length <= STAGE3_MAX_Q_LEN,
+  )
+}
+
 export function drawStage3Queue(
   count: number,
   used: Set<string>,
   avoidFamilies: Set<string> = EMPTY,
   excluded: Set<string> = EMPTY,
 ): Question[] {
-  /* من فئات الديربي نفسها (قرار علي ١٥ سبتمبر ٢٠٢٦؛ كان من المشحون كلّه
-     بلا فئة) — وبلا قائمة يعود إلى سهل ومتوسط المشحون. */
-  const pool = poolDerby(['سهل', 'متوسط']).filter(
-    (q) =>
-      !excluded.has(q.id) &&
-      !DERBY_ONLY.has(q.category) &&
-      !isRiddle(q) &&
-      q.question.length <= STAGE3_MAX_Q_LEN,
-  )
+  const pool = poolStage3().filter((q) => !excluded.has(q.id))
   const fresh = pool.filter((q) => !used.has(q.id))
   const queue: Question[] = []
   const seenFamilies = new Set<string>(avoidFamilies)
