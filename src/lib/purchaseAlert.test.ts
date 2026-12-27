@@ -25,6 +25,7 @@ const PRELUDE = `
   create table public.profiles (id uuid primary key, games_balance integer not null default 0);
   create function public.is_super() returns boolean language sql stable as $$ select true $$;
   create function public.is_admin() returns boolean language sql stable as $$ select true $$;
+  create table public.admins (id uuid primary key);
   create table public.sessions (user_id uuid, paid boolean, replay_of uuid);
   create table public.gift_codes (
     code text primary key, games integer default 1, max_redemptions integer, expires_at timestamptz,
@@ -86,12 +87,13 @@ beforeAll(async () => {
   await db.exec(migration('20261213190000_discount_fixes'))
   await db.exec(migration('20261227180000_purchase_telegram'))
   await db.exec(migration('20261227200000_purchase_telegram_details'))
+  await db.exec(migration('20261227220000_play_test_purchases'))
 }, 60_000)
 
 beforeEach(async () => {
   await db.exec(`
     truncate public.purchases, public.apple_purchases, public.play_purchases, public.profiles,
-      public.fake_replies, vault.decrypted_secrets, net.sent, net.broken, auth.users cascade;
+      public.fake_replies, vault.decrypted_secrets, net.sent, net.broken, public.admins, auth.users cascade;
     insert into auth.users values ('${UID}', '${EMAIL}');
     insert into public.profiles values ('${UID}', 0);
     insert into vault.decrypted_secrets values
@@ -228,6 +230,21 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
     for (const t of all) expect(t).toMatch(/^🧪 شراء تجريبي/)
   })
 
+  /* مقيسٌ على القاعدة الحيّة: شراء المختبِر ببطاقة الاختبار يحمل رقم طلب. */
+  it('Google بحساب مدير تجريبيّ ولو حمل رقم طلب، وخارج مجموع الشهر', async () => {
+    await db.exec(`insert into public.admins values ('${UID}')`)
+    await play()
+    const [t] = await texts()
+    expect(t).toMatch(/^🧪 شراء تجريبي/)
+    expect(t).toContain('(عدد المشتريات: 0)')
+  })
+
+  it('مديرٌ يشتري بماي فاتورة: شراءٌ حقيقيّ', async () => {
+    await db.exec(`insert into public.admins values ('${UID}')`)
+    await settle(await invoice())
+    expect((await texts())[0]).toMatch(/^💰/)
+  })
+
   it('عطلُ الإرسال لا يُسقط الشراء ولا الرصيد', async () => {
     await db.exec(`insert into net.broken values (true)`)
     const id = await invoice()
@@ -292,7 +309,12 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
   })
 
   it('اللاعب لا يستطيع نداء الإرسال', async () => {
-    for (const fn of ['telegram_send(text)', 'purchase_alert()', 'purchases_month_total()']) {
+    for (const fn of [
+      'telegram_send(text)',
+      'purchase_alert()',
+      'purchases_month_total()',
+      'play_is_test(text,uuid)',
+    ]) {
       const { rows } = await db.query(
         `select has_function_privilege('authenticated', 'public.${fn}', 'execute') as a,
                 has_function_privilege('anon', 'public.${fn}', 'execute') as b`,
