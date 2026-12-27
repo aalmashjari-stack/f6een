@@ -1,3 +1,4 @@
+import { shrinkArt } from './shrinkArt'
 import { supabase } from './supabase'
 
 /**
@@ -24,10 +25,13 @@ const EXT: Record<string, string> = {
  *
  * الاسم يحمل ختماً زمنياً: الاستبدال باسمٍ ثابت يُبقي الصورة القديمة في
  * ذاكرة المتصفّحات والوسطاء، فيرى اللاعب القديمة أياماً بعد التبديل.
+ *
+ * وصور `categories/` تُصغَّر قبل الرفع، فالحدُّ يُقاس على الناتج لا على الأصل.
  */
-export async function uploadArt(file: File, folder: ArtFolder): Promise<string> {
+export async function uploadArt(original: File, folder: ArtFolder): Promise<string> {
+  if (!EXT[original.type]) throw new Error('الصورة JPG أو PNG أو WebP')
+  const file = folder === 'categories' ? await shrinkArt(original) : original
   const ext = EXT[file.type]
-  if (!ext) throw new Error('الصورة JPG أو PNG أو WebP')
   if (file.size > MAX_BYTES) throw new Error('حجم الصورة فوق أربعة ميغابايت')
 
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
