@@ -1,6 +1,5 @@
 import UIKit
 import Capacitor
-import FBSDKCoreKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -8,12 +7,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // قياسُ إعلانات Meta: يرسل التثبيت وفتح التطبيق، ويسجّل التثبيت عند آبل
-        // (SKAdNetwork) فتعرف الحملةُ تكلفة التحميل. الحزمة تأتي مع إضافة الدخول
-        // (@capgo/capacitor-social-login) فلا اعتماد جديد.
-        if let id = Bundle.main.object(forInfoDictionaryKey: "FacebookAppID") as? String, !id.isEmpty {
-            ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
-        }
         return true
     }
 
