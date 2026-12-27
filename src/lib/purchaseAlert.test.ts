@@ -85,6 +85,7 @@ beforeAll(async () => {
   await db.exec(migration('20261213170000_discount_codes'))
   await db.exec(migration('20261213190000_discount_fixes'))
   await db.exec(migration('20261227180000_purchase_telegram'))
+  await db.exec(migration('20261227200000_purchase_telegram_details'))
 }, 60_000)
 
 beforeEach(async () => {
@@ -127,6 +128,11 @@ async function invoice(code: string | null = null, status = 'Paid') {
   })
   return rows[0].id
 }
+/** وقتٌ داخل الشهر الجاري مهما كان يومُ تشغيل الاختبار. */
+const NOW = Date.now()
+const kuwait = (ms: number) =>
+  new Date(ms + 3 * 3600_000).toISOString().slice(0, 16).replace('T', ' ').replaceAll('-', '/')
+
 const settle = (id: string) => db.query(`select public.pay_settle($1)`, [id])
 
 const apple = async (over: object = {}) => {
@@ -140,7 +146,7 @@ const apple = async (over: object = {}) => {
       transactionId: 'A1',
       price: 6990,
       currency: 'USD',
-      purchaseDate: Date.UTC(2026, 11, 27, 22, 30),
+      purchaseDate: NOW,
       ...over,
     },
   })
@@ -156,7 +162,7 @@ const play = async (over: object = {}) => {
       orderId: 'GPA.1',
       obfuscatedAccountId: UID,
       productId: 'com.f6een.app.games1',
-      purchaseTime: Date.UTC(2026, 11, 27, 9, 5),
+      purchaseTime: NOW,
       ...over,
     },
   })
@@ -172,7 +178,7 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
     const all = await texts()
     expect(all).toHaveLength(1)
     expect(all[0]).toMatch(
-      /^💰 شراء جديد في فطين\nالباقة: 5 ألعاب\nالمبلغ: 4\.750 د\.ك\nالدفع: ماي فاتورة — KNET\nالوقت: \d{4}\/\d\d\/\d\d \d\d:\d\d$/,
+      /^💰 شراء جديد في فطين\nالباقة: 5 ألعاب\nالمبلغ: 4\.750 د\.ك\nالدفع: ماي فاتورة — KNET\nرقم الفاتورة: 777\nالإيميل: player@example\.com\nالوقت: \d{4}\/\d\d\/\d\d \d\d:\d\d\n\nمجموع هذا الشهر: 4\.750 د\.ك \(عدد المشتريات: 1\)$/,
     )
     expect(await balance()).toBe(5)
   })
@@ -196,7 +202,7 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
     await apple()
     await db.exec(`update public.apple_purchases set revoked_at = now()`)
     expect(await texts()).toEqual([
-      '💰 شراء جديد في فطين\nالباقة: لعبتان\nالمبلغ: 6.99 USD\nالدفع: App Store\nالوقت: 2026/12/28 01:30',
+      `💰 شراء جديد في فطين\nالباقة: لعبتان\nالمبلغ: 6.99 USD\nالدفع: App Store\nرقم الفاتورة: A1\nالإيميل: ${EMAIL}\nالوقت: ${kuwait(NOW)}\n\nمجموع هذا الشهر: 6.99 USD (عدد المشتريات: 1)`,
     ])
     expect(await balance()).toBe(2)
   })
@@ -208,7 +214,7 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
     expect(all).toHaveLength(1)
     expect(all[0]).toContain('الباقة: لعبة واحدة')
     expect(all[0]).toContain('الدفع: Google Play')
-    expect(all[0]).toContain('الوقت: 2026/12/27 12:05')
+    expect(all[0]).toContain('رقم الفاتورة: GPA.1')
   })
 
   it('التجريبيّ مُعلَّم في المسارات الثلاثة', async () => {
@@ -249,17 +255,44 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
     expect(await texts()).toHaveLength(1)
   })
 
-  it('لا بيانات للمشتري في الرسالة', async () => {
+  it('مجموع الشهر: كلّ عملةٍ على حدة، بلا تجريبيّ ولا مستردّ ولا شهرٍ سابق', async () => {
+    await db.exec(`
+      insert into public.purchases (user_id, games, amount, status, paid_at, invoice_id) values
+        ('${UID}', 1, 1.250, 'paid', now(), 'x1'),
+        ('${UID}', 1, 1.250, 'pending', null, 'x2'),
+        ('${UID}', 10, 8.500, 'paid', now() - interval '32 days', 'x3');
+      insert into public.apple_purchases
+        (transaction_id, user_id, product_id, games, environment, price_milli, currency, purchased_at, revoked_at)
+      values ('s', '${UID}', 'p', 1, 'Sandbox', 3990, 'USD', now(), null),
+             ('r', '${UID}', 'p', 1, 'Production', 3990, 'USD', now(), now()),
+             ('u', '${UID}', 'p', 1, 'Production', 3990, 'USD', now(), null);
+      insert into public.play_purchases (purchase_token, order_id, user_id, product_id, games, purchased_at)
+      values ('t', null, '${UID}', 'p', 1, now()), ('g', 'GPA.9', '${UID}', 'p', 1, now());
+      truncate net.sent;`)
+    await settle(await invoice())
+    const [t] = await texts()
+    expect(t).toMatch(/مجموع هذا الشهر: 6\.000 د\.ك \+ 3\.99 USD \+ 1 بلا مبلغ \(عدد المشتريات: 4\)$/)
+  })
+
+  it('حسابٌ بلا بريد: السطر يغيب والتنبيه يصل', async () => {
+    await db.exec(`update auth.users set email = null`)
+    await play()
+    const all = await texts()
+    expect(all).toHaveLength(1)
+    expect(all[0]).not.toContain('الإيميل')
+  })
+
+  it('من المشتري بريده وحده، لا معرّف حسابه', async () => {
     await settle(await invoice())
     await apple()
     await play()
     const all = (await texts()).join('\n')
-    expect(all).not.toContain(EMAIL)
+    expect(all).toContain(EMAIL)
     expect(all).not.toContain(UID)
   })
 
   it('اللاعب لا يستطيع نداء الإرسال', async () => {
-    for (const fn of ['telegram_send(text)', 'purchase_alert()']) {
+    for (const fn of ['telegram_send(text)', 'purchase_alert()', 'purchases_month_total()']) {
       const { rows } = await db.query(
         `select has_function_privilege('authenticated', 'public.${fn}', 'execute') as a,
                 has_function_privilege('anon', 'public.${fn}', 'execute') as b`,
