@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 /**
- * **يحفظ بوت تنبيه المبيعات في Vault بلا أن يُطبع رمزُه.**
+ * **يحفظ رمز البوت في Vault لتنبيهات الشراء، بلا أن يُطبع.**
+ *
+ * والبوت هو بوت النسخ الاحتياطيّة نفسه، @F6een_backup_bot (قرار علي ٢٧ ديسمبر ٢٠٢٦).
  *
  *   node scripts/telegram-vault.mjs          — يقرأ الرمز من الحافظة ويحفظه
  *   node scripts/telegram-vault.mjs --test   — يرسل رسالة تجربة من القاعدة نفسها
  *
- * قبل الأوّل: أرسل للبوت /start في تيليغرام، ثمّ انسخ رمزه من BotFather.
+ * قبل الأوّل: انسخ الرمز الحاليّ من BotFather: /mybots ← البوت ← API Token.
+ * **ولا تضغط Revoke**: الرمز نفسه في سرّ GitHub `TELEGRAM_BOT_TOKEN`، وإلغاؤه
+ * يقطع رسائل النسخ الاحتياطيّ.
+ *
  * الرابط من `.env.db` كما في `db.mjs`؛ وإن كان الملفّ في نسخةٍ أخرى من المشروع
  * فمرّر مساره: `F6EEN_ENV_DB=<المسار>`.
  *
@@ -62,14 +67,30 @@ async function save() {
   }
   const me = await call('getMe')
   if (!me.ok) fail('تيليغرام لم يقبل الرمز. انسخه من جديد من BotFather.')
-  const updates = await call('getUpdates')
-  const chat = (updates.result ?? []).map((u) => u.message?.chat).findLast((c) => c?.type === 'private')
-  if (!chat) fail(`لم أجد محادثة. افتح @${me.result.username} وأرسل له /start، ثمّ أعد التشغيل.`)
+  /* بوتٌ قائم: تيليغرام يحفظ الرسائل 24 ساعة فقط، فـ/start القديم لا يظهر —
+     تُطلب رسالةٌ جديدة ويُنتظر وصولها دقيقتين. */
+  const findChat = async () => {
+    const updates = await call('getUpdates')
+    if (!updates.ok) fail(`تيليغرام رفض قراءة رسائل البوت (${updates.error_code}).`)
+    return updates.result.map((u) => u.message?.chat).findLast((c) => c?.type === 'private')
+  }
+  let chat = await findChat()
+  if (!chat) {
+    console.log(`أرسل الآن أيّ رسالة إلى @${me.result.username} في تيليغرام — أنتظرها دقيقتين…`)
+    const until = Date.now() + 120_000
+    while (!chat && Date.now() < until) {
+      await new Promise((r) => setTimeout(r, 3000))
+      chat = await findChat()
+    }
+  }
+  if (!chat) fail('لم تصل رسالة. أعد التشغيل ثمّ أرسلها للبوت.')
 
   /* أيُّ أحدٍ يستطيع أن يراسل البوت، فآخرُ محادثةٍ قد لا تكون محادثتك. */
   const name = [chat.first_name, chat.last_name].filter(Boolean).join(' ')
   const rl = createInterface({ input: process.stdin, output: process.stdout })
-  const answer = await rl.question(`البوت @${me.result.username} سيرسل المبيعات إلى «${name}». صحيح؟ (y/n) `)
+  const answer = await rl.question(
+    `البوت @${me.result.username} سيرسل تنبيهات الشراء إلى «${name}». صحيح؟ (y/n) `,
+  )
   rl.close()
   if (answer.trim().toLowerCase() !== 'y') fail('أُلغي — لم يُحفظ شيء.')
 
