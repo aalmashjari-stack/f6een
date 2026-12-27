@@ -14,6 +14,7 @@
 | `…_admin_roles.sql` | دوران للإدارة: `super` لكلّ شيء و`editor` للأسئلة وحدها |
 | `…_messages_super_only.sql` | إغلاق `messages` على `super` — فات هجرةَ الأدوار |
 | `…_web_payments.sql` | الشراء على الموقع: `purchase_packs` و`purchases`، و`pay_create`/`pay_verify`/`pay_reconcile` تكلّم ماي فاتورة من القاعدة بمفتاحٍ في Vault |
+| `…_purchase_telegram.sql` | تنبيه تيليغرام مع كلّ شراء مكتمل (ماي فاتورة وآبل وGoogle) بمُشغِّلٍ واحد وعبر `pg_net`؛ السرّان في Vault يحفظهما `scripts/telegram-vault.mjs` |
 
 ## القاعدة الحاكمة
 
