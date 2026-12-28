@@ -88,6 +88,7 @@ beforeAll(async () => {
   await db.exec(migration('20261227180000_purchase_telegram'))
   await db.exec(migration('20261227200000_purchase_telegram_details'))
   await db.exec(migration('20261227220000_play_test_purchases'))
+  await db.exec(migration('20261228210000_price_75'))
 }, 60_000)
 
 beforeEach(async () => {
@@ -321,5 +322,45 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
       )
       expect(rows, fn).toEqual([{ a: false, b: false }])
     }
+  })
+})
+
+describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها', () => {
+  const NEW = { 1: 0.5, 2: 1, 5: 2.5, 10: 5 }
+  const OLD = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
+
+  beforeEach(async () => {
+    await db.exec(`truncate public.user_discounts`)
+    await reply('%/v3/payments', {
+      IsSuccess: true,
+      Data: { InvoiceId: '9', PaymentURL: 'https://pay.test/9' },
+    })
+  })
+
+  /** يشتري بما أرسله الجهاز، ويُرجع ما سُجّل للمحاسَبة. */
+  const charged = async (games: number, sent: number) => {
+    await db.query(`select public.pay_create($1, $2)`, [games, sent])
+    const { rows } = await db.query<{ amount: string; list_amount: string }>(
+      `select amount, list_amount from public.purchases order by created_at desc limit 1`,
+    )
+    return [Number(rows[0].amount), Number(rows[0].list_amount)]
+  }
+
+  it.each([1, 2, 5, 10] as const)('باقة %i: السعران يُقبلان والمحاسَبة بالجديد', async (g) => {
+    expect(await charged(g, NEW[g])).toEqual([NEW[g], NEW[g]])
+    await db.exec(`truncate public.purchases cascade`)
+    expect(await charged(g, OLD[g])).toEqual([NEW[g], NEW[g]])
+  })
+
+  it('كود الخصم: القديم مخصوماً يُقبل ويُحاسَب بالجديد مخصوماً', async () => {
+    await db.exec(`insert into public.gift_codes (code, games, percent) values ('EID20', null, 20);
+      insert into public.user_discounts (user_id, code, percent) values ('${UID}', 'EID20', 20)`)
+    expect(await charged(5, 3.8)).toEqual([2, 2.5])
+    await expect(charged(5, 4.75)).rejects.toThrow('price_changed')
+  })
+
+  it('أيّ سعرٍ آخر يُرفض', async () => {
+    for (const bad of [0.1, 1, 4.5, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
+    await expect(db.query(`select public.pay_create(5, null)`)).rejects.toThrow('price_changed')
   })
 })
