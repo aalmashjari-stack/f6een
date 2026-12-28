@@ -76,9 +76,12 @@ export function discountLabel(packs: Pack[]): string | null {
   return pct.every((x) => x === max) ? `خصم ${max}٪` : `خصم يصل إلى ${max}٪`
 }
 
-/** خصمُ الحساب المحفوظ من كودٍ أُضيف (قرار علي ١٣ ديسمبر ٢٠٢٦) — null بلا خصم. */
+/**
+ * خصمُ الحساب المحفوظ من كودٍ أُضيف (قرار علي ١٣ ديسمبر ٢٠٢٦) — null بلا خصم.
+ * لا `my_discount`: تلك صارت للتطبيق حتى 1.6 وتزيده 60٪ على أسعاره المكتوبة.
+ */
 export async function fetchDiscount(): Promise<{ code: string; percent: number } | null> {
-  const { data, error } = await supabase.rpc('my_discount')
+  const { data, error } = await supabase.rpc('my_code_discount')
   if (error || !data) return null
   return data as { code: string; percent: number }
 }
