@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { DISCOUNT, PACKS } from '../components/SitePanels'
+import { PACKS } from '../components/SitePanels'
+import { discountLabel, percentOff, readPacks } from './payments'
 
 /**
  * السعر في موضعين: المعروض (`PACKS`) والمحاسَب عليه (`purchase_packs` في
@@ -34,12 +35,12 @@ describe('أسعار الشراء', () => {
      المشطوبُ سعرُ اللعبة الواحدة مضروباً في العدد؛ والخصم متساوٍ منذ ٢٨
      ديسمبر (75٪ على الكلّ)، والممنوع أن تصغر النسبة في الأكبر؛ والنسبة كما تُعرض (مقطوعةً) هي ما يُقارَن بالوسم. */
   it('المشطوب بسعر اللعبة الواحدة، والخصم لا يصغر مع الباقة', () => {
-    const one = +PACKS[0].was
-    for (const p of PACKS) expect(+p.was, `باقة ${p.games}`).toBeCloseTo(one * p.games, 3)
-    const pct = PACKS.map((p) => Math.floor((1 - +p.price / +p.was) * 100))
+    const one = +PACKS[0].was!
+    for (const p of PACKS) expect(+p.was!, `باقة ${p.games}`).toBeCloseTo(one * p.games, 3)
+    const pct = PACKS.map((p) => percentOff(p.price, p.was))
     for (let i = 1; i < pct.length; i++)
       expect(pct[i], `باقة ${PACKS[i].games}`).toBeGreaterThanOrEqual(pct[i - 1])
-    expect(Math.max(...pct)).toBe(DISCOUNT)
+    expect(discountLabel(PACKS)).toBe('خصم 75٪')
   })
 })
 
@@ -55,5 +56,34 @@ describe('سعر كود الخصم', () => {
     expect(discountedPrice('1.250', 20)).toBe('1.000')
     expect(discountedPrice('1.250', 15)).toBe('1.063')
     expect(discountedPrice('8.500', 20)).toBe('6.800')
+  })
+})
+
+describe('الأسعار من القاعدة', () => {
+  it('صفوف القاعدة تصير ما يُعرض، والمشطوب المساوي أو الفارغ بلا خصم', () => {
+    expect(
+      readPacks([
+        { games: 1, amount: 0.5, was_amount: 2 },
+        { games: 2, amount: '1.000', was_amount: null },
+        { games: 5, amount: 2.5, was_amount: 2.5 },
+      ]),
+    ).toEqual([
+      { games: 1, price: '0.500', was: '2.000' },
+      { games: 2, price: '1.000', was: null },
+      { games: 5, price: '2.500', was: null },
+    ])
+  })
+
+  it('قراءةٌ ناقصة أو معطوبة تعود null فيُعرض الاحتياطيّ', () => {
+    for (const bad of [null, [], {}, [{ games: 1 }], [{ games: 0, amount: 1 }], [{ games: 1, amount: 0 }]])
+      expect(readPacks(bad), JSON.stringify(bad)).toBeNull()
+  })
+
+  it('الوسم يتبع النسب: متساوية، مختلفة، وبلا خصم', () => {
+    const p = (price: string, was: string | null) => ({ games: 1, price, was })
+    expect(discountLabel([p('0.500', '2.000'), p('1.000', '4.000')])).toBe('خصم 75٪')
+    expect(discountLabel([p('1.250', '2.000'), p('8.500', '20.000')])).toBe('خصم يصل إلى 57٪')
+    expect(discountLabel([p('2.000', null)])).toBeNull()
+    expect(percentOff('0.900', '1.000')).toBe(10)
   })
 })

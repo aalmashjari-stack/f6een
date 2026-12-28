@@ -89,6 +89,7 @@ beforeAll(async () => {
   await db.exec(migration('20261227200000_purchase_telegram_details'))
   await db.exec(migration('20261227220000_play_test_purchases'))
   await db.exec(migration('20261228210000_price_75'))
+  await db.exec(migration('20261229000000_live_prices'))
 }, 60_000)
 
 beforeEach(async () => {
@@ -357,6 +358,18 @@ describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها',
       insert into public.user_discounts (user_id, code, percent) values ('${UID}', 'EID20', 20)`)
     expect(await charged(5, 3.8)).toEqual([2, 2.5])
     await expect(charged(5, 4.75)).rejects.toThrow('price_changed')
+  })
+
+  it('المشطوب في القاعدة 2.000 لكلّ لعبة', async () => {
+    const { rows } = await db.query<{ games: number; was_amount: string }>(
+      `select games, was_amount from public.purchase_packs order by games`,
+    )
+    expect(rows.map((r) => [r.games, Number(r.was_amount)])).toEqual([
+      [1, 2],
+      [2, 4],
+      [5, 10],
+      [10, 20],
+    ])
   })
 
   it('أيّ سعرٍ آخر يُرفض', async () => {
