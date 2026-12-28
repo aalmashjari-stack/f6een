@@ -31,13 +31,14 @@ describe('أسعار الشراء', () => {
   })
 
   /* بلاغ علي ٢٩ نوفمبر ٢٠٢٦: «مايصير باقة عليها ٣٧٪ والأكبر عليها ٣٦٪».
-     المشطوبُ سعرُ اللعبة الواحدة مضروباً في العدد، فيكبر الخصم مع الباقة
-     بنفسه؛ والنسبة كما تُعرض (مقطوعةً) هي ما يُقارَن بالوسم. */
-  it('المشطوب بسعر اللعبة الواحدة، والخصم يكبر مع الباقة', () => {
+     المشطوبُ سعرُ اللعبة الواحدة مضروباً في العدد؛ والخصم متساوٍ منذ ٢٨
+     ديسمبر (75٪ على الكلّ)، والممنوع أن تصغر النسبة في الأكبر؛ والنسبة كما تُعرض (مقطوعةً) هي ما يُقارَن بالوسم. */
+  it('المشطوب بسعر اللعبة الواحدة، والخصم لا يصغر مع الباقة', () => {
     const one = +PACKS[0].was
     for (const p of PACKS) expect(+p.was, `باقة ${p.games}`).toBeCloseTo(one * p.games, 3)
     const pct = PACKS.map((p) => Math.floor((1 - +p.price / +p.was) * 100))
-    for (let i = 1; i < pct.length; i++) expect(pct[i], `باقة ${PACKS[i].games}`).toBeGreaterThan(pct[i - 1])
+    for (let i = 1; i < pct.length; i++)
+      expect(pct[i], `باقة ${PACKS[i].games}`).toBeGreaterThanOrEqual(pct[i - 1])
     expect(Math.max(...pct)).toBe(DISCOUNT)
   })
 })
