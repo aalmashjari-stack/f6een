@@ -84,3 +84,11 @@ describe('كلّ قراءةٍ تقيّد نفسها بصاحب الجلسة', ()
     })
   }
 })
+
+/* الاختيار في الاستعلام نفسه: لو عاد إلى ما بعد القراءة لقصّ السقفُ المشتراةَ
+   القديمة لمن لعب بعدها خمسين (إصلاح ٢٨ ديسمبر ٢٠٢٦). */
+it('«ألعابي» تطلب المشتراة المكتملة وحدها قبل السقف', async () => {
+  await fetchMyGames()
+  expect(lastEqs).toContainEqual(['paid', true])
+  expect(lastEqs).toContainEqual(['status', 'finished'])
+})

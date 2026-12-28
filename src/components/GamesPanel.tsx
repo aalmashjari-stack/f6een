@@ -7,9 +7,10 @@ import gamesPanelCss from './SitePanels.GamesPanel.css?inline'
 /**
  * «ألعابي» — من القائمة بجانب «شرح اللعبة» (علي ١ ديسمبر ٢٠٢٦).
  *
- * سجلّ ألعاب الحساب من الأحدث، ولكلّ لعبةٍ مشتراةٍ منتهية زرٌّ يعيدها بفئاتها
- * وأسئلتها وفرقها (`replay.ts`) مجّاناً. والمجّانيّة (هديّة التسجيل والأكواد)
- * لا تُعاد — قرار علي — فلا زرّ لها.
+ * ألعاب الحساب المشتراة المكتملة من الأحدث، ولكلٍّ زرٌّ يعيدها بفئاتها وأسئلتها
+ * وفرقها (`replay.ts`) مجّاناً. والمجّانيّة (هديّة التسجيل والأكواد) لا تُعرض ولا
+ * نتيجتها — قرار علي ٢٨ ديسمبر ٢٠٢٦ — فالقائمة الفارغة تقول «المشتراة»: كانت
+ * تقول «لا ألعاب بعد» لمن أكمل ألعاباً مجّانيّة فيظنّها ضاعت.
  */
 export function GamesPanel({
   onClose,
@@ -46,7 +47,9 @@ export function GamesPanel({
     <Veil onClose={onClose} label="ألعابي">
       {err && <p className="gp-err">{err}</p>}
       {games === null && !err && <p className="sp-note">…</p>}
-      {games !== null && games.length === 0 && <p className="sp-note">لا ألعاب بعد — أوّل لعبة تظهر هنا.</p>}
+      {games !== null && games.length === 0 && (
+        <p className="sp-note">هنا تظهر ألعابك المشتراة بعد ما تكتمل.</p>
+      )}
       {games !== null && games.length > 0 && (
         <ul className="gp-list">
           {games.map((g) => (
