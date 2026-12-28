@@ -89,6 +89,7 @@ beforeAll(async () => {
   await db.exec(migration('20261227200000_purchase_telegram_details'))
   await db.exec(migration('20261227220000_play_test_purchases'))
   await db.exec(migration('20261228210000_price_75'))
+  await db.exec(migration('20261228233000_price_back'))
   await db.exec(migration('20261229000000_live_prices'))
 }, 60_000)
 
@@ -326,9 +327,8 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
   })
 })
 
-describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها', () => {
-  const NEW = { 1: 0.5, 2: 1, 5: 2.5, 10: 5 }
-  const OLD = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
+describe('رجوع الأسعار بعد خصم ٧٥٪', () => {
+  const PRICES = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
 
   beforeEach(async () => {
     await db.exec(`truncate public.user_discounts`)
@@ -347,17 +347,15 @@ describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها',
     return [Number(rows[0].amount), Number(rows[0].list_amount)]
   }
 
-  it.each([1, 2, 5, 10] as const)('باقة %i: السعران يُقبلان والمحاسَبة بالجديد', async (g) => {
-    expect(await charged(g, NEW[g])).toEqual([NEW[g], NEW[g]])
-    await db.exec(`truncate public.purchases cascade`)
-    expect(await charged(g, OLD[g])).toEqual([NEW[g], NEW[g]])
+  it.each([1, 2, 5, 10] as const)('باقة %i: المعروض هو المحاسَب', async (g) => {
+    expect(await charged(g, PRICES[g])).toEqual([PRICES[g], PRICES[g]])
   })
 
-  it('كود الخصم: القديم مخصوماً يُقبل ويُحاسَب بالجديد مخصوماً', async () => {
-    await db.exec(`insert into public.gift_codes (code, games, percent) values ('EID20', null, 20);
+  it('كود الخصم على السعر الراجع', async () => {
+    await db.exec(`insert into public.gift_codes (code, games, percent) values ('EID20', null, 20)
+        on conflict do nothing;
       insert into public.user_discounts (user_id, code, percent) values ('${UID}', 'EID20', 20)`)
-    expect(await charged(5, 3.8)).toEqual([2, 2.5])
-    await expect(charged(5, 4.75)).rejects.toThrow('price_changed')
+    expect(await charged(5, 3.8)).toEqual([3.8, 4.75])
   })
 
   it('المشطوب في القاعدة 2.000 لكلّ لعبة', async () => {
@@ -372,8 +370,8 @@ describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها',
     ])
   })
 
-  it('أيّ سعرٍ آخر يُرفض', async () => {
-    for (const bad of [0.1, 1, 4.5, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
+  it('سعر الـ٧٥٪ لم يعد يُقبل، ولا أيّ سعرٍ آخر', async () => {
+    for (const bad of [0.5, 2.5, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
     await expect(db.query(`select public.pay_create(5, null)`)).rejects.toThrow('price_changed')
   })
 })
