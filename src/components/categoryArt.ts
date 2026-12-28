@@ -88,6 +88,7 @@ const ART_V2: Record<string, string> = {
      القديم باقٍ حتى تُطبَّق الهجرة `20261218100000_split_makeup_perfume`. */
   مكياج: 'makeup',
   عطور: 'perfume',
+  'عطور نسائية': 'perfume',
   'مكياج وعطور': 'beauty',
   [LETTERS_CATEGORY]: 'letters',
   أكلات: 'food',
