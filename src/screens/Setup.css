@@ -486,6 +486,8 @@ html[data-skin] body .screen.setup .video-cap .stage-no { font-size:clamp(16px,1
   max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   text-shadow:0 1px 3px rgba(0,0,0,.45);
 }
+/* الاسم الطويل يصغّره `CategoryName`، وما لا يسعه سطرٌ مقروء يلتفّ على سطرين. */
+.cc-name.wrap { white-space:normal; text-wrap:balance; }
 .catchip.taken .cc-plate { background:linear-gradient(to top, rgba(14,11,22,.94) 0%, rgba(14,11,22,.7) 55%, rgba(14,11,22,.08) 100%); }
 /* المختارة: حدٌّ سميك، ورسمتُها تصفو، وعلامةُ صحّ في الزاوية. ثلاث
    إشارات لا واحدة — البطاقة صغيرة وفوقها رسمة، فالحدّ وحده يضيع. */

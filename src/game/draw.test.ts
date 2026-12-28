@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { drawDerby, drawOne, drawStage3Queue, shuffle } from './draw'
+import { drawDerby, drawOne, drawStage3Queue, poolStage3, shuffle } from './draw'
 import {
   ALL_QUESTIONS,
   familiesOf,
@@ -9,6 +9,8 @@ import {
   poolDerby,
   poolShippedByLevels,
   setBlockedQuestionIds,
+  setDerbyCategories,
+  setQuestionOverlay,
 } from './bank'
 import type { Level } from './types'
 
@@ -204,6 +206,66 @@ describe('drawOne — الخليّة الفارغة لا تُسقط المحرّ
 })
 
 describe('drawStage3Queue', () => {
+  it('الألغاز لا تدخل الحق ما تلحق، والأمثال تدخلها، وكلاهما في الديربي', () => {
+    const R = 'أمثال وألغاز'
+    const texts = [
+      ['ADM8001', 'من جد وجد…', 'إكمال مثل'],
+      ['ADM8002', '«الجود...» — أكمل المثل', ''],
+      ['ADM8003', 'في أيّ صفةٍ يُضرب المثل بالطاووس؟', ''],
+      ['ADM8004', 'ما الشيء الذي له أسنان ولا يعضّ؟', 'إكمال مثل'],
+      ['ADM8005', 'شيء إذا ذبحته بكيت عليه؛ فما هو؟', 'الموسوعة ص519'],
+    ]
+    setQuestionOverlay(
+      texts.map(([id, question, topic]) => ({
+        id,
+        question,
+        topic,
+        category: R,
+        level: 'سهل' as const,
+        answer: id,
+      })),
+    )
+    setDerbyCategories([R])
+    try {
+      const mine = (qs: { id: string }[]) =>
+        qs
+          .map((q) => q.id)
+          .filter((id) => id.startsWith('ADM800'))
+          .sort()
+      expect(mine(poolDerby())).toHaveLength(5)
+      expect(mine(drawStage3Queue(1000, new Set()))).toEqual(['ADM8001', 'ADM8002', 'ADM8003'])
+      /* ولا من باب «أقدم ما سُمع» حين ينفد الجديد. */
+      const heard = new Set(poolDerby().map((q) => q.id))
+      expect(mine(drawStage3Queue(1000, heard))).toEqual(['ADM8001', 'ADM8002', 'ADM8003'])
+    } finally {
+      setDerbyCategories([])
+      setQuestionOverlay([])
+    }
+  })
+
+  it('«أغاني وطرب» في الديربي وحده لا في الحق ما تلحق', () => {
+    const SONGS = 'أغاني وطرب'
+    setQuestionOverlay([
+      {
+        id: 'ADM8001',
+        category: SONGS,
+        level: 'سهل',
+        topic: '',
+        question: 'من غنّى «الأماكن»؟',
+        answer: 'محمد عبده',
+      },
+    ])
+    setDerbyCategories([SONGS, CAT])
+    try {
+      expect(poolDerby().some((q) => q.category === SONGS)).toBe(true)
+      const queue = drawStage3Queue(1000, new Set())
+      expect(new Set(queue.map((q) => q.category))).toEqual(new Set([CAT]))
+    } finally {
+      setDerbyCategories([])
+      setQuestionOverlay([])
+    }
+  })
+
   it('يعطي العدد المطلوب بلا تكرار سؤال', () => {
     const q = drawStage3Queue(40, new Set())
     expect(q).toHaveLength(40)
@@ -251,8 +313,10 @@ describe('drawStage3Queue', () => {
     expect(queue).toHaveLength(40)
     expect(new Set(queue.map((q) => q.id)).size).toBe(40)
     for (const q of queue) expect(asked.has(q.id), q.id).toBe(false)
-    /* الأولى هي أقدم ما يصلح: أوّل ما في الذاكرة بعد المعروض. */
-    const oldest = order.find((q) => !asked.has(q.id))!
+    /* الأولى هي أقدم ما يصلح: أوّل ما في الذاكرة بعد المعروض. والذاكرة فيها
+       ألغازٌ سُمعت في الديربي ولا تدخل هنا — فإن وقع أحدها أوّلاً تُخطّي. */
+    const allowed = new Set(poolStage3().map((q) => q.id))
+    const oldest = order.find((q) => !asked.has(q.id) && allowed.has(q.id))!
     expect(queue[0].id).toBe(oldest.id)
     /* ولا قالبان — الطابور يقصر ولا يكسر. */
     const fams = queue.flatMap(familiesOf)

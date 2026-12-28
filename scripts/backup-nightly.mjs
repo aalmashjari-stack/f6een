@@ -9,16 +9,22 @@
  *    و`$R2_CLIPS_LISTING`، من `aws s3api`)، وينزّل إلى `$ART_DIR` و`$CLIPS_DIR` الجديدَ والمتغيّرَ حجمُه وحده — فلا يُستهلك حدُّ
  *    الخروج المجّانيّ في Supabase (5 غ.ب) بإعادة تنزيل 200 م.ب كلّ ليلة.
  *
+ * ملفٌّ يتعذّر تنزيله لا يُسقط النسخة (٢٧ ديسمبر ٢٠٢٦: صورةٌ واحدة ردّت 503 فلم
+ * تُرفع القاعدة أصلاً): يُعاد طلبه، فإن بقي متعذّراً تُرفع القاعدة وما نزل،
+ * ويُكتب عدد الناقص في `$MISSING` فيصير تنبيهاً في تيليغرام. والناقص ليس في R2
+ * فتأخذه النسخة التالية من نفسها. أمّا فشلُ اللقطة نفسها فيُسقط المهمّة.
+ *
  * التشفيرُ والرفع في سير العمل نفسه (age وaws). وهذا السكربت لا يطبع إلّا
  * أعداداً: سجلّاتُ Actions في مستودعٍ عامّ يقرؤها أيّ أحد.
  */
-import { createWriteStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createWriteStream, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { setTimeout as sleep } from 'node:timers/promises'
 import pg from 'pg'
 
-const { BACKUP_DB_URL, SUPABASE_URL, OUT_DIR, REPORT, RUN_JSON } = process.env
+const { BACKUP_DB_URL, SUPABASE_URL, OUT_DIR, REPORT, RUN_JSON, MISSING } = process.env
 const { ART_DIR, R2_ART_LISTING, CLIPS_DIR, R2_CLIPS_LISTING } = process.env
 const required = {
   BACKUP_DB_URL,
@@ -66,6 +72,40 @@ writeFileSync(
 
 const base = SUPABASE_URL.replace(/\/$/, '')
 
+/** فواصل الإعادة: أربع محاولات للملفّ الواحد. */
+const WAITS = [1000, 4000, 15000]
+const ATTEMPT_MS = 60_000
+/* سقفٌ للتنزيل كلّه: لو تعطّل التخزين طويلاً توقّفنا وبقي للقاعدة وقتٌ لتُرفع
+   قبل `timeout-minutes` في سير العمل. */
+const deadline = Date.now() + Number(process.env.DOWNLOAD_BUDGET_MS || 25 * 60_000)
+
+/** ينزّل ملفّاً واحداً، ويعيد المحاولة عند عطلٍ عابر. يعيد null إن نجح، وإلّا سببَ الفشل. */
+async function download(url, dest) {
+  for (let i = 0; ; i++) {
+    const left = deadline - Date.now()
+    if (left <= 0) return 'انتهى الوقت'
+    let why
+    let transient = true
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(Math.min(ATTEMPT_MS, left)) })
+      if (res.ok && res.body) {
+        mkdirSync(dirname(dest), { recursive: true })
+        await pipeline(Readable.fromWeb(res.body), createWriteStream(dest))
+        return null
+      }
+      why = res.status
+      transient = res.status >= 500 || res.status === 429 || res.status === 408
+      await res.body?.cancel()
+    } catch (e) {
+      why = e?.name === 'TimeoutError' ? 'مهلة' : 'انقطاع'
+    }
+    // نصفُ ملفٍّ لا يبقى على القرص، وإلّا رُفع إلى R2 مبتوراً.
+    rmSync(dest, { force: true })
+    if (!transient || i >= WAITS.length) return why
+    await sleep(Math.min(WAITS[i], Math.max(0, deadline - Date.now())))
+  }
+}
+
 /** ينزّل من الدلو ما ليس في R2 بالحجم نفسه، ويعيد الأعداد. */
 async function pull(bucket, objects, listingFile, outDir) {
   const listing = JSON.parse(readFileSync(listingFile, 'utf8') || '[]') ?? []
@@ -79,16 +119,15 @@ async function pull(bucket, objects, listingFile, outDir) {
     if (inR2.get(name) === Number(size)) continue
     const dest = resolve(root, name)
     if (!dest.startsWith(root + '/')) continue
-    const res = await fetch(
+    const why = await download(
       `${base}/storage/v1/object/public/${bucket}/${name.split('/').map(encodeURIComponent).join('/')}`,
+      dest,
     )
-    if (!res.ok || !res.body) {
+    if (why !== null) {
       failed++
-      console.error(`  ✗ ملفّ من ${bucket} (${res.status})`)
+      console.error(`  ✗ ملفّ من ${bucket} (${why})`)
       continue
     }
-    mkdirSync(dirname(dest), { recursive: true })
-    await pipeline(Readable.fromWeb(res.body), createWriteStream(dest))
     fetched++
   }
   return { total: objects.length, fetched, failed }
@@ -131,4 +170,6 @@ if (REPORT) {
     ].join('\n'),
   )
 }
-if (images.failed || clips.failed) process.exitCode = 1
+
+const missing = images.failed + clips.failed
+if (missing && MISSING) writeFileSync(MISSING, String(missing))

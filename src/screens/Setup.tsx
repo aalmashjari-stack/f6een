@@ -6,6 +6,7 @@ import { PullToRefresh } from '../components/PullToRefresh'
 import { displayName, playableCategories, subscribeBank } from '../game/bank'
 import { gamesLeft, gamesLeftLabel } from '../game/gamesLeft'
 import { artStyle } from '../components/categoryArt'
+import { CategoryName } from '../components/CategoryName'
 import { categoryInfo } from '../components/categoryInfo'
 import { CategoryInfoPanel } from '../components/SitePanels'
 import { groupCategories } from '../components/categoryGroups'
@@ -666,7 +667,7 @@ export function Setup({
                             ✓
                           </span>
                           <span className="cc-plate">
-                            <span className="cc-name">{displayName(cat)}</span>
+                            <CategoryName name={displayName(cat)} />
                           </span>
                         </button>
                         <span className={'cc-left' + (left.get(cat) ? '' : ' none')}>

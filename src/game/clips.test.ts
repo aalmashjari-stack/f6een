@@ -3,7 +3,7 @@ import { ALL_QUESTIONS, familyOf, playableById, setDerbyCategories, setQuestionO
 import { CLIP_IMAGE_KEY, isVideoClip, rowImage } from './clips'
 import { drawDerby, drawOne, drawStage3Queue } from './draw'
 import { reducer } from './reducer'
-import { STAGE1_CONSULT_MS, createSession, type GameState } from './session'
+import { STAGE1_CONSULT_MS, STAGE2_TIMER_MS, createSession, type GameState } from './session'
 import { LEVELS } from './levels'
 import type { Question } from './types'
 
@@ -62,12 +62,23 @@ describe('سؤال المقطع — الوقت', () => {
   })
 })
 
-describe('سؤال المقطع — الجولة الجماعية وحدها', () => {
-  it('لا يدخل الديربي ولا الحق ما تلحق ولو كانت فئته من فئاتهما', () => {
+describe('سؤال المقطع — الجولة الجماعية والديربي', () => {
+  it('لا يدخل الحق ما تلحق ولا الحسم ولو كانت فئته من فئاتهما', () => {
     live()
     setDerbyCategories([CAT, OTHERS[0]])
     expect(drawStage3Queue(60, new Set()).some((q) => q.clip)).toBe(false)
     for (let i = 0; i < 200; i++) expect(drawDerby(new Set()).clip).toBeUndefined()
+  })
+
+  it('ويدخل الديربي، ومؤقّته يبدأ بعد أن يُسمع', () => {
+    live()
+    setDerbyCategories([CAT])
+    const s = reducer({ ...start(), phase: 'stage2-selection' }, { t: 'S2_SELECT', sel: [0, 0], at: 1000 })!
+    expect(s.currentQuestion?.clip).toBeTruthy()
+    expect(s.timerEndsAt).toBeNull()
+    const played = reducer(s, { t: 'S2_CLIP_DONE', at: 5000 })!
+    expect(played.timerEndsAt).toBe(5000 + STAGE2_TIMER_MS)
+    expect(reducer(played, { t: 'S2_CLIP_DONE', at: 9000 })).toBe(played)
   })
 
   it('ولا يُسحب بديلاً لخليّةٍ فارغة من فئةٍ أخرى', () => {

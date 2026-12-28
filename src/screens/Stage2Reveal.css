@@ -123,3 +123,5 @@ body .screen.s2-reveal-screen .a-label {
   .mcard { padding:clamp(6px,1.8dvh,22px); gap:clamp(3px,1.2dvh,14px); }
   .choice { padding:clamp(4px,1.5dvh,18px) 6px; }
 }
+/* زرّ إعادة الصوت بجانب «الجولة التالية» لا فوقه: صفٌّ زائد يأكل من مقاس الإجابة. */
+.s2-foot { display:flex; align-items:center; justify-content:center; gap:12px; }

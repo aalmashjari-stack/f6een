@@ -14,6 +14,8 @@ import { FitAnswer } from '../components/FitAnswer'
 import { revealPic } from '../components/AnswerFace'
 import { answerVideo } from '../components/answerVideo'
 import { PicLayout } from '../components/PicLayout'
+import { ClipPlayer } from '../components/ClipPlayer'
+import { isVideoClip } from '../game/clips'
 import stage2RevealCss from './Stage2Reveal.css?inline'
 
 /**
@@ -42,11 +44,24 @@ export function Stage2Reveal({ state, dispatch }: { state: GameState; dispatch: 
     ? { صح: `+${STAGE2_FINAL_CORRECT}`, غلط: `−${-STAGE2_FINAL_WRONG}` }
     : { صح: `+${STAGE2_CORRECT}`, غلط: `−${-STAGE2_WRONG}` }
 
+  /* كما في كشف الجولة الجماعية: صورةُ الإجابة أو فيديوها أولى بالموضع، فيبقى للصوت زرٌّ صغير. */
+  const pic = revealPic(q)
+  const video = answerVideo(q)
+  const miniClip = !!(pic || video) && !!q.clip && !isVideoClip(q.clip)
+  const next = (
+    <button className="action compact" onClick={() => dispatch({ t: 'S2_NEXT_ROUND' })}>
+      الجولة التالية
+    </button>
+  )
+
   return (
     <div className="screen s2-reveal-screen">
       <ScoreBar onAdjust={(team, delta) => dispatch({ t: 'ADJUST', team, delta })} teams={state.teams} />
 
-      <PicLayout pic={revealPic(q)} media={answerVideo(q)}>
+      <PicLayout
+        pic={pic}
+        media={video ?? (q.clip && !pic ? <ClipPlayer key={q.id} src={q.clip} /> : undefined)}
+      >
         <div className={'reveal-q center fade' + questionSizeSuffix(q.question)}>{q.question}</div>
         <div className="reveal-a">
           <span className="a-label">الإجابة</span>
@@ -90,9 +105,14 @@ export function Stage2Reveal({ state, dispatch }: { state: GameState; dispatch: 
           })}
         </div>
 
-        <button className="action compact" onClick={() => dispatch({ t: 'S2_NEXT_ROUND' })}>
-          الجولة التالية
-        </button>
+        {miniClip ? (
+          <div className="s2-foot">
+            <ClipPlayer key={q.id} src={q.clip!} compact />
+            {next}
+          </div>
+        ) : (
+          next
+        )}
       </PicLayout>
 
       <style>{stage2RevealCss}</style>

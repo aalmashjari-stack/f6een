@@ -46,6 +46,8 @@ export type Action =
   | { t: 'S1_CLIP_DONE'; at: number }
   | { t: 'S1_TO_REVEAL' } // انتهى التشاور وأجاب صاحب الدور ← كشف
   | { t: 'S1_SCORE'; team: TeamId | null }
+  /* كأخته في الجولة الجماعية: يبدأ مؤقّت الديربي بعد أن يُسمع المقطع. */
+  | { t: 'S2_CLIP_DONE'; at: number }
   | { t: 'S2_TO_REVEAL' } // انتهى مؤقت الديربي ← كشف
   | { t: 'INTERVAL_CONTINUE' }
   | { t: 'S2_SELECT'; sel: [number, number]; at?: number } // اختيار اللاعبَين (بعد التشويق)
@@ -82,11 +84,16 @@ const scriptIds = (s: GameState): string[] =>
  * فيُسحب كما في أيّ جلسة: لعبةٌ جديدة، أو موضعٌ لم يُبلغ أوّل مرّة، أو سؤالٌ
  * حُذف منذ ذلك. ولا يُعرض ما ظهر في هذه الجلسة: «لا سؤال يظهر مرّتين» تبقى.
  */
-const scripted = (s: GameState, id: string | undefined, category?: string): Question | null => {
+const scripted = (
+  s: GameState,
+  id: string | undefined,
+  category?: string,
+  clips = category !== undefined,
+): Question | null => {
   if (!id || s.askedQuestionIds.includes(id)) return null
   const q = playableById(id)
-  /* بلا فئة = الديربي أو الحسم: سؤالٌ صار بمقطعٍ منذ اللعبة الأولى لا يصلح لهما. */
-  if (!q || (category === undefined && q.clip)) return null
+  /* الحسم بلا مشغّل: سؤالٌ صار بمقطعٍ منذ اللعبة الأولى لا يصلح له. */
+  if (!q || (q.clip && !clips)) return null
   return category === undefined || q.category === category ? q : null
 }
 
@@ -245,6 +252,12 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
       return { ...state, timerEndsAt: null, phase: 'stage1-reveal' }
     }
 
+    case 'S2_CLIP_DONE': {
+      if (!state || state.phase !== 'stage2-question' || !state.currentQuestion?.clip) return state
+      if (state.timerEndsAt !== null) return state
+      return { ...state, timerEndsAt: action.at + STAGE2_TIMER_MS }
+    }
+
     case 'S2_TO_REVEAL': {
       if (!state || state.phase !== 'stage2-question') return state
       return { ...state, timerEndsAt: null, phase: 'stage2-reveal' }
@@ -305,8 +318,8 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
          ومخزونه سهل ومتوسط من فئاته (١٥ سبتمبر) — انظر `drawDerby`. */
       /* في الإعادة: سؤالُ الجولة بترتيبها — وعددُ المواجهات قبلها هو رقمها، والختاميّة منها. */
       const q =
-        scripted(state, state.replay?.s2[state.s2Pairs.length]) ??
-        drawDerby(state.usedQuestionIds, excludedIds(state), guardedFamilies(state))
+        scripted(state, state.replay?.s2[state.s2Pairs.length], undefined, true) ??
+        drawDerby(state.usedQuestionIds, excludedIds(state), guardedFamilies(state), true)
       return {
         ...burn(state, q),
         s2Sel: action.sel,
@@ -315,7 +328,7 @@ export function reducer(state: GameState | null, action: Action): GameState | nu
         s2Marks: ['صمت', 'صمت'],
         currentCategory: null,
         currentQuestion: q,
-        timerEndsAt: action.at === undefined ? null : action.at + STAGE2_TIMER_MS,
+        timerEndsAt: action.at === undefined || q.clip ? null : action.at + STAGE2_TIMER_MS,
         phase: 'stage2-question',
       }
     }
