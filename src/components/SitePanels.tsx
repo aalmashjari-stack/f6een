@@ -28,17 +28,16 @@ import sitePanelsRulesPanelCss from './SitePanels.RulesPanel.css?inline'
    والخمس −36٪ — الأصغر بأكبر خصم. فتغيّر `was` وحده، والمدفوع على حاله:
    سعرُ اللعبة الواحدة 2.000 مضروباً في العدد، والنسب 37 ← 43 ← 52 ← 57
    («عادي خلّه 57» — بعد سقفٍ أوّل عند 50 كسر هذه القاعدة).
-   ثمّ 75٪ على كلّ الباقات (علي ٢٨ ديسمبر ٢٠٢٦): كلّ لعبة بـ0.500، فالخصم متساوٍ.
-   والتطبيقات المنزَّلة ترسل السعر السابق، و`pay_create` يقبله ويحاسب بهذا.
+   وجُرّب 75٪ على الكلّ مساء ٢٨ ديسمبر ٢٠٢٦ ورجع عنه علي في الليلة نفسها.
    was السعر قبل الخصم يُعرض مشطوباً.
    **price هو ما يُعرض، والمحاسَبُ عليه في `purchase_packs` في القاعدة** —
    `payments.test.ts` يقارن الاثنين، و`pay_create` يرفض إن اختلفا. */
-export const DISCOUNT = 75
+export const DISCOUNT = 57
 export const PACKS = [
-  { games: 1, was: '2.000', price: '0.500', per: null },
-  { games: 2, was: '4.000', price: '1.000', per: '0.500' },
-  { games: 5, was: '10.000', price: '2.500', per: '0.500' },
-  { games: 10, was: '20.000', price: '5.000', per: '0.500' },
+  { games: 1, was: '2.000', price: '1.250', per: null },
+  { games: 2, was: '4.000', price: '2.250', per: '1.125' },
+  { games: 5, was: '10.000', price: '4.750', per: '0.950' },
+  { games: 10, was: '20.000', price: '8.500', per: '0.850' },
 ]
 
 export function Veil({
@@ -263,7 +262,7 @@ export function ShopPanel({
           كود <bdi dir="ltr">{discount.code}</bdi>: خصم {discount.percent}٪ إضافي
         </span>
       ) : (
-        <span className="sp-off">خصم {DISCOUNT}٪</span>
+        <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
       )}
       <div className="sp-packs">
         {PACKS.map((p) => {
