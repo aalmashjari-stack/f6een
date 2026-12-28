@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { discountedPrice } from './payments'
 
 /**
  * تنبيه تيليغرام مع كلّ شراء، على Postgres حقيقيّ (PGlite) بهجرات الشراء
@@ -90,8 +89,8 @@ beforeAll(async () => {
   await db.exec(migration('20261227200000_purchase_telegram_details'))
   await db.exec(migration('20261227220000_play_test_purchases'))
   await db.exec(migration('20261228210000_price_75'))
+  await db.exec(migration('20261228233000_price_back'))
   await db.exec(migration('20261229000000_live_prices'))
-  await db.exec(migration('20261229010000_old_app_discount'))
 }, 60_000)
 
 beforeEach(async () => {
@@ -328,9 +327,8 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
   })
 })
 
-describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها', () => {
-  const NEW = { 1: 0.5, 2: 1, 5: 2.5, 10: 5 }
-  const OLD = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
+describe('رجوع الأسعار بعد خصم ٧٥٪', () => {
+  const PRICES = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
 
   beforeEach(async () => {
     await db.exec(`truncate public.user_discounts`)
@@ -349,17 +347,15 @@ describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها',
     return [Number(rows[0].amount), Number(rows[0].list_amount)]
   }
 
-  it.each([1, 2, 5, 10] as const)('باقة %i: السعران يُقبلان والمحاسَبة بالجديد', async (g) => {
-    expect(await charged(g, NEW[g])).toEqual([NEW[g], NEW[g]])
-    await db.exec(`truncate public.purchases cascade`)
-    expect(await charged(g, OLD[g])).toEqual([NEW[g], NEW[g]])
+  it.each([1, 2, 5, 10] as const)('باقة %i: المعروض هو المحاسَب', async (g) => {
+    expect(await charged(g, PRICES[g])).toEqual([PRICES[g], PRICES[g]])
   })
 
-  it('كود الخصم: القديم مخصوماً يُقبل ويُحاسَب بالجديد مخصوماً', async () => {
-    await db.exec(`insert into public.gift_codes (code, games, percent) values ('EID20', null, 20);
+  it('كود الخصم على السعر الراجع', async () => {
+    await db.exec(`insert into public.gift_codes (code, games, percent) values ('EID20', null, 20)
+        on conflict do nothing;
       insert into public.user_discounts (user_id, code, percent) values ('${UID}', 'EID20', 20)`)
-    expect(await charged(5, 3.8)).toEqual([2, 2.5])
-    await expect(charged(5, 4.75)).rejects.toThrow('price_changed')
+    expect(await charged(5, 3.8)).toEqual([3.8, 4.75])
   })
 
   it('المشطوب في القاعدة 2.000 لكلّ لعبة', async () => {
@@ -374,86 +370,8 @@ describe('أسعار ٧٥٪ والتطبيقات المنزَّلة قبلها',
     ])
   })
 
-  it('أيّ سعرٍ آخر يُرفض', async () => {
-    for (const bad of [0.1, 1, 4.5, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
+  it('سعر الـ٧٥٪ لم يعد يُقبل، ولا أيّ سعرٍ آخر', async () => {
+    for (const bad of [0.5, 2.5, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
     await expect(db.query(`select public.pay_create(5, null)`)).rejects.toThrow('price_changed')
-  })
-})
-
-describe('التطبيق حتى 1.6: خصم 60٪ من القاعدة على أسعاره المكتوبة', () => {
-  const NATIVE = 'https://f6een.com/paid'
-  const OLD: [number, string][] = [
-    [1, '1.250'],
-    [2, '2.250'],
-    [5, '4.750'],
-    [10, '8.500'],
-  ]
-  const discountFor = async (origin: string | null, fn = 'my_discount') => {
-    await db.query(`select set_config('request.headers', $1, false)`, [
-      origin ? JSON.stringify({ origin }) : '',
-    ])
-    const { rows } = await db.query<{ d: { code: string; percent: number } | null }>(
-      `select public.${fn}() as d`,
-    )
-    return rows[0].d
-  }
-  const pay = async (games: number, amount: string, ret: string) => {
-    await db.exec(`truncate public.purchases, public.fake_replies cascade`)
-    await reply('%/v3/payments', {
-      IsSuccess: true,
-      Data: { InvoiceId: '900', PaymentURL: 'https://pay.example/900' },
-    })
-    await db.query(`select public.pay_create($1, $2, $3)`, [games, amount, ret])
-    const { rows } = await db.query<{ amount: string }>(
-      `select amount from public.purchases order by created_at desc limit 1`,
-    )
-    return Number(rows[0].amount)
-  }
-  const ownCode = (percent: number) =>
-    db.query(`insert into public.user_discounts (user_id, code, percent) values ($1, 'KFC', $2)`, [
-      UID,
-      percent,
-    ])
-
-  beforeEach(() => db.exec(`truncate public.user_discounts cascade`))
-
-  it('الآيفون والأندرويد يُخصم لهما، والموقع و1.7 لا', async () => {
-    for (const o of ['capacitor://localhost', 'https://localhost']) {
-      expect(await discountFor(o)).toMatchObject({ code: 'فطين', percent: 60 })
-      expect(await discountFor(o, 'my_code_discount')).toBeNull()
-    }
-    for (const o of ['https://f6een.com', 'https://www.f6een.com', null])
-      expect(await discountFor(o)).toBeNull()
-  })
-
-  it('كلّ باقة تُحاسَب بما عرضه التطبيق', async () => {
-    const { percent } = (await discountFor('capacitor://localhost'))!
-    const shown = OLD.map(([, p]) => discountedPrice(p, percent))
-    expect(shown).toEqual(['0.500', '0.900', '1.900', '3.400'])
-    for (const [i, [games]] of OLD.entries())
-      expect(await pay(games, shown[i], NATIVE)).toBe(Number(shown[i]))
-  })
-
-  it('ومع كود الحساب: العرض والمحاسَبة متطابقان لكلّ نسبة', async () => {
-    for (const own of [1, 10, 15, 33, 50, 90]) {
-      await db.exec(`truncate public.user_discounts, public.purchases cascade`)
-      await ownCode(own)
-      const d = (await discountFor('https://localhost'))!
-      expect(d.code).toBe('KFC')
-      for (const [games, p] of OLD) {
-        const shown = discountedPrice(p, d.percent)
-        expect(await pay(games, shown, NATIVE), `${own}٪ على ${games}`).toBe(Number(shown))
-      }
-    }
-  })
-
-  it('سعر التطبيق القديم لا يُقبل من الموقع، و1.7 يدفع سعر القاعدة', async () => {
-    await expect(pay(10, '3.400', 'https://f6een.com/')).rejects.toThrow('price_changed')
-    expect(await pay(10, '5.000', NATIVE)).toBe(5)
-    expect(await pay(10, '5.000', 'https://f6een.com/')).toBe(5)
-  })
-
-  it('إن فشل سؤال الخصم أرسل القديم سعره المكتوب فيُحاسَب بسعر القاعدة', async () => {
-    for (const [games, p] of OLD) expect(await pay(games, p, NATIVE)).toBe(games * 0.5)
   })
 })
