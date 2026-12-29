@@ -26,6 +26,56 @@ export function discountedPrice(price: string, percent: number): string {
   return (fils / 1000).toFixed(3)
 }
 
+export type Pack = { games: number; price: string; was: string | null }
+
+/**
+ * الباقات كما في القاعدة الآن — السعر الذي يحاسب به `pay_create` نفسُه، فلا
+ * يحتاج تغييرُه بناءً جديداً (طلب علي ٢٨ ديسمبر ٢٠٢٦). null إن تعذّر، فيُعرض
+ * الاحتياطيّ المكتوب في `PACKS`.
+ */
+export async function fetchPacks(): Promise<Pack[] | null> {
+  try {
+    const { data, error } = await supabase
+      .from('purchase_packs')
+      .select('games, amount, was_amount')
+      .order('games')
+    if (error) return null
+    return readPacks(data)
+  } catch {
+    return null
+  }
+}
+
+/** صفوف القاعدة إلى ما يُعرض — وأيُّ صفٍّ معطوب يُسقط القراءة كلّها إلى الاحتياطيّ. */
+export function readPacks(rows: unknown): Pack[] | null {
+  if (!Array.isArray(rows) || rows.length === 0) return null
+  const packs: Pack[] = []
+  for (const r of rows as { games?: unknown; amount?: unknown; was_amount?: unknown }[]) {
+    const games = Number(r?.games)
+    const amount = Number(r?.amount)
+    const was = Number(r?.was_amount ?? 0)
+    if (!Number.isInteger(games) || games < 1 || !(amount > 0) || !Number.isFinite(was)) return null
+    packs.push({ games, price: amount.toFixed(3), was: was > amount ? was.toFixed(3) : null })
+  }
+  return packs
+}
+
+/** نسبة الخصم كما تُعرض: مقطوعةً إلى الأدنى، بالفلس لا بالكسور العشريّة. */
+export function percentOff(price: string, was: string | null): number {
+  if (!was) return 0
+  const p = Math.round(+price * 1000)
+  const w = Math.round(+was * 1000)
+  return w > p ? Math.floor(((w - p) * 100) / w) : 0
+}
+
+/** وسم الخصم فوق الباقات: «خصم» إن تساوت النسب، و«يصل إلى» إن اختلفت، ولا شيء بلا خصم. */
+export function discountLabel(packs: Pack[]): string | null {
+  const pct = packs.map((p) => percentOff(p.price, p.was))
+  const max = Math.max(...pct)
+  if (max <= 0) return null
+  return pct.every((x) => x === max) ? `خصم ${max}٪` : `خصم يصل إلى ${max}٪`
+}
+
 /** خصمُ الحساب المحفوظ من كودٍ أُضيف (قرار علي ١٣ ديسمبر ٢٠٢٦) — null بلا خصم. */
 export async function fetchDiscount(): Promise<{ code: string; percent: number } | null> {
   const { data, error } = await supabase.rpc('my_discount')
@@ -108,7 +158,7 @@ export function takeReturnedPayment(): string | null {
 /** رسائل القاعدة إلى نصٍّ يُعرض — نصّها الخام إنجليزيّ تقنيّ. */
 export function paymentErrorText(message: string): string {
   if (message.includes('not_authenticated')) return 'سجّل دخولك أولاً'
-  if (message.includes('price_changed')) return 'تغيّرت الأسعار — أعد فتح الصفحة'
+  if (message.includes('price_changed')) return 'تغيّرت الأسعار — راجع السعر الجديد ثمّ اشترِ'
   if (message.includes('too_many_payments')) return 'محاولات كثيرة — جرّب بعد دقائق'
   if (message.includes('payments_not_configured')) return 'الدفع غير متاح الآن'
   return 'تعذّر فتح صفحة الدفع، تحقّق من اتصالك'

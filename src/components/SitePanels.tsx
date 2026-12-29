@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   createPayment,
+  discountLabel,
   discountedPrice,
   fetchDiscount,
+  fetchPacks,
   openPayment,
   paymentErrorText,
+  percentOff,
   reconcilePayments,
+  type Pack,
   type PayStatus,
 } from '../lib/payments'
 import { sendMessage } from '../lib/messages'
@@ -30,15 +34,18 @@ import sitePanelsRulesPanelCss from './SitePanels.RulesPanel.css?inline'
    («عادي خلّه 57» — بعد سقفٍ أوّل عند 50 كسر هذه القاعدة).
    وجُرّب 75٪ على الكلّ مساء ٢٨ ديسمبر ٢٠٢٦ ورجع عنه علي في الليلة نفسها.
    was السعر قبل الخصم يُعرض مشطوباً.
-   **price هو ما يُعرض، والمحاسَبُ عليه في `purchase_packs` في القاعدة** —
-   `payments.test.ts` يقارن الاثنين، و`pay_create` يرفض إن اختلفا. */
-export const DISCOUNT = 57
-export const PACKS = [
-  { games: 1, was: '2.000', price: '1.250', per: null },
-  { games: 2, was: '4.000', price: '2.250', per: '1.125' },
-  { games: 5, was: '10.000', price: '4.750', per: '0.950' },
-  { games: 10, was: '20.000', price: '8.500', per: '0.850' },
+   **وهذه احتياطيّةٌ منذ ٢٨ ديسمبر ٢٠٢٦**: المعروض يُقرأ من `purchase_packs` في
+   القاعدة (`fetchPacks`)، وهذه حين تتعذّر القراءة وحدها. `payments.test.ts`
+   يقارنها بآخر هجرة. */
+export const PACKS: Pack[] = [
+  { games: 1, was: '2.000', price: '1.250' },
+  { games: 2, was: '4.000', price: '2.250' },
+  { games: 5, was: '10.000', price: '4.750' },
+  { games: 10, was: '20.000', price: '8.500' },
 ]
+
+/** كم ننتظر أسعار القاعدة قبل أن نعرض الاحتياطيّ. */
+const PACKS_WAIT_MS = 4000
 
 export function Veil({
   onClose,
@@ -215,6 +222,22 @@ export function ShopPanel({
       alive = false
     }
   }, [signedIn])
+  /* null = لم تصل بعد: الأسعار تُخفى لحظةً بدل أن يظهر سعرٌ ثمّ يتبدّل. */
+  const [packs, setPacks] = useState<Pack[] | null>(null)
+  useEffect(() => {
+    let alive = true
+    const fallback = setTimeout(() => setPacks((p) => p ?? PACKS), PACKS_WAIT_MS)
+    fetchPacks().then((p) => {
+      if (!alive) return
+      clearTimeout(fallback)
+      setPacks((now) => p ?? now ?? PACKS)
+    })
+    return () => {
+      alive = false
+      clearTimeout(fallback)
+    }
+  }, [])
+  const label = packs && discountLabel(packs)
   const priceOf = (p: { price: string }) => (discount ? discountedPrice(p.price, discount.percent) : p.price)
 
   async function buy(games: number, amount: string) {
@@ -230,7 +253,14 @@ export function ShopPanel({
     try {
       url = await createPayment(games, amount)
     } catch (e) {
-      setErr(paymentErrorText(e instanceof Error ? e.message : ''))
+      const m = e instanceof Error ? e.message : ''
+      /* السعر أو الخصم تغيّر والصفحة مفتوحة: يُقرآن من جديد ليُرى ما سيُدفع. */
+      if (m.includes('price_changed')) {
+        const [p, d] = await Promise.all([fetchPacks(), fetchDiscount()])
+        if (p) setPacks(p)
+        setDiscount(d)
+      }
+      setErr(paymentErrorText(m))
       setBusy(null)
       return
     }
@@ -262,25 +292,26 @@ export function ShopPanel({
           كود <bdi dir="ltr">{discount.code}</bdi>: خصم {discount.percent}٪ إضافي
         </span>
       ) : (
-        <span className="sp-off">خصم يصل إلى {DISCOUNT}٪</span>
+        label && <span className="sp-off">{label}</span>
       )}
-      <div className="sp-packs">
-        {PACKS.map((p) => {
+      <div className="sp-packs" aria-busy={!packs} style={packs ? undefined : { visibility: 'hidden' }}>
+        {(packs ?? PACKS).map((p) => {
           const price = priceOf(p)
-          const per = p.games === 1 ? null : price === p.price ? p.per : (+price / p.games).toFixed(3)
+          const per = p.games === 1 ? null : (+price / p.games).toFixed(3)
+          const pct = percentOff(price, p.was)
           return (
             <button
               key={p.games}
               type="button"
               className={'sp-pack' + (p.games === 5 ? ' hot' : '') + ' sp-buy'}
-              disabled={busy !== null}
+              disabled={busy !== null || !packs}
               onClick={() => buy(p.games, price)}
             >
               <span className="sp-count">
                 {p.games === 1 ? 'لعبة واحدة' : p.games === 2 ? 'لعبتان' : `${p.games} ألعاب`}
               </span>
-              <span className="sp-pct">−{Math.floor((1 - +price / +p.was) * 100)}٪</span>
-              <s className="sp-was">{p.was}</s>
+              {pct > 0 && <span className="sp-pct">−{pct}٪</span>}
+              {p.was && <s className="sp-was">{p.was}</s>}
               <span className="sp-price">
                 {price} <small>د.ك</small>
               </span>
