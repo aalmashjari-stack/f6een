@@ -91,6 +91,7 @@ beforeAll(async () => {
   await db.exec(migration('20261228210000_price_75'))
   await db.exec(migration('20261228233000_price_back'))
   await db.exec(migration('20261229000000_live_prices'))
+  await db.exec(migration('20261229140000_price_75_again'))
 }, 60_000)
 
 beforeEach(async () => {
@@ -327,8 +328,10 @@ describe('تنبيه تيليغرام مع كلّ شراء', () => {
   })
 })
 
-describe('رجوع الأسعار بعد خصم ٧٥٪', () => {
-  const PRICES = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
+describe('خصم ٧٥٪ على كلّ الباقات', () => {
+  const PRICES = { 1: 0.5, 2: 1, 5: 2.5, 10: 5 }
+  /** المكتوب في التطبيقات حتى 1.6. */
+  const OLD = { 1: 1.25, 2: 2.25, 5: 4.75, 10: 8.5 }
 
   beforeEach(async () => {
     await db.exec(`truncate public.user_discounts`)
@@ -351,11 +354,15 @@ describe('رجوع الأسعار بعد خصم ٧٥٪', () => {
     expect(await charged(g, PRICES[g])).toEqual([PRICES[g], PRICES[g]])
   })
 
-  it('كود الخصم على السعر الراجع', async () => {
+  it.each([1, 2, 5, 10] as const)('باقة %i: التطبيق القديم يرسل سعره ويُحاسَب بالجديد', async (g) => {
+    expect(await charged(g, OLD[g])).toEqual([PRICES[g], PRICES[g]])
+  })
+
+  it.each([2, 3.8])('كود الخصم فوق التخفيض، من الجديد والقديم (%d)', async (sent) => {
     await db.exec(`insert into public.gift_codes (code, games, percent) values ('EID20', null, 20)
         on conflict do nothing;
       insert into public.user_discounts (user_id, code, percent) values ('${UID}', 'EID20', 20)`)
-    expect(await charged(5, 3.8)).toEqual([3.8, 4.75])
+    expect(await charged(5, sent)).toEqual([2, 2.5])
   })
 
   it('المشطوب في القاعدة 2.000 لكلّ لعبة', async () => {
@@ -370,8 +377,8 @@ describe('رجوع الأسعار بعد خصم ٧٥٪', () => {
     ])
   })
 
-  it('سعر الـ٧٥٪ لم يعد يُقبل، ولا أيّ سعرٍ آخر', async () => {
-    for (const bad of [0.5, 2.5, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
+  it('لا يُقبل أيّ سعرٍ آخر', async () => {
+    for (const bad of [0.5, 3.8, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
     await expect(db.query(`select public.pay_create(5, null)`)).rejects.toThrow('price_changed')
   })
 })
