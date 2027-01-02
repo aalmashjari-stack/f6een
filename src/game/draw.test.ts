@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { drawDerby, drawOne, drawStage3Queue, poolStage3, shuffle } from './draw'
 import {
   ALL_QUESTIONS,
+  CATEGORIES,
   familiesOf,
   familyOf,
   poolByCatLevel,
@@ -10,9 +11,10 @@ import {
   poolShippedByLevels,
   setBlockedQuestionIds,
   setDerbyCategories,
+  setDerbyEasyOnly,
   setQuestionOverlay,
 } from './bank'
-import type { Level } from './types'
+import type { Level, Question } from './types'
 
 const CAT = 'جغرافيا ومعالم'
 const LEVEL: Level = 'متوسط'
@@ -240,6 +242,23 @@ describe('drawStage3Queue', () => {
     } finally {
       setDerbyCategories([])
       setQuestionOverlay([])
+    }
+  })
+
+  it('فئةُ «السهل وحده» لا يدخل متوسطُها المرحلتين، ولا يُمسّ غيرُها ولا اللوح', () => {
+    const EASY = CATEGORIES.find((c) => c !== CAT)!
+    setDerbyCategories([EASY, CAT])
+    setDerbyEasyOnly([EASY])
+    try {
+      const levels = (qs: Question[], c: string) =>
+        new Set(qs.filter((q) => q.category === c).map((q) => q.level))
+      expect(levels(poolDerby(), EASY)).toEqual(new Set(['سهل']))
+      expect(levels(poolDerby(), CAT)).toEqual(new Set(['سهل', 'متوسط']))
+      expect(levels(drawStage3Queue(1000, new Set()), EASY)).toEqual(new Set(['سهل']))
+      expect(poolByCatLevel(EASY, 'متوسط').length).toBeGreaterThan(0)
+    } finally {
+      setDerbyEasyOnly([])
+      setDerbyCategories([])
     }
   })
 
