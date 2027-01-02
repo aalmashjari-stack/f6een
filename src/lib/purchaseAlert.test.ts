@@ -95,6 +95,7 @@ beforeAll(async () => {
   await db.exec(migration('20261229000000_live_prices'))
   await db.exec(migration('20261229140000_price_75_again'))
   await db.exec(migration('20270102200000_discount_single_invoice'))
+  await db.exec(migration('20270102210000_discount_wait_5_minutes'))
 }, 60_000)
 
 beforeEach(async () => {
@@ -439,22 +440,22 @@ describe('الخصم لشراءٍ واحد', () => {
   it('باقةٌ أخرى لا تُفتح بالخصم وهو محجوز، وتُفتح بعد انتهاء الرابط', async () => {
     await open(10, 2.5)
     await expect(open(5, 1.25)).rejects.toThrow('discount_in_use')
-    await age(16)
-    await expect(open(10, 2.5)).rejects.toThrow('discount_in_use')
-    await age(5)
+    await age(4)
+    await expect(open(5, 1.25)).rejects.toThrow('discount_in_use')
+    await age(2)
     await open(5, 1.25)
     expect(await created()).toHaveLength(2)
   })
 
-  it('الرابط المخصوم ينتهي بعد 15 دقيقة، وغيرُ المخصوم بلا انتهاءٍ منّا', async () => {
+  it('الرابط المخصوم ينتهي بعد 5 دقائق، وغيرُ المخصوم بلا انتهاءٍ منّا', async () => {
     await open(10, 2.5)
     await db.exec(`truncate public.user_discounts`)
     await open(10, 5)
     const [discounted, full] = await created()
     expect(discounted.PaymentExpiry).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/)
     const mins = (Date.parse(discounted.PaymentExpiry!) - Date.now()) / 60_000
-    expect(mins).toBeGreaterThan(13)
-    expect(mins).toBeLessThan(16)
+    expect(mins).toBeGreaterThan(4)
+    expect(mins).toBeLessThan(6)
     expect(full).not.toHaveProperty('PaymentExpiry')
   })
 
