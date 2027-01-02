@@ -44,8 +44,10 @@ const PRELUDE = `
     (status integer, content_type text, headers extensions.http_header[], content text);
   create function extensions.http_set_curlopt(text, text) returns boolean language sql as $$ select true $$;
   create table public.fake_replies (pattern text, content text);
+  create table public.fake_calls (id bigserial, uri text, body jsonb);
   create function extensions.http(q extensions.http_request) returns extensions.http_response
     language sql as $$
+      insert into public.fake_calls (uri, body) values (q.uri, q.content::jsonb);
       select row(200, 'application/json', null,
         coalesce((select content from public.fake_replies where q.uri like pattern limit 1), '{}')
       )::extensions.http_response $$;
@@ -92,12 +94,13 @@ beforeAll(async () => {
   await db.exec(migration('20261228233000_price_back'))
   await db.exec(migration('20261229000000_live_prices'))
   await db.exec(migration('20261229140000_price_75_again'))
+  await db.exec(migration('20270102200000_discount_single_invoice'))
 }, 60_000)
 
 beforeEach(async () => {
   await db.exec(`
     truncate public.purchases, public.apple_purchases, public.play_purchases, public.profiles,
-      public.fake_replies, vault.decrypted_secrets, net.sent, net.broken, public.admins, auth.users cascade;
+      public.fake_replies, public.fake_calls, vault.decrypted_secrets, net.sent, net.broken, public.admins, auth.users cascade;
     insert into auth.users values ('${UID}', '${EMAIL}');
     insert into public.profiles values ('${UID}', 0);
     insert into vault.decrypted_secrets values
@@ -380,5 +383,100 @@ describe('خصم ٧٥٪ على كلّ الباقات', () => {
   it('لا يُقبل أيّ سعرٍ آخر', async () => {
     for (const bad of [0.5, 3.8, 8.5]) await expect(charged(5, bad)).rejects.toThrow('price_changed')
     await expect(db.query(`select public.pay_create(5, null)`)).rejects.toThrow('price_changed')
+  })
+})
+
+describe('الخصم لشراءٍ واحد', () => {
+  beforeEach(async () => {
+    await db.exec(`truncate public.user_discounts;
+      insert into public.gift_codes (code, games, percent) values ('ONCE50', null, 50)
+        on conflict do nothing;
+      insert into public.user_discounts (user_id, code, percent) values ('${UID}', 'ONCE50', 50)`)
+  })
+
+  let invoices = 100
+  /** يفتح صفحة دفعٍ برقم فاتورةٍ جديد، ويُرجع رابطها. */
+  const open = async (games: number, sent: number) => {
+    const n = ++invoices
+    await db.exec(`delete from public.fake_replies where pattern = '%/v3/payments'`)
+    await reply('%/v3/payments', {
+      IsSuccess: true,
+      Data: { InvoiceId: String(n), PaymentURL: `https://pay.test/${n}` },
+    })
+    const { rows } = await db.query<{ u: string }>(`select public.pay_create($1, $2) as u`, [games, sent])
+    return rows[0].u
+  }
+  const age = (minutes: number) =>
+    db.query(`update public.purchases set created_at = created_at - make_interval(mins => $1)`, [minutes])
+  const markPaid = async () => {
+    const { rows } = await db.query<{ id: string; amount: string }>(
+      `select id, amount from public.purchases order by created_at desc limit 1`,
+    )
+    await reply('%GetPaymentStatus', {
+      IsSuccess: true,
+      Data: {
+        InvoiceStatus: 'Paid',
+        InvoiceValue: Number(rows[0].amount),
+        CustomerReference: rows[0].id,
+        InvoiceTransactions: [],
+      },
+    })
+    return rows[0].id
+  }
+  const created = async () =>
+    (
+      await db.query<{ body: { PaymentExpiry?: string } }>(
+        `select body from public.fake_calls where uri like '%/v3/payments' order by id`,
+      )
+    ).rows.map((r) => r.body)
+
+  it('الباقة نفسها تعيد الرابط نفسه ولا تفتح فاتورةً ثانية', async () => {
+    const first = await open(10, 2.5)
+    expect(await open(10, 2.5)).toBe(first)
+    expect(await created()).toHaveLength(1)
+  })
+
+  it('باقةٌ أخرى لا تُفتح بالخصم وهو محجوز، وتُفتح بعد انتهاء الرابط', async () => {
+    await open(10, 2.5)
+    await expect(open(5, 1.25)).rejects.toThrow('discount_in_use')
+    await age(16)
+    await expect(open(10, 2.5)).rejects.toThrow('discount_in_use')
+    await age(5)
+    await open(5, 1.25)
+    expect(await created()).toHaveLength(2)
+  })
+
+  it('الرابط المخصوم ينتهي بعد 15 دقيقة، وغيرُ المخصوم بلا انتهاءٍ منّا', async () => {
+    await open(10, 2.5)
+    await db.exec(`truncate public.user_discounts`)
+    await open(10, 5)
+    const [discounted, full] = await created()
+    expect(discounted.PaymentExpiry).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/)
+    const mins = (Date.parse(discounted.PaymentExpiry!) - Date.now()) / 60_000
+    expect(mins).toBeGreaterThan(13)
+    expect(mins).toBeLessThan(16)
+    expect(full).not.toHaveProperty('PaymentExpiry')
+  })
+
+  it('من دفع تُضاف ألعابه ويُستهلك خصمه، وما بعده بالسعر الكامل', async () => {
+    await open(10, 2.5)
+    await settle(await markPaid())
+    expect(await balance()).toBe(10)
+    await expect(open(10, 2.5)).rejects.toThrow('price_changed')
+    await open(10, 5)
+  })
+
+  it('صفحةٌ ألغيت عند ماي فاتورة لا تحجز الخصم', async () => {
+    await open(10, 2.5)
+    await reply('%GetPaymentStatus', { IsSuccess: true, Data: { InvoiceStatus: 'Canceled' } })
+    await open(5, 1.25)
+    expect(await created()).toHaveLength(2)
+  })
+
+  it('بلا خصم: باقتان معاً كما كان', async () => {
+    await db.exec(`truncate public.user_discounts`)
+    await open(10, 5)
+    await open(5, 2.5)
+    expect(await created()).toHaveLength(2)
   })
 })

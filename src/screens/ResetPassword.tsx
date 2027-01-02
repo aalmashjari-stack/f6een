@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
-import { MIN_PASSWORD, setNewPassword } from '../lib/auth'
-import { supabase } from '../lib/supabase'
+import { MIN_PASSWORD, recoveryEmail, setNewPassword } from '../lib/auth'
 import { AUTH_CSS } from './authStyles'
 
 /**
  * تعيين كلمة سرّ جديدة بعد فتح رابط الاستعادة.
  *
- * تُعرض حين يفتح اللاعب الرابط الآتي في بريده: العميل يبادل الرمز بجلسةٍ
- * ويطلق `PASSWORD_RECOVERY`، فتحلّ هذه الشاشة محلّ اللعبة كلّها — لا يُترك
- * على شاشة الإعداد وهو جاء ليغيّر كلمته.
+ * تُعرض حين يفتح اللاعب الرابط الآتي في بريده، فتحلّ محلّ اللعبة كلّها — لا
+ * يُترك على شاشة الإعداد وهو جاء ليغيّر كلمته. والحساب المفتوح في المتصفّح لا
+ * يتبدّل قبل حفظ الكلمة (`recoverySession.ts`).
  *
  * **ولا تُطلب الكلمة القديمة**: من نسيها هو من وصل إلى هنا، وحقُّه في
  * التغيير أثبتَه بفتح بريده.
@@ -28,7 +27,7 @@ export function ResetPassword({ onDone, failed = false }: { onDone: () => void; 
   const [email, setEmail] = useState<string | null>(null)
   useEffect(() => {
     if (failed) return
-    supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null))
+    recoveryEmail().then(setEmail, () => {})
   }, [failed])
 
   async function submit(e: React.FormEvent) {

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { SocialLogin } from '@capgo/capacitor-social-login'
-import { supabase } from './supabase'
+import { createRecoveryClient, supabase } from './supabase'
+import { finishRecovery, openRecovery } from './recoverySession'
 import { codeExchangeWorked, readConfirmLink, readRecoveryLink } from './emailLink'
 import { isAndroid, isNativeApp } from './platform'
 import { forgetToken } from './push'
@@ -411,8 +412,23 @@ export async function requestPasswordReset(email: string) {
   if (error) throw error
 }
 
-/** يضع كلمة السرّ الجديدة — يُنادى بعد أن تفتح رابطُ الاستعادة جلسةً. */
+/* جلسةُ رابط الاستعادة حتى تُحفظ الكلمة؛ null لرابط `?code=` القديم، فجلستُه
+   في العميل نفسه — ولا يُبادَل إلّا في المتصفّح الذي طلبه. */
+let recovering: ReturnType<typeof createRecoveryClient> | null = null
+
+/** بريدُ الحساب الذي ستتغيّر كلمته. */
+export async function recoveryEmail(): Promise<string | null> {
+  const { data } = await (recovering ?? supabase).auth.getSession()
+  return data.session?.user.email ?? null
+}
+
+/** يضع كلمة السرّ الجديدة — يُنادى بعد أن ينفع رابطُ الاستعادة. */
 export async function setNewPassword(password: string) {
+  if (recovering) {
+    await finishRecovery(recovering, supabase, password)
+    recovering = null
+    return
+  }
   const { error } = await supabase.auth.updateUser({ password })
   if (error) throw error
 }
@@ -468,14 +484,18 @@ export function useRecoveryMode(): RecoveryState {
       /* `token_hash` يُتحقَّق منه عند الخادم، فيعمل ولو فُتح في متصفّح غير
          الذي طلب. ويُمحى من العنوان بعده: يُستهلك مرّةً واحدة، وإعادةُ
          التحميل به تفشل بلا سبب ظاهر. */
-      supabase.auth
-        .verifyOtp({ type: 'recovery', token_hash: link.tokenHash })
-        .then(({ data, error }) => settle(!error && !!data.session))
+      const temp = createRecoveryClient()
+      openRecovery(temp, link.tokenHash)
+        .then((ok) => {
+          if (ok) recovering = temp
+          settle(ok)
+        })
         .catch(() => settle(false))
         .finally(() => {
           const url = new URL(window.location.href)
-          url.searchParams.delete('token_hash')
-          url.searchParams.delete('type')
+          /* و`recovery` معهما: بقاؤه وحده يُقرأ رابطاً قديماً، فتُعرض الشاشة
+             بعد إعادة التحميل للحساب المفتوح لا لحساب الرابط. */
+          for (const k of ['recovery', 'token_hash', 'type']) url.searchParams.delete(k)
           window.history.replaceState(window.history.state, '', url.toString())
         })
       return () => {
