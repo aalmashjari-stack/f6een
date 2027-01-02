@@ -159,6 +159,8 @@ export function takeReturnedPayment(): string | null {
 export function paymentErrorText(message: string): string {
   if (message.includes('not_authenticated')) return 'سجّل دخولك أولاً'
   if (message.includes('price_changed')) return 'تغيّرت الأسعار — راجع السعر الجديد ثمّ اشترِ'
+  if (message.includes('discount_in_use'))
+    return 'خصمك محجوز لباقة ثانية فتحت دفعها — ادفعها، أو جرّب بعد 20 دقيقة'
   if (message.includes('too_many_payments')) return 'محاولات كثيرة — جرّب بعد دقائق'
   if (message.includes('payments_not_configured')) return 'الدفع غير متاح الآن'
   return 'تعذّر فتح صفحة الدفع، تحقّق من اتصالك'

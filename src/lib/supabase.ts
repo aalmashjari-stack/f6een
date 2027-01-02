@@ -31,11 +31,14 @@ export function setRequestTimeout(ms: number): void {
   requestTimeoutMs = ms
 }
 
+/* مهلةٌ واحدة لكلّ عميل. */
+const timedFetch = withTimeout(globalThis.fetch.bind(globalThis), () => requestTimeoutMs)
+
 export const supabase = createClient(url, key, {
   /* `global.fetch` يصل إلى العميل كلّه — التجديدُ في auth وPostgREST والدوالّ
      — فالمهلة تحرس المسار من أوّله؛ وهو ما يعلق على الآيفون بعد تعليق
      التطبيق: طلبٌ أُسقط بلا ردّ يبقي كلّ ما بعده معلّقاً (`fetchTimeout.ts`). */
-  global: { fetch: withTimeout(globalThis.fetch.bind(globalThis), () => requestTimeoutMs) },
+  global: { fetch: timedFetch },
   auth: {
     /* الجلسة تُحفظ وتُجدَّد وحدها: الحكم يفتح اللعبة على جواله مرّة كل أسبوعين،
        ولا يُطالَب بتسجيل دخول جديد كلّما فتحها. */
@@ -50,3 +53,15 @@ export const supabase = createClient(url, key, {
     flowType: 'pkce',
   },
 })
+
+/** عميلٌ مؤقّت لرابط الاستعادة: جلستُه في الذاكرة وحدها (`recoverySession.ts`). */
+export const createRecoveryClient = () =>
+  createClient(url, key, {
+    global: { fetch: timedFetch },
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+      storageKey: 'f6een.recovery',
+    },
+  })

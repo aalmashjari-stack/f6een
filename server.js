@@ -11,7 +11,9 @@
  */
 import { createServer } from 'node:http'
 import { createHash } from 'node:crypto'
+import { createReadStream } from 'node:fs'
 import { readFile, readdir, stat } from 'node:fs/promises'
+import { pipeline } from 'node:stream/promises'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { verifyAppleJws } from './appleJws.mjs'
 import { verifyPlayPurchase } from './googlePlay.mjs'
@@ -163,10 +165,13 @@ function safeJoin(urlPath) {
   return full === ROOT || full.startsWith(ROOT + sep) ? full : null
 }
 
-async function readIfFile(path) {
+/** حجمُ الملفّ، أو null إن لم يكن ملفّاً. الجسم لا يُقرأ هنا: كان الملفّ كلُّه
+    يُحمَّل في الذاكرة لكلّ طلب ولو طلب بايتاً واحداً، ومئةُ طلبٍ على فيديو الشرح
+    (12MB) ترفعها فوق غيغابايت (فحص ٢ يناير ٢٠٢٧). */
+async function fileSize(path) {
   try {
     const s = await stat(path)
-    return s.isFile() ? await readFile(path) : null
+    return s.isFile() ? s.size : null
   } catch {
     return null
   }
@@ -497,27 +502,27 @@ async function handle(req, res) {
   }
 
   let path = target
-  let body = await readIfFile(path)
+  let total = await fileSize(path)
 
   /* المسارُ النظيف قبل الارتداد: `/k` يفتح `k.html` — رابطُ رمز «ولا
      كلمة» يُرسَم على تلفزيونٍ ويُمسح من بعيد، وكلُّ حرفٍ فيه يصغّر وحدات
      الرمز؛ فاللاحقةُ تسقط منه. وينطبق على `/privacy` وأمثاله بلا قائمة. */
-  if (!body && !extname(urlPath)) {
+  if (total === null && !extname(urlPath)) {
     /* يُقرأ المسارُ الذي أجازه `safeJoin` نفسه لا المسارُ الخام: `safeJoin`
        يطبّع `/../x` إلى `/x`، فالفحصُ على نسخةٍ والقراءةُ من أخرى كانا يفتحان
        أيَّ ملفّ ‎.html‎ خارج `dist` (`curl --path-as-is /../secret`). */
     const page = safeJoin(`${urlPath.replace(/\/$/, '')}.html`)
-    if (page) body = await readIfFile((path = page))
+    if (page) total = await fileSize((path = page))
   }
 
   /* ارتدادُ الـSPA للمسارات وحدها: الأصلُ المفقود يبقى 404 صريحاً، فلا
      يُخدَع طلبُ ملفٍّ ناقص بصفحةٍ ترجع له بنوع HTML. */
-  if (!body && !extname(urlPath)) {
+  if (total === null && !extname(urlPath)) {
     path = join(ROOT, 'index.html')
-    body = await readIfFile(path)
+    total = await fileSize(path)
   }
 
-  if (!body) {
+  if (total === null) {
     res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' }).end('غير موجود')
     return
   }
@@ -528,20 +533,25 @@ async function handle(req, res) {
     'Cache-Control': cacheFor(urlPath),
     'Accept-Ranges': 'bytes',
   }
-  const total = body.length
   const range = parseRange(req.headers.range, total)
   if (range === 'unsatisfiable') {
     res.writeHead(416, { ...headers, 'Content-Range': `bytes */${total}` }).end()
     return
   }
-  if (range) body = body.subarray(range.start, range.end + 1)
   res.writeHead(range ? 206 : 200, {
     ...headers,
-    'Content-Length': body.length,
+    'Content-Length': range ? range.end - range.start + 1 : total,
     ...(range && { 'Content-Range': `bytes ${range.start}-${range.end}/${total}` }),
   })
   /* HEAD يأخذ الرؤوس وحدها — بلا هذا يُرسَل الجسم كاملاً لمن لم يطلبه. */
-  res.end(req.method === 'HEAD' ? undefined : body)
+  if (req.method === 'HEAD' || total === 0) {
+    res.end()
+    return
+  }
+  /* قطعةً قطعة من القرص. ومن أغلق الصفحة في منتصف الفيديو ليس خطأً يُسجَّل. */
+  await pipeline(createReadStream(path, range || undefined), res).catch((err) => {
+    if (err.code !== 'ERR_STREAM_PREMATURE_CLOSE') throw err
+  })
 }
 
 /* أيّ خطأٍ غير متوقَّع في معالجة طلبٍ يُردّ 500 على ذلك الطلب وحده —
@@ -549,6 +559,7 @@ async function handle(req, res) {
 createServer((req, res) => {
   handle(req, res).catch((err) => {
     console.error(err)
+    if (res.destroyed) return
     if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end('خطأ في الخادم')
   })
