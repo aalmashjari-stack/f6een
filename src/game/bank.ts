@@ -298,6 +298,17 @@ export function derbyCategories(): Set<string> {
   return derby_
 }
 
+/**
+ * فئاتٌ تدخل الديربي والحق ما تلحق بسهلها وحده (`categories.derby_easy_only`،
+ * قرار علي ٢ يناير ٢٠٢٧). العضويّة نفسها تبقى من `derby_`، واللوح لا يُمسّ.
+ */
+let derbyEasyOnly_: Set<string> = new Set()
+
+export function setDerbyEasyOnly(names: Iterable<string>) {
+  derbyEasyOnly_ = new Set(names)
+  notifyBank()
+}
+
 /* ===================== الفئات المستبعَدة من اللوح ===================== */
 /**
  * فئاتٌ استبعدها المدير من اللوح **مؤقّتاً** (`categories.hidden`، طلب علي
@@ -405,6 +416,7 @@ export const DERBY_LEVELS: Level[] = ['سهل', 'متوسط']
  * مخزون الديربي والحق ما تلحق: سهل ومتوسط من فئات الديربي وحدها (SPEC ٥ و٦،
  * قرارا علي ١٥ سبتمبر ٢٠٢٦) — مشحونةً كانت أو مضافة: فئات إسلاميات الخمس
  * كلُّها مضافة، فقيدُ «المشحون وحده» لم يعد له معنى في المرحلتين.
+ * وما في `derbyEasyOnly_` يدخل بسهله وحده.
  *
  * وبلا قائمة فئات (لم تُزامَن قطّ) يعود كلٌّ إلى قانونه القديم من المشحون:
  * الديربي متوسط، والحق ما تلحق سهل ومتوسط — `fallbackLevels` يقولها المنادي.
@@ -422,7 +434,11 @@ export function poolDerby(fallbackLevels: Level[] = ['متوسط'], clips = fals
   return allowed(
     DERBY_LEVELS.flatMap((l) =>
       (byLevel.get(l) ?? []).filter(
-        (q) => derby_.has(q.category) && !hidden_.has(q.category) && (clips || !q.clip),
+        (q) =>
+          derby_.has(q.category) &&
+          (l === 'سهل' || !derbyEasyOnly_.has(q.category)) &&
+          !hidden_.has(q.category) &&
+          (clips || !q.clip),
       ),
     ),
   )

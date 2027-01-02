@@ -1,5 +1,11 @@
 import { supabase } from './supabase'
-import { setDerbyCategories, setExtraCategories, setQuestionOverlay, setHiddenCategories } from '../game/bank'
+import {
+  setDerbyCategories,
+  setDerbyEasyOnly,
+  setExtraCategories,
+  setQuestionOverlay,
+  setHiddenCategories,
+} from '../game/bank'
 import { setCategoryArt } from '../components/categoryArt'
 import { setCategoryInfo } from '../components/categoryInfo'
 import { setCategoryGroups, setCategoryOrder } from '../components/categoryGroups'
@@ -174,6 +180,8 @@ interface CatRow {
   group_sort?: number | null
   /** تدخل مخزون الديربي (SPEC ٥) — من `categories.derby`. قد يغيب: قاعدةٌ لم تُرقَّ بعد. */
   derby?: boolean
+  /** تدخله بسهلها وحده — من `categories.derby_easy_only`. قد يغيب كذلك. */
+  derby_easy_only?: boolean
   /** مستبعَدة من اللوح مؤقّتاً — من `categories.hidden`. قد يغيب كذلك. */
   hidden?: boolean
   /** موضعها داخل تصنيفها — من `categories.sort`. null = لم تُرتَّب. قد يغيب كذلك. */
@@ -217,6 +225,7 @@ function applyCats(rows: CatRow[]) {
   )
   /* فئات الديربي قبل الفئات كذلك — للسبب نفسه. */
   setDerbyCategories(rows.filter((r) => r.derby).map((r) => r.name))
+  setDerbyEasyOnly(rows.filter((r) => r.derby_easy_only).map((r) => r.name))
   /* والمستبعَدة قبل الفئات كذلك. */
   setHiddenCategories(rows.filter((r) => r.hidden).map((r) => r.name))
   /* والنبذة قبل الفئات كذلك: علامة (i) تظهر بإخطار `setExtraCategories`. */
